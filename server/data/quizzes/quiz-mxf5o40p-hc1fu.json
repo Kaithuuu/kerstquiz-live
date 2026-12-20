@@ -1,0 +1,2494 @@
+{
+  "id": "quiz-mxf5o40p-hc1fu",
+  "title": "NieuwjaarsQuiz-2026",
+  "description": "Geïmporteerd via Excel/PDF Import Wizard",
+  "createdAt": "2026-12-08T20:32:22.873Z",
+  "updatedAt": "2026-12-08T20:32:22.878Z",
+  "settings": {
+    "defaultRerolls": 3,
+    "leaderboardInterval": 3,
+    "speedBonusEnabled": true,
+    "wordCloudBonusPoints": 250,
+    "powerUpsEnabled": true,
+    "powerUpDraftMode": "draft_3"
+  },
+  "rounds": [
+    {
+      "id": "round-1",
+      "title": "Ronde 1: Opwarmen & Inzet",
+      "questions": [
+        {
+          "id": "imp-5a0a4d32",
+          "type": "word_cloud",
+          "prompt": "Wat wordt de straf voor de onderste 3 van vanavond?",
+          "category": "IJsbreker",
+          "roundTitle": "Ronde 1: Opwarmen & Inzet",
+          "timeLimitSec": 30,
+          "basePoints": 250,
+          "explanation": "Stem op de beste straf — zo weet iedereen meteen waar hij of zij voor speelt! (250 deelnamepunten)",
+          "media": {
+            "imageUrl": "[AFBEELDING: grappige 'straf/zweep' of drama-meme voor de sfeer]"
+          }
+        },
+        {
+          "id": "imp-a0b8e5b0",
+          "type": "player_ranking",
+          "prompt": "Gokken maar! Wie staan er vanavond op het podium?",
+          "category": "Voorspelling",
+          "roundTitle": "Ronde 1: Opwarmen & Inzet",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "explanation": "Zet je ego alvast vast op papier: eindstand voorspellen voor Francis, Agnes, Maarten, Kai, Jasper, Dion, Jack en Julie!",
+          "media": {
+            "imageUrl": "[GIF: 'Let the games begin' of glazen bol]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "fun_only",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-b11d9e0b",
+          "type": "multiple_choice",
+          "prompt": "Wat is de officiële hoofdstad van Brazilië?",
+          "category": "Geografie",
+          "roundTitle": "Ronde 1: Opwarmen & Inzet",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Niet Rio en niet São Paulo! Brasília werd in 1960 speciaal uit de grond gestampt als nieuwe hoofdstad in het binnenland.",
+          "media": {
+            "imageUrl": "[AFBEELDING-DECOY: Christus de Verlosser in Rio de Janeiro]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Rio de Janeiro"
+            },
+            {
+              "id": "b",
+              "text": "São Paulo"
+            },
+            {
+              "id": "c",
+              "text": "Brasília"
+            },
+            {
+              "id": "d",
+              "text": "Salvador"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "imp-48e1d84e",
+          "type": "multiple_choice",
+          "prompt": "Welk land won in juli 2026 de finale van het WK Voetbal?",
+          "category": "Sport",
+          "roundTitle": "Ronde 1: Opwarmen & Inzet",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Spanje versloeg titelverdediger Argentinië met 1-0 in het MetLife Stadium bij New York. Na het EK 2024 nu ook de wereldtitel!",
+          "options": [
+            {
+              "id": "a",
+              "text": "Spanje"
+            },
+            {
+              "id": "b",
+              "text": "Frankrijk"
+            },
+            {
+              "id": "c",
+              "text": "Argentinië"
+            },
+            {
+              "id": "d",
+              "text": "Engeland"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "imp-c644c2dc",
+          "type": "true_false",
+          "prompt": "Een paard kan alleen diepe REM-slaap krijgen als het ligt.",
+          "category": "Wetenschap & Natuur",
+          "roundTitle": "Ronde 1: Opwarmen & Inzet",
+          "timeLimitSec": 20,
+          "basePoints": 1000,
+          "explanation": "Paarden dutten staand dankzij hun peesapparaat, maar om echt te dromen moeten ze gaan liggen. Francis en Jack knikken nu heel trots.",
+          "media": {
+            "imageUrl": "[AFBEELDING: slapend paard of paard voor een koets]"
+          },
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ]
+        },
+        {
+          "id": "imp-8a185f28",
+          "type": "multiple_choice",
+          "prompt": "Welke video is eind 2026 nog steeds het meest bekeken op YouTube?",
+          "category": "Popcultuur & Media",
+          "roundTitle": "Ronde 1: Opwarmen & Inzet",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Baby Shark Dance van Pinkfong staat al jaren eenzaam op nummer 1 met ruim 15 miljard views. Sorry als hij nu weer in je hoofd zit.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Despacito"
+            },
+            {
+              "id": "b",
+              "text": "Baby Shark Dance"
+            },
+            {
+              "id": "c",
+              "text": "Gangnam Style"
+            },
+            {
+              "id": "d",
+              "text": "See You Again"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "imp-33e0e875",
+          "type": "player_vote",
+          "prompt": "Wie doet er het langst over om uiteindelijk de deur uit te gaan?",
+          "category": "Groepsroast",
+          "roundTitle": "Ronde 1: Opwarmen & Inzet",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "De eeuwige 'ik trek nu mijn jas aan'-kampioen van de groep. Wie de meerderheid raadt, pakt de punten!",
+          "media": {
+            "imageUrl": "[GIF: persoon die wanhopig op horloge kijkt / 'Still waiting']"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-34556616",
+          "type": "multiple_choice",
+          "prompt": "Welk land heeft veruit de meeste eilanden ter wereld?",
+          "category": "Geografie",
+          "roundTitle": "Ronde 1: Opwarmen & Inzet",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Zweden telt maar liefst 267.570 eilanden, ruim voor Noorwegen en Finland. Indonesië komt 'slechts' op zo'n 17.500!",
+          "media": {
+            "imageUrl": "[AFBEELDING-DECOY: tropisch eiland in Indonesië/Bali]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Indonesië"
+            },
+            {
+              "id": "b",
+              "text": "Filipijnen"
+            },
+            {
+              "id": "c",
+              "text": "Griekenland"
+            },
+            {
+              "id": "d",
+              "text": "Zweden"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ]
+        },
+        {
+          "id": "imp-69479dd2",
+          "type": "multiple_choice",
+          "prompt": "Welk dier heeft drie harten en echt blauw bloed?",
+          "category": "Wetenschap & Natuur",
+          "roundTitle": "Ronde 1: Opwarmen & Inzet",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Octopusbloed gebruikt koper in plaats van ijzer om zuurstof te vervoeren — daardoor is het blauw en heeft hij twee extra kieuwharten nodig.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Blauwe vinvis"
+            },
+            {
+              "id": "b",
+              "text": "Octopus"
+            },
+            {
+              "id": "c",
+              "text": "Nijlkrokodil"
+            },
+            {
+              "id": "d",
+              "text": "Keizerspinguïn"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "imp-5bf355c6",
+          "type": "open_text",
+          "prompt": "Welk dier staat afgebeeld in het midden van het Porsche-logo?",
+          "category": "Popcultuur & Media",
+          "roundTitle": "Ronde 1: Opwarmen & Inzet",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Een steigerend paard uit het stadswapen van Stuttgart! Blijkbaar blijven zelfs sportwagens steken bij de hobby van Francis en Jack.",
+          "acceptedAnswers": [
+            "Paard",
+            "Een paard",
+            "Steigerend paard",
+            "Horse"
+          ]
+        },
+        {
+          "id": "imp-9a97880e",
+          "type": "multiple_choice",
+          "prompt": "Welke club werd op 5 april 2026 de vroegste Eredivisie-kampioen ooit?",
+          "category": "Sport",
+          "roundTitle": "Ronde 1: Opwarmen & Inzet",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "PSV pakte op 5 april 2026 in speelronde 29 zijn derde landstitel op rij — op datum de vroegste Eredivisie-kampioen ooit.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ajax"
+            },
+            {
+              "id": "b",
+              "text": "Feyenoord"
+            },
+            {
+              "id": "c",
+              "text": "PSV"
+            },
+            {
+              "id": "d",
+              "text": "AZ"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "imp-2f1b137c",
+          "type": "player_ranking",
+          "prompt": "Wie raakt op een avondje uit als eerste telefoon of sleutels kwijt?",
+          "category": "Groepsroast",
+          "roundTitle": "Ronde 1: Opwarmen & Inzet",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "explanation": "Altijd die paniekblik bij de voordeur met 'bel mij eens even'. Zet de Top 3 chaos-koningen op volgorde!",
+          "media": {
+            "imageUrl": "[GIF: John Travolta Pulp Fiction zoekend rondkijken]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "round-2",
+      "title": "Ronde 2: Misvattingen & Wereldweetjes",
+      "questions": [
+        {
+          "id": "imp-6ad2a15f",
+          "type": "multiple_choice",
+          "prompt": "Welk land ter wereld heeft de meeste piramides?",
+          "category": "Geografie",
+          "roundTitle": "Ronde 2: Misvattingen & Wereldweetjes",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Soedan heeft tussen de 200 en 255 Nubische piramides, bijna dubbel zoveel als Egypte (~138). Ze zijn wel wat smaller en steiler!",
+          "media": {
+            "imageUrl": "[AFBEELDING-DECOY: De piramides van Gizeh in Egypte]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Soedan"
+            },
+            {
+              "id": "b",
+              "text": "Mexico"
+            },
+            {
+              "id": "c",
+              "text": "Egypte"
+            },
+            {
+              "id": "d",
+              "text": "Peru"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "imp-e7885755",
+          "type": "multiple_choice",
+          "prompt": "Welke uitvinding is ouder: de aansteker of de lucifer?",
+          "category": "Geschiedenis & Taal",
+          "roundTitle": "Ronde 2: Misvattingen & Wereldweetjes",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "De Duitser Döbereiner maakte de eerste aansteker al in 1823; de wrijvingslucifer kwam pas drie jaar later in 1826.",
+          "options": [
+            {
+              "id": "a",
+              "text": "De lucifer"
+            },
+            {
+              "id": "b",
+              "text": "De BBQ-briket"
+            },
+            {
+              "id": "c",
+              "text": "Beide uit 1850"
+            },
+            {
+              "id": "d",
+              "text": "De aansteker"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ]
+        },
+        {
+          "id": "imp-7db65c2f",
+          "type": "pin_image",
+          "prompt": "Waar werd in 1969 de eerste padelbaan ooit gebouwd? Pin het land!",
+          "category": "Geografie",
+          "roundTitle": "Ronde 2: Misvattingen & Wereldweetjes",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "In Acapulco, Mexico! Enrique Corcuera had te weinig plek voor een tennisbaan. Sorry Dion, Spanje was niet de eerste!",
+          "media": {
+            "imageUrl": "[KAART: /assets/wereldkaart.svg — controleer pin-coördinaten op Mexico]"
+          },
+          "pinConfig": {
+            "targetX": 0.22,
+            "targetY": 0.37,
+            "radius": 0.09
+          }
+        },
+        {
+          "id": "imp-9a5da66f",
+          "type": "multiple_choice",
+          "prompt": "Welk wereldberoemd techbedrijf begon in 1976 met dit logo?",
+          "category": "Popcultuur & Media",
+          "roundTitle": "Ronde 2: Misvattingen & Wereldweetjes",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Het allereerste Apple-logo toonde Isaac Newton zittend onder een appelboom. Na één jaar besloten ze toch maar voor een simpel appeltje te gaan.",
+          "media": {
+            "imageUrl": "[AFBEELDING: eerste Apple-logo uit 1976 met Isaac Newton]",
+            "blurReveal": true
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Nokia"
+            },
+            {
+              "id": "b",
+              "text": "Apple"
+            },
+            {
+              "id": "c",
+              "text": "Sony"
+            },
+            {
+              "id": "d",
+              "text": "IBM"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "imp-6903d73d",
+          "type": "true_false",
+          "prompt": "IJsland heeft procentueel meer groen dan Groenland, maar is kleiner.",
+          "category": "Geografie",
+          "roundTitle": "Ronde 2: Misvattingen & Wereldweetjes",
+          "timeLimitSec": 20,
+          "basePoints": 1000,
+          "explanation": "Groenland is voor ~80% bedekt met ijs, maar wel ruim 20 keer zo groot als IJsland. De Vikingen deden blijkbaar al aan clickbait.",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ]
+        },
+        {
+          "id": "imp-95047c60",
+          "type": "player_vote",
+          "prompt": "Wie trapt als eerste in een nep AI-filmpje op Facebook of TikTok?",
+          "category": "Groepsroast",
+          "roundTitle": "Ronde 2: Misvattingen & Wereldweetjes",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "'Kijk nou, een baby die een tractor bestuurt, zó knap!' Wie deelt dit zonder blikken of blozen door?",
+          "media": {
+            "imageUrl": "[GIF: BOOMER ALERT meme GIF]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-be4f06f9",
+          "type": "multiple_choice",
+          "prompt": "Wat is de hoofdstad van Canada?",
+          "category": "Geografie",
+          "roundTitle": "Ronde 2: Misvattingen & Wereldweetjes",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Koningin Victoria koos in 1857 bewust voor het kleinere Ottawa als compromis tussen Engelstalig Toronto en Franstalig Montreal.",
+          "media": {
+            "imageUrl": "[AFBEELDING-DECOY: Skyline van Toronto met CN Tower]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Toronto"
+            },
+            {
+              "id": "b",
+              "text": "Vancouver"
+            },
+            {
+              "id": "c",
+              "text": "Ottawa"
+            },
+            {
+              "id": "d",
+              "text": "Montreal"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "imp-b4d5ba9e",
+          "type": "multiple_choice",
+          "prompt": "Wat verkocht Nintendo toen het bedrijf in 1889 werd opgericht?",
+          "category": "Popcultuur & Media",
+          "roundTitle": "Ronde 2: Misvattingen & Wereldweetjes",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Nintendo begon in Kyoto met handgemaakte Hanafuda-speelkaarten. Ruim 100 jaar later veroverden ze pas de woonkamer met Mario.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Speelkaarten"
+            },
+            {
+              "id": "b",
+              "text": "Houten tolletjes"
+            },
+            {
+              "id": "c",
+              "text": "Zakhorloges"
+            },
+            {
+              "id": "d",
+              "text": "Rijstkokers"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "imp-f538b64c",
+          "type": "multi_select",
+          "prompt": "Welke 3 landen liggen deels in zowel Europa als Azië?",
+          "category": "Geografie",
+          "roundTitle": "Ronde 2: Misvattingen & Wereldweetjes",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "Turkije, Rusland en Kazachstan liggen alle drie op twee continenten. Griekenland hoort volledig bij Europa (ook al voelt Kreta soms ver).",
+          "options": [
+            {
+              "id": "a",
+              "text": "Turkije"
+            },
+            {
+              "id": "b",
+              "text": "Rusland"
+            },
+            {
+              "id": "c",
+              "text": "Kazachstan"
+            },
+            {
+              "id": "d",
+              "text": "Griekenland"
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b",
+            "c"
+          ]
+        },
+        {
+          "id": "imp-2f564540",
+          "type": "multiple_choice",
+          "prompt": "Welk land ligt als enige ter wereld op alle vier de halfronden?",
+          "category": "Geografie",
+          "roundTitle": "Ronde 2: Misvattingen & Wereldweetjes",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "De eilandengroep Kiribati in de Stille Oceaan strekt zich uit over zowel de evenaar als de 180e meridiaan — noord, zuid, oost én west!",
+          "options": [
+            {
+              "id": "a",
+              "text": "Brazilië"
+            },
+            {
+              "id": "b",
+              "text": "Indonesië"
+            },
+            {
+              "id": "c",
+              "text": "Frankrijk"
+            },
+            {
+              "id": "d",
+              "text": "Kiribati"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ]
+        },
+        {
+          "id": "imp-1220a341",
+          "type": "multiple_choice",
+          "prompt": "Welke taal heeft wereldwijd de meeste moedertaalsprekers?",
+          "category": "Geschiedenis & Taal",
+          "roundTitle": "Ronde 2: Misvattingen & Wereldweetjes",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Engels is de grootste taal als je tweede-taalsprekers meetelt, maar qua moedertaalsprekers wint Mandarijn (ruim 900 miljoen) met vlag en wimpel.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Engels"
+            },
+            {
+              "id": "b",
+              "text": "Mandarijn"
+            },
+            {
+              "id": "c",
+              "text": "Spaans"
+            },
+            {
+              "id": "d",
+              "text": "Hindi"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "imp-f1fd097a",
+          "type": "slider",
+          "prompt": "Hoeveel internationaal erkende landen telt het continent Afrika?",
+          "category": "Geografie",
+          "roundTitle": "Ronde 2: Misvattingen & Wereldweetjes",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Afrika telt exact 54 door de VN erkende landen — meer dan elk ander continent ter wereld. Zit je binnen 4 landen, dan scoor je!",
+          "sliderConfig": {
+            "min": 30,
+            "max": 80,
+            "step": 1,
+            "correctValue": 54,
+            "tolerance": 4,
+            "unit": "landen"
+          }
+        },
+        {
+          "id": "imp-34ca0c6a",
+          "type": "player_ranking",
+          "prompt": "Wie begint binnenkort een vage coaching-, crypto- of businesspodcast?",
+          "category": "Groepsroast",
+          "roundTitle": "Ronde 2: Misvattingen & Wereldweetjes",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "explanation": "Microfoon van Bol.com, zwarte coltrui en elke dag om 05:00 in een ijsbad. Wie zien we als eerste op Spotify?",
+          "media": {
+            "imageUrl": "[GIF: man met podcast-microfoon / 'Trust me bro' meme]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "round-3",
+      "title": "Ronde 3: Sport, Records & Nostalgie",
+      "questions": [
+        {
+          "id": "imp-0f200fd4",
+          "type": "multiple_choice",
+          "prompt": "Wie werd in 2026 de jongste Formule 1-wereldkampioen ooit?",
+          "category": "Sport",
+          "roundTitle": "Ronde 3: Sport, Records & Nostalgie",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "De 20-jarige Italiaan Kimi Antonelli pakte met Mercedes de F1-titel van 2026 en verbrak daarmee het record van Sebastian Vettel (23 jaar)!",
+          "options": [
+            {
+              "id": "a",
+              "text": "Oscar Piastri"
+            },
+            {
+              "id": "b",
+              "text": "Oliver Bearman"
+            },
+            {
+              "id": "c",
+              "text": "Max Verstappen"
+            },
+            {
+              "id": "d",
+              "text": "Kimi Antonelli"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ]
+        },
+        {
+          "id": "imp-4a8fcbce",
+          "type": "multiple_choice",
+          "prompt": "Welk land schakelde Oranje uit op het WK Voetbal 2026?",
+          "category": "Sport",
+          "roundTitle": "Ronde 3: Sport, Records & Nostalgie",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "In de zestiende finale werd het 1-1 tegen Marokko, waarna Nederland er — traditiegetrouw — via penalty's uit vloog.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Argentinië"
+            },
+            {
+              "id": "b",
+              "text": "Engeland"
+            },
+            {
+              "id": "c",
+              "text": "Marokko"
+            },
+            {
+              "id": "d",
+              "text": "Spanje"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "imp-35db9137",
+          "type": "multiple_choice",
+          "prompt": "Wie kroonde zich in 2025 tot Formule 1-wereldkampioen?",
+          "category": "Sport",
+          "roundTitle": "Ronde 3: Sport, Records & Nostalgie",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Lando Norris pakte in 2025 zijn eerste wereldtitel bij McLaren en mocht daarom in 2026 met startnummer 1 rijden.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Lando Norris"
+            },
+            {
+              "id": "b",
+              "text": "Oscar Piastri"
+            },
+            {
+              "id": "c",
+              "text": "Charles Leclerc"
+            },
+            {
+              "id": "d",
+              "text": "Max Verstappen"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "imp-7b6eaed5",
+          "type": "multi_select",
+          "prompt": "Welke 3 clubs zijn sinds hun Eredivisie-debuut NOOIT gedegradeerd?",
+          "category": "Sport",
+          "roundTitle": "Ronde 3: Sport, Records & Nostalgie",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "Naast Ajax, PSV en Feyenoord (sinds 1956) is FC Utrecht de enige club die sinds de oprichting in 1970 nooit uit de Eredivisie degradeerde. AZ vloog er in 1988 uit!",
+          "options": [
+            {
+              "id": "a",
+              "text": "FC Utrecht"
+            },
+            {
+              "id": "b",
+              "text": "AZ"
+            },
+            {
+              "id": "c",
+              "text": "PSV"
+            },
+            {
+              "id": "d",
+              "text": "Feyenoord"
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "c",
+            "d"
+          ]
+        },
+        {
+          "id": "imp-3cf9d741",
+          "type": "player_vote",
+          "prompt": "Wie zou, puur hypothetisch, een lijk het beste kunnen verbergen? Asking for a friend :)",
+          "category": "Groepsroast",
+          "roundTitle": "Ronde 3: Sport, Records & Nostalgie",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "De officiële 2025-klassieker keert terug! Kijken of de groep in 2026 nog steeds dezelfde persoon wantrouwt...",
+          "media": {
+            "imageUrl": "[GIF: Joker / Breaking Bad 'Nothing to see here' GIF]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-59534da6",
+          "type": "multiple_choice",
+          "prompt": "Welke club won in mei 2026 de UEFA Champions League-finale?",
+          "category": "Sport",
+          "roundTitle": "Ronde 3: Sport, Records & Nostalgie",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "PSG won de finale in de Puskás Aréna in Boedapest na een bloedstollende 1-1 en strafschoppen tegen Arsenal.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Arsenal"
+            },
+            {
+              "id": "b",
+              "text": "Paris Saint-Germain"
+            },
+            {
+              "id": "c",
+              "text": "Bayern München"
+            },
+            {
+              "id": "d",
+              "text": "Real Madrid"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "imp-249ab91c",
+          "type": "multiple_choice",
+          "prompt": "Op welke afstand pakte Jutta Leerdam goud in Milaan 2026?",
+          "category": "Sport",
+          "roundTitle": "Ronde 3: Sport, Records & Nostalgie",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Op de 1000 meter reed ze met 1:12,31 een olympisch record naar goud! Op de 500 meter won ze zilver achter Femke Kok.",
+          "media": {
+            "imageUrl": "[AFBEELDING: schaatsster / Olympische Winterspelen Milaan 2026]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "500 meter"
+            },
+            {
+              "id": "b",
+              "text": "Massastart"
+            },
+            {
+              "id": "c",
+              "text": "1500 meter"
+            },
+            {
+              "id": "d",
+              "text": "1000 meter"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ]
+        },
+        {
+          "id": "imp-2f63dec9",
+          "type": "open_text",
+          "prompt": "Welk Amerikaans automerk werd in 2026 het 11e team in de Formule 1?",
+          "category": "Sport",
+          "roundTitle": "Ronde 3: Sport, Records & Nostalgie",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "Cadillac stapte in 2026 in als gloednieuw 11e team op de grid, met ervaren rotten Sergio Pérez en Valtteri Bottas achter het stuur!",
+          "acceptedAnswers": [
+            "Cadillac",
+            "Cadillac F1",
+            "Cadillac Formula 1"
+          ]
+        },
+        {
+          "id": "imp-87644cba",
+          "type": "true_false",
+          "prompt": "Kylian Mbappé maakte tijdens het WK 2026 maar liefst 10 goals.",
+          "category": "Sport",
+          "roundTitle": "Ronde 3: Sport, Records & Nostalgie",
+          "timeLimitSec": 20,
+          "basePoints": 1000,
+          "explanation": "Met 10 treffers pakte Mbappé opnieuw de Gouden Schoen én schoot hij zichzelf voorbij Miroslav Klose als WK-topscorer aller tijden!",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ]
+        },
+        {
+          "id": "imp-85425721",
+          "type": "multiple_choice",
+          "prompt": "In welke stad werden de Olympische Zomerspelen van 1928 gehouden?",
+          "category": "Sport",
+          "roundTitle": "Ronde 3: Sport, Records & Nostalgie",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "De enige keer ooit in Nederland! Het Olympisch Stadion in Amsterdam werd speciaal voor die Spelen gebouwd — en het olympisch vuur brandde er voor het eerst.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Parijs"
+            },
+            {
+              "id": "b",
+              "text": "Londen"
+            },
+            {
+              "id": "c",
+              "text": "Amsterdam"
+            },
+            {
+              "id": "d",
+              "text": "Antwerpen"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "imp-4372877e",
+          "type": "multiple_choice",
+          "prompt": "Welk land won in 1930 het allereerste WK Voetbal ooit?",
+          "category": "Sport",
+          "roundTitle": "Ronde 3: Sport, Records & Nostalgie",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Gastland Uruguay versloeg buurland Argentinië met 4-2 in Montevideo. Slechts 13 landen deden mee omdat de bootreis naar Zuid-Amerika te lang duurde.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Uruguay"
+            },
+            {
+              "id": "b",
+              "text": "Italië"
+            },
+            {
+              "id": "c",
+              "text": "Brazilië"
+            },
+            {
+              "id": "d",
+              "text": "Argentinië"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "imp-5690e215",
+          "type": "player_ranking",
+          "prompt": "Wie is de allerslechtste verliezer bij een spelletje of potje padel?",
+          "category": "Groepsroast",
+          "roundTitle": "Ronde 3: Sport, Records & Nostalgie",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "explanation": "Racket tegen het glas, smoesjes over de verlichting of de spelregels opnieuw opzoeken. Dion, voel je je aangesproken?",
+          "media": {
+            "imageUrl": "[GIF: boze tennisser/sporter die racket kapot slaat]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-515c7d30",
+          "type": "multiple_choice",
+          "prompt": "Welke animatiefilm uit 2025 brak het record met >2,2 miljard dollar?",
+          "category": "Popcultuur & Media",
+          "roundTitle": "Ronde 3: Sport, Records & Nostalgie",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "De Chinese animatiehit Ne Zha 2 verpulverde alle bioscooprecords voor animatiefilms! ⏸️ KORTE PAUZE NA RONDE 3 — tijd om bij te schenken!",
+          "options": [
+            {
+              "id": "a",
+              "text": "Inside Out 2"
+            },
+            {
+              "id": "b",
+              "text": "Ne Zha 2"
+            },
+            {
+              "id": "c",
+              "text": "Zootopia 2"
+            },
+            {
+              "id": "d",
+              "text": "Frozen 2"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "round-4",
+      "title": "Ronde 4: Persoonlijk & Groepschaos (Na de pauze)",
+      "questions": [
+        {
+          "id": "imp-150a3af4",
+          "type": "multiple_choice",
+          "prompt": "Uit welk jaar komt deze legendarische throwback-foto?",
+          "category": "Persoonlijk",
+          "roundTitle": "Ronde 4: Persoonlijk & Groepschaos (Na de pauze)",
+          "timeLimitSec": 20,
+          "basePoints": 1000,
+          "explanation": "[HOST: pas jaartallen, Goed Antwoord en verhaaltje aan op jouw gekozen throwback-foto!] Wat waren we toen nog onschuldig...",
+          "media": {
+            "imageUrl": "[UPLOAD: throwback-foto-groep.jpg]",
+            "blurReveal": true
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "2017"
+            },
+            {
+              "id": "b",
+              "text": "2019"
+            },
+            {
+              "id": "c",
+              "text": "2021"
+            },
+            {
+              "id": "d",
+              "text": "2023"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "imp-a975d486",
+          "type": "pin_image",
+          "prompt": "Wie sprak ooit dit legendarische audiofragment uit? Pin het gezicht!",
+          "category": "Persoonlijk",
+          "roundTitle": "Ronde 4: Persoonlijk & Groepschaos (Na de pauze)",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "[HOST: zet Goed Antwoord op de exacte x,y van het gezicht op de groepsfoto en vul de context in!] Deze quote achtervolgt je voor altijd.",
+          "media": {
+            "imageUrl": "[UPLOAD: groepsfoto-2026.jpg]",
+            "audioUrl": "[UPLOAD: groepsquote-2026.mp3]"
+          },
+          "pinConfig": {
+            "targetX": 0.5,
+            "targetY": 0.5,
+            "radius": 0.09
+          }
+        },
+        {
+          "id": "imp-7de9a6d6",
+          "type": "slider",
+          "prompt": "Hoeveel potjes padel heeft Dion in 2026 ongeveer gespeeld?",
+          "category": "Persoonlijk",
+          "roundTitle": "Ronde 4: Persoonlijk & Groepschaos (Na de pauze)",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "[HOST: check het echte aantal vooraf stiekem bij Dion (bijv. via Playtomic) en pas Goed Antwoord/Min/Max aan!] Padel-psycho status: officieel bevestigd.",
+          "media": {
+            "imageUrl": "[AFBEELDING: overdreven fanatieke padel-meme of Playtomic-screenshot]"
+          },
+          "sliderConfig": {
+            "min": 0,
+            "max": 150,
+            "step": 5,
+            "correctValue": 65,
+            "tolerance": 10,
+            "unit": "potjes"
+          }
+        },
+        {
+          "id": "imp-2687ebb7",
+          "type": "multiple_choice",
+          "prompt": "Welk kersvers 'prof-spiritueel' diploma behaalde Agnes in 2026?",
+          "category": "Persoonlijk",
+          "roundTitle": "Ronde 4: Persoonlijk & Groepschaos (Na de pauze)",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Gefeliciteerd Agnes! Voortaan vragen we niet meer om een paracetamolletje, maar om een holistische chakra-reset.",
+          "media": {
+            "imageUrl": "[AFBEELDING: zweverige wierook / kristallen / zen-meme]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Paardenfluisteraar"
+            },
+            {
+              "id": "b",
+              "text": "Aura-accountant"
+            },
+            {
+              "id": "c",
+              "text": "Kristallen-coach 2.0"
+            },
+            {
+              "id": "d",
+              "text": "Holistisch therapeut"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ]
+        },
+        {
+          "id": "imp-76218d39",
+          "type": "player_vote",
+          "prompt": "Wie krijgt eerder een nieuw diploma: Kai of een koetspaard?",
+          "category": "Groepsroast",
+          "roundTitle": "Ronde 4: Persoonlijk & Groepschaos (Na de pauze)",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Geen stress Kai, nog een extra studiejaar telt gewoon als 'extra verdieping'. En Francis & Jack kunnen dat paard alvast inschrijven!",
+          "media": {
+            "imageUrl": "[GIF: 'It's been 84 years' Titanic meme]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "fun_only",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-cc8b6416",
+          "type": "word_cloud",
+          "prompt": "Deel je beste mop of gênantste 2026-verhaal! Winnaar deelt uit!",
+          "category": "IJsbreker",
+          "roundTitle": "Ronde 4: Persoonlijk & Groepschaos (Na de pauze)",
+          "timeLimitSec": 30,
+          "basePoints": 250,
+          "explanation": "Typ snel iets scherps — de groep kiest de winnaar en die mag een flinke slok of shot uitdelen! (250 deelnamepunten)",
+          "media": {
+            "imageUrl": "[GIF: iemand die keihard lacht / 'Comedy gold']"
+          }
+        },
+        {
+          "id": "imp-2d29feeb",
+          "type": "multiple_choice",
+          "prompt": "In welk land wonen ongeveer vijf keer zoveel schapen als mensen?",
+          "category": "Geografie",
+          "roundTitle": "Ronde 4: Persoonlijk & Groepschaos (Na de pauze)",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Nieuw-Zeeland telt zo'n 5 miljoen inwoners tegenover dik 23 miljoen schapen. Files bestaan daar vooral uit wol.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Nieuw-Zeeland"
+            },
+            {
+              "id": "b",
+              "text": "Ierland"
+            },
+            {
+              "id": "c",
+              "text": "Schotland"
+            },
+            {
+              "id": "d",
+              "text": "Australië"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "imp-424c60f8",
+          "type": "player_ranking",
+          "prompt": "Wie verandert in 2027 als volgende van bankhanger naar totale werkrat?",
+          "category": "Groepsroast",
+          "roundTitle": "Ronde 4: Persoonlijk & Groepschaos (Na de pauze)",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "explanation": "Julie maakte in 2026 de ultieme plot twist van elke dag thuis naar full-time werkrat. Wie gaat haar achterna?",
+          "media": {
+            "imageUrl": "[GIF: kat die razendsnel op een laptop typt]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-e962a4ff",
+          "type": "multiple_choice",
+          "prompt": "Welke film bracht wereldwijd (zonder inflatie) het meeste geld op?",
+          "category": "Popcultuur & Media",
+          "roundTitle": "Ronde 4: Persoonlijk & Groepschaos (Na de pauze)",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Avengers: Endgame staat eind 2026 weer bovenaan met $2,94 miljard, nipt voor Avatar ($2,92 miljard) en de 2026-hit Spider-Man: Brand New Day!",
+          "media": {
+            "imageUrl": "[AFBEELDING-DECOY: blauwe Na'vi uit Avatar]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Avatar"
+            },
+            {
+              "id": "b",
+              "text": "Titanic"
+            },
+            {
+              "id": "c",
+              "text": "Avengers: Endgame"
+            },
+            {
+              "id": "d",
+              "text": "Spider-Man: Brand New Day"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "imp-a6ca92c7",
+          "type": "multiple_choice",
+          "prompt": "Welke Europese hoofdstad ligt het meest noordelijk?",
+          "category": "Geografie",
+          "roundTitle": "Ronde 4: Persoonlijk & Groepschaos (Na de pauze)",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Reykjavik (IJsland) ligt op 64° noorderbreedte — ruim noordelijker dan Helsinki (60°) en Oslo (59°). En toch vriest het er minder hard dan je denkt!",
+          "options": [
+            {
+              "id": "a",
+              "text": "Reykjavik"
+            },
+            {
+              "id": "b",
+              "text": "Helsinki"
+            },
+            {
+              "id": "c",
+              "text": "Oslo"
+            },
+            {
+              "id": "d",
+              "text": "Stockholm"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "imp-5ff9affb",
+          "type": "true_false",
+          "prompt": "Bananen zijn botanisch gezien bessen, maar aardbeien niet.",
+          "category": "Wetenschap & Natuur",
+          "roundTitle": "Ronde 4: Persoonlijk & Groepschaos (Na de pauze)",
+          "timeLimitSec": 20,
+          "basePoints": 1000,
+          "explanation": "Een aardbei is een schijnvrucht met zaadjes aan de buitenkant; bananen, kiwi's en zelfs watermeloenen zijn officieel wél bessen!",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ]
+        },
+        {
+          "id": "imp-c569940d",
+          "type": "player_vote",
+          "prompt": "Wie stuurt na één leuke date al stiekem babynamen door?",
+          "category": "Groepsroast",
+          "roundTitle": "Ronde 4: Persoonlijk & Groepschaos (Na de pauze)",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "Op date 1 al aan het kijken of de achternamen leuk klinken bij elkaar. Wie is onze grootste hopeloze romanticus?",
+          "media": {
+            "imageUrl": "[GIF: overenthousiaste bruiloft/trouwring meme]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "round-5",
+      "title": "Ronde 5: Wetenschap, Bizarre Natuur & Popcultuur",
+      "questions": [
+        {
+          "id": "imp-980160c7",
+          "type": "multiple_choice",
+          "prompt": "Op welke planeet duurt één dag langer dan één heel jaar?",
+          "category": "Wetenschap & Natuur",
+          "roundTitle": "Ronde 5: Wetenschap, Bizarre Natuur & Popcultuur",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Venus draait zo tergend traag (en achterstevoren!) om zijn as dat één Venusiaanse dag 243 aardse dagen duurt, tegenover 225 dagen voor een rondje zon.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Mercurius"
+            },
+            {
+              "id": "b",
+              "text": "Jupiter"
+            },
+            {
+              "id": "c",
+              "text": "Venus"
+            },
+            {
+              "id": "d",
+              "text": "Neptunus"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "imp-3f9ce8ac",
+          "type": "multiple_choice",
+          "prompt": "Welk dier op deze close-up heeft opvallende rechthoekige pupillen?",
+          "category": "Wetenschap & Natuur",
+          "roundTitle": "Ronde 5: Wetenschap, Bizarre Natuur & Popcultuur",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Geiten (en schapen) hebben horizontale, rechthoekige pupillen voor een panoramisch zicht van ruim 320 graden tegen roofdieren.",
+          "media": {
+            "imageUrl": "[AFBEELDING: extreme close-up van het oog van een geit]",
+            "blurReveal": true
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Uil"
+            },
+            {
+              "id": "b",
+              "text": "Geit"
+            },
+            {
+              "id": "c",
+              "text": "Kat"
+            },
+            {
+              "id": "d",
+              "text": "Kameleon"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "imp-6fe47502",
+          "type": "ranking",
+          "prompt": "Zet deze 4 bedrijven/producten van OUDST (boven) naar NIEUWST.",
+          "category": "Popcultuur & Media",
+          "roundTitle": "Ronde 5: Wetenschap, Bizarre Natuur & Popcultuur",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "explanation": "Netflix begon al in 1997 (met dvd's per post!), gevolgd door de eerste iPhone (2007), Spotify (2008) en WhatsApp (2009).",
+          "rankingItems": [
+            {
+              "id": "rank-1",
+              "text": "WhatsApp"
+            },
+            {
+              "id": "rank-2",
+              "text": "iPhone"
+            },
+            {
+              "id": "rank-3",
+              "text": "Netflix"
+            },
+            {
+              "id": "rank-4",
+              "text": "Spotify"
+            }
+          ],
+          "correctOptionIds": [
+            "rank-3",
+            "rank-2",
+            "rank-4",
+            "rank-1"
+          ]
+        },
+        {
+          "id": "imp-df61fd9f",
+          "type": "multiple_choice",
+          "prompt": "Welk orgaan weegt 2% van je lichaam, maar slurpt ~20% energie?",
+          "category": "Wetenschap & Natuur",
+          "roundTitle": "Ronde 5: Wetenschap, Bizarre Natuur & Popcultuur",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Je brein is een enorme stroomvreter — zelfs als je alleen maar op de bank zit te scrollen of een quizvraag probeert te gokken.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Het hart"
+            },
+            {
+              "id": "b",
+              "text": "De lever"
+            },
+            {
+              "id": "c",
+              "text": "De nieren"
+            },
+            {
+              "id": "d",
+              "text": "De hersenen"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ]
+        },
+        {
+          "id": "imp-5a11c607",
+          "type": "multi_select",
+          "prompt": "Welke 2 dieren kunnen biologisch gezien NIET achteruitlopen?",
+          "category": "Wetenschap & Natuur",
+          "roundTitle": "Ronde 5: Wetenschap, Bizarre Natuur & Popcultuur",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "Precies daarom staan de kangoeroe en de emoe op het nationale wapen van Australië: symbool voor een land dat alleen vooruit gaat!",
+          "options": [
+            {
+              "id": "a",
+              "text": "Kangoeroe"
+            },
+            {
+              "id": "b",
+              "text": "Emoe"
+            },
+            {
+              "id": "c",
+              "text": "Olifant"
+            },
+            {
+              "id": "d",
+              "text": "Nijlpaard"
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "id": "imp-4a22d289",
+          "type": "player_ranking",
+          "prompt": "Wie zou emigreren naar Thailand of Bali? (En cursusverkoper worden)",
+          "category": "Groepsroast",
+          "roundTitle": "Ronde 5: Wetenschap, Bizarre Natuur & Popcultuur",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "explanation": "Onze 2e officiële 2025-callback! Nu Agnes haar diploma Holistisch Therapeut op zak heeft, wordt de strijd om plek 1 extra spannend...",
+          "media": {
+            "imageUrl": "[GIF: zonsondergang op Bali / 'Namaste' spiritual meme]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-76ce7ac7",
+          "type": "multiple_choice",
+          "prompt": "Uit welk land komt speelgoedgigant LEGO oorspronkelijk?",
+          "category": "Popcultuur & Media",
+          "roundTitle": "Ronde 5: Wetenschap, Bizarre Natuur & Popcultuur",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "LEGO werd in 1932 opgericht in Billund, Denemarken. De naam komt van het Deense 'leg godt' — oftewel 'speel goed' (en auw onder je blote voet).",
+          "options": [
+            {
+              "id": "a",
+              "text": "Denemarken"
+            },
+            {
+              "id": "b",
+              "text": "Zweden"
+            },
+            {
+              "id": "c",
+              "text": "Duitsland"
+            },
+            {
+              "id": "d",
+              "text": "Noorwegen"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "imp-47c8d313",
+          "type": "multiple_choice",
+          "prompt": "Welk voedingsmiddel bederft onder goede opslag praktisch nooit?",
+          "category": "Wetenschap & Natuur",
+          "roundTitle": "Ronde 5: Wetenschap, Bizarre Natuur & Popcultuur",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Archeologen vonden 3.000 jaar oude potten honing in Egyptische graven die nog steeds eetbaar waren. Bacteriën overleven het lage vochtgehalte niet.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Olijfolie"
+            },
+            {
+              "id": "b",
+              "text": "Pindakaas"
+            },
+            {
+              "id": "c",
+              "text": "Honing"
+            },
+            {
+              "id": "d",
+              "text": "Gedroogde pasta"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "imp-d3ec03a9",
+          "type": "slider",
+          "prompt": "Uit hoeveel botten bestaat het skelet van een volwassen mens?",
+          "category": "Wetenschap & Natuur",
+          "roundTitle": "Ronde 5: Wetenschap, Bizarre Natuur & Popcultuur",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Een volwassene heeft 206 botten. Grappig detail: baby's worden geboren met rond de 270 botten, die later aan elkaar groeien!",
+          "sliderConfig": {
+            "min": 100,
+            "max": 350,
+            "step": 1,
+            "correctValue": 206,
+            "tolerance": 15,
+            "unit": "botten"
+          }
+        },
+        {
+          "id": "imp-0ae0144f",
+          "type": "multiple_choice",
+          "prompt": "Welk land won in mei 2026 het Eurovisie Songfestival in Wenen?",
+          "category": "Popcultuur & Media",
+          "roundTitle": "Ronde 5: Wetenschap, Bizarre Natuur & Popcultuur",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Bulgarije won voor het eerst ooit dankzij DARA met 'Bangaranga' (516 punten). Nederland deed in 2026 trouwens helemaal niet mee!",
+          "options": [
+            {
+              "id": "a",
+              "text": "Zweden"
+            },
+            {
+              "id": "b",
+              "text": "Bulgarije"
+            },
+            {
+              "id": "c",
+              "text": "Italië"
+            },
+            {
+              "id": "d",
+              "text": "Oekraïne"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "imp-2a577c7c",
+          "type": "multiple_choice",
+          "prompt": "Welk dier heeft vingerafdrukken die bijna gelijk zijn aan de onze?",
+          "category": "Wetenschap & Natuur",
+          "roundTitle": "Ronde 5: Wetenschap, Bizarre Natuur & Popcultuur",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Zelfs onder een elektronenmicroscoop zijn vingerafdrukken van een koala nauwelijks te onderscheiden van menselijke — handig alibi op een plaats delict!",
+          "media": {
+            "imageUrl": "[AFBEELDING-DECOY: hand van een chimpansee]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Chimpansee"
+            },
+            {
+              "id": "b",
+              "text": "Dolfijn"
+            },
+            {
+              "id": "c",
+              "text": "Wasbeer"
+            },
+            {
+              "id": "d",
+              "text": "Koala"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ]
+        },
+        {
+          "id": "imp-a0cafbe3",
+          "type": "multiple_choice",
+          "prompt": "Welke game verkocht wereldwijd (alle versies) >500 mln stuks?",
+          "category": "Popcultuur & Media",
+          "roundTitle": "Ronde 5: Wetenschap, Bizarre Natuur & Popcultuur",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Tetris staat met zo'n 520 miljoen verkochte exemplaren (alle versies samen) nog steeds op #1, al hijgt Minecraft (~425 mln) in de nek.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tetris"
+            },
+            {
+              "id": "b",
+              "text": "Grand Theft Auto V"
+            },
+            {
+              "id": "c",
+              "text": "Minecraft"
+            },
+            {
+              "id": "d",
+              "text": "Super Mario Bros."
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "imp-48867b81",
+          "type": "player_vote",
+          "prompt": "Wie overleeft een zombie-apocalyps korter dan 10 minuten?",
+          "category": "Groepsroast",
+          "roundTitle": "Ronde 5: Wetenschap, Bizarre Natuur & Popcultuur",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "Struikelt over eigen veters of gaat eerst een selfie maken met een zombie. Wie valt als allereerste af?",
+          "media": {
+            "imageUrl": "[GIF: The Walking Dead / rennende zombies meme]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "round-6",
+      "title": "Ronde 6: De Finale (Sneller & Pittiger)",
+      "questions": [
+        {
+          "id": "imp-76d60b16",
+          "type": "multiple_choice",
+          "prompt": "Welke berg is van voet (zeebodem) tot top het hoogst ter wereld?",
+          "category": "Geografie",
+          "roundTitle": "Ronde 6: De Finale (Sneller & Pittiger)",
+          "timeLimitSec": 20,
+          "basePoints": 1200,
+          "explanation": "Mauna Kea op Hawaï is vanaf de oceaanbodem ruim 10.200 meter hoog — bijna 1,4 km hoger dan Mount Everest (8.849 m boven zeeniveau)!",
+          "media": {
+            "imageUrl": "[AFBEELDING-DECOY: besneeuwde top van Mount Everest]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Mount Everest"
+            },
+            {
+              "id": "b",
+              "text": "K2"
+            },
+            {
+              "id": "c",
+              "text": "Mauna Kea"
+            },
+            {
+              "id": "d",
+              "text": "Kilimanjaro"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "imp-67de0c65",
+          "type": "multiple_choice",
+          "prompt": "Welke Amerikaanse stad ligt geografisch gezien het meest WESTELIJK?",
+          "category": "Geografie",
+          "roundTitle": "Ronde 6: De Finale (Sneller & Pittiger)",
+          "timeLimitSec": 20,
+          "basePoints": 1200,
+          "explanation": "Door de schuine kustlijn van Californië ligt Reno (in het binnenland van Nevada!) ruim 130 km verder naar het westen dan kuststad Los Angeles.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Reno (Nevada)"
+            },
+            {
+              "id": "b",
+              "text": "Los Angeles"
+            },
+            {
+              "id": "c",
+              "text": "Las Vegas"
+            },
+            {
+              "id": "d",
+              "text": "Phoenix"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "imp-f0192699",
+          "type": "true_false",
+          "prompt": "Door het Panamakanaal naar de Stille Oceaan vaar je oostwaarts.",
+          "category": "Geografie",
+          "roundTitle": "Ronde 6: De Finale (Sneller & Pittiger)",
+          "timeLimitSec": 20,
+          "basePoints": 1200,
+          "explanation": "Panama maakt een gekke S-bocht: de ingang aan de Stille Oceaan ligt zuidoostelijker dan de ingang aan de Atlantische kant!",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ]
+        },
+        {
+          "id": "imp-ffb70dec",
+          "type": "multiple_choice",
+          "prompt": "Welk bekend Formule 1-circuit herken je op deze foto?",
+          "category": "Sport",
+          "roundTitle": "Ronde 6: De Finale (Sneller & Pittiger)",
+          "timeLimitSec": 20,
+          "basePoints": 1200,
+          "explanation": "Ons eigen Circuit Zandvoort in de duinen, herkenbaar aan de Tarzanbocht en de steile kombocht bij de Arie Luyendykbocht!",
+          "media": {
+            "imageUrl": "[AFBEELDING: luchtfoto of baanlay-out van Circuit Zandvoort zonder tekst]",
+            "blurReveal": true
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Monza"
+            },
+            {
+              "id": "b",
+              "text": "Red Bull Ring"
+            },
+            {
+              "id": "c",
+              "text": "Silverstone"
+            },
+            {
+              "id": "d",
+              "text": "Circuit Zandvoort"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ]
+        },
+        {
+          "id": "imp-0502cec3",
+          "type": "open_text",
+          "prompt": "Welk land heeft de oudste nog gebruikte nationale vlag (sinds 1219)?",
+          "category": "Geografie",
+          "roundTitle": "Ronde 6: De Finale (Sneller & Pittiger)",
+          "timeLimitSec": 25,
+          "basePoints": 1200,
+          "explanation": "De Deense Dannebrog wappert volgens de overlevering al sinds 1219 — ruim 800 jaar hetzelfde strakke rood-witte design.",
+          "acceptedAnswers": [
+            "Denemarken",
+            "Denmark",
+            "Deense vlag"
+          ]
+        },
+        {
+          "id": "imp-b81539c0",
+          "type": "multiple_choice",
+          "prompt": "Wat bestond eerder: de Universiteit van Oxford of het Azteekse Rijk?",
+          "category": "Geschiedenis & Taal",
+          "roundTitle": "Ronde 6: De Finale (Sneller & Pittiger)",
+          "timeLimitSec": 20,
+          "basePoints": 1200,
+          "explanation": "In Oxford werd al rond 1096 lesgegeven, terwijl de Azteken hun hoofdstad Tenochtitlan pas in 1325 stichtten — meer dan 200 jaar later!",
+          "options": [
+            {
+              "id": "a",
+              "text": "Het Azteekse Rijk"
+            },
+            {
+              "id": "b",
+              "text": "Universiteit van Oxford"
+            },
+            {
+              "id": "c",
+              "text": "Beide rond 1450"
+            },
+            {
+              "id": "d",
+              "text": "Geen van beide vóór 1600"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "imp-9e7d40e5",
+          "type": "ranking",
+          "prompt": "Zet deze 4 landen van GROOTST (boven) naar KLEINST in oppervlakte.",
+          "category": "Geografie",
+          "roundTitle": "Ronde 6: De Finale (Sneller & Pittiger)",
+          "timeLimitSec": 35,
+          "basePoints": 1200,
+          "explanation": "Brazilië (8,5 mln km²) wint het van Australië (7,7 mln), gevolgd door India (3,3 mln) en Argentinië (2,8 mln).",
+          "rankingItems": [
+            {
+              "id": "rank-1",
+              "text": "India"
+            },
+            {
+              "id": "rank-2",
+              "text": "Brazilië"
+            },
+            {
+              "id": "rank-3",
+              "text": "Argentinië"
+            },
+            {
+              "id": "rank-4",
+              "text": "Australië"
+            }
+          ],
+          "correctOptionIds": [
+            "rank-2",
+            "rank-4",
+            "rank-1",
+            "rank-3"
+          ]
+        },
+        {
+          "id": "imp-62c004e6",
+          "type": "multiple_choice",
+          "prompt": "Welk land won de knotsgekke troostfinale (6-4) op het WK 2026?",
+          "category": "Sport",
+          "roundTitle": "Ronde 6: De Finale (Sneller & Pittiger)",
+          "timeLimitSec": 20,
+          "basePoints": 1200,
+          "explanation": "Engeland versloeg Frankrijk in Miami met een krankzinnige 6-4 en pakte daarmee brons op het WK 2026!",
+          "options": [
+            {
+              "id": "a",
+              "text": "Frankrijk"
+            },
+            {
+              "id": "b",
+              "text": "Brazilië"
+            },
+            {
+              "id": "c",
+              "text": "Engeland"
+            },
+            {
+              "id": "d",
+              "text": "België"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "imp-54258489",
+          "type": "multiple_choice",
+          "prompt": "Welk land heeft geen enkele permanente rivier binnen zijn grenzen?",
+          "category": "Geografie",
+          "roundTitle": "Ronde 6: De Finale (Sneller & Pittiger)",
+          "timeLimitSec": 20,
+          "basePoints": 1200,
+          "explanation": "Saoedi-Arabië is het grootste land ter wereld zonder permanente rivier — ze hebben alleen droge wadi's die na regen tijdelijk volstromen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Jordanië"
+            },
+            {
+              "id": "b",
+              "text": "Mongolië"
+            },
+            {
+              "id": "c",
+              "text": "Namibië"
+            },
+            {
+              "id": "d",
+              "text": "Saoedi-Arabië"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ]
+        },
+        {
+          "id": "imp-c1231642",
+          "type": "multiple_choice",
+          "prompt": "Welk metaal heeft het hoogste smeltpunt ter wereld (3.422 °C)?",
+          "category": "Wetenschap & Natuur",
+          "roundTitle": "Ronde 6: De Finale (Sneller & Pittiger)",
+          "timeLimitSec": 20,
+          "basePoints": 1200,
+          "explanation": "Wolfraam (tungsten, symbool W) smelt pas bij 3.422 °C — precies daarom zat het vroeger in gloeilampen en nu in raketonderdelen.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Wolfraam"
+            },
+            {
+              "id": "b",
+              "text": "Titanium"
+            },
+            {
+              "id": "c",
+              "text": "Platina"
+            },
+            {
+              "id": "d",
+              "text": "Goud"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "imp-a26c9884",
+          "type": "multiple_choice",
+          "prompt": "Welk wereldmerk begon ooit in 1865 als een papierfabriek?",
+          "category": "Popcultuur & Media",
+          "roundTitle": "Ronde 6: De Finale (Sneller & Pittiger)",
+          "timeLimitSec": 20,
+          "basePoints": 1200,
+          "explanation": "Nokia begon als houtpulp- en papiermolen bij een Finse rivier, maakte later rubberlaarzen en autobanden, en uiteindelijk de onverwoestbare 3310.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Samsung"
+            },
+            {
+              "id": "b",
+              "text": "Nokia"
+            },
+            {
+              "id": "c",
+              "text": "Sony"
+            },
+            {
+              "id": "d",
+              "text": "Toyota"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "imp-7d75b97c",
+          "type": "player_ranking",
+          "prompt": "Finale-oordeel: wie was de grootste MVP van onze groep in 2026?",
+          "category": "Groepsroast",
+          "roundTitle": "Ronde 6: De Finale (Sneller & Pittiger)",
+          "timeLimitSec": 35,
+          "basePoints": 1200,
+          "explanation": "Tijd voor liefde vóór de einduitslag! Van koetsen en padel tot holistische wijsheid en werkrat-energie — proost op 2027!",
+          "media": {
+            "imageUrl": "[GIF: champagnefles openen / confetti feest GIF]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "fun_only",
+            "allowSelfVote": false
+          }
+        }
+      ]
+    }
+  ],
+  "rerollPool": {
+    " Geografie & Wereld": [
+      {
+        "id": "imp-a25e79f5",
+        "type": "multiple_choice",
+        "prompt": "Welk Europees land heeft maar liefst 4 officiële landstalen?",
+        "category": " Geografie & Wereld",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "In Zwitserland zijn Duits, Frans, Italiaans én Reto-Romaans alle vier officiële landstalen.",
+        "options": [
+          {
+            "id": "a",
+            "text": "België"
+          },
+          {
+            "id": "b",
+            "text": "Spanje"
+          },
+          {
+            "id": "c",
+            "text": "Luxemburg"
+          },
+          {
+            "id": "d",
+            "text": "Zwitserland"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      },
+      {
+        "id": "imp-a9ff5dd8",
+        "type": "true_false",
+        "prompt": "Rusland heeft een groter oppervlak dan de dwergplaneet Pluto.",
+        "category": " Geografie & Wereld",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Rusland beslaat ongeveer 17,1 miljoen km², terwijl de hele dwergplaneet Pluto blijft steken op ~16,7 miljoen km².",
+        "options": [
+          {
+            "id": "true",
+            "text": "Waar"
+          },
+          {
+            "id": "false",
+            "text": "Niet waar"
+          }
+        ],
+        "correctOptionIds": [
+          "true"
+        ]
+      },
+      {
+        "id": "imp-1c0b243b",
+        "type": "open_text",
+        "prompt": "Welk kleinste onafhankelijke land ter wereld ligt midden in Rome?",
+        "category": " Geografie & Wereld",
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": "Vaticaanstad is slechts 0,49 km² groot — je wandelt er binnen twintig minuten helemaal omheen.",
+        "acceptedAnswers": [
+          "Vaticaanstad",
+          "Vaticaan",
+          "Vatican City"
+        ]
+      },
+      {
+        "id": "imp-d019f66f",
+        "type": "multiple_choice",
+        "prompt": "Welk Zuid-Amerikaans land heeft Nederlands als officiële taal?",
+        "category": " Geografie & Wereld",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Suriname is het enige land in Zuid-Amerika waar Nederlands de officiële bestuurstaal is.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Suriname"
+          },
+          {
+            "id": "b",
+            "text": "Guyana"
+          },
+          {
+            "id": "c",
+            "text": "Frans-Guyana"
+          },
+          {
+            "id": "d",
+            "text": "Belize"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    ],
+    "⚽ Sport & Formule 1": [
+      {
+        "id": "imp-bd64d64f",
+        "type": "multiple_choice",
+        "prompt": "Hoeveel spelers staan er op de baan bij een standaard potje padel?",
+        "category": "⚽ Sport & Formule 1",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Padel wordt bijna altijd in dubbelspel (2 tegen 2) gespeeld. Dion had deze binnen 0,3 seconden goed.",
+        "options": [
+          {
+            "id": "a",
+            "text": "2"
+          },
+          {
+            "id": "b",
+            "text": "4"
+          },
+          {
+            "id": "c",
+            "text": "6"
+          },
+          {
+            "id": "d",
+            "text": "8"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      },
+      {
+        "id": "imp-1739a723",
+        "type": "multiple_choice",
+        "prompt": "Welk land won het WK Voetbal voor mannen het vaakst (5 keer)?",
+        "category": "⚽ Sport & Formule 1",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Brazilië blijft met vijf wereldtitels (1958, 1962, 1970, 1994 en 2002) nog altijd alleen recordhouder.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Duitsland"
+          },
+          {
+            "id": "b",
+            "text": "Italië"
+          },
+          {
+            "id": "c",
+            "text": "Brazilië"
+          },
+          {
+            "id": "d",
+            "text": "Argentinië"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      },
+      {
+        "id": "imp-d277811e",
+        "type": "true_false",
+        "prompt": "Bij darten is de hoogst mogelijke uitgooi met 3 pijlen 170.",
+        "category": "⚽ Sport & Formule 1",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "De 'Big Fish': Triple 20, Triple 20 en eindigen op de Bullseye (50) — samen exact 170 punten.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Waar"
+          },
+          {
+            "id": "false",
+            "text": "Niet waar"
+          }
+        ],
+        "correctOptionIds": [
+          "true"
+        ]
+      },
+      {
+        "id": "imp-e49f3fcc",
+        "type": "multiple_choice",
+        "prompt": "Op welk F1-circuit ligt de beroemde bocht Eau Rouge / Raidillon?",
+        "category": "⚽ Sport & Formule 1",
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": "Eau Rouge en Raidillon liggen op het Belgische circuit van Spa-Francorchamps in de Ardennen.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Spa-Francorchamps"
+          },
+          {
+            "id": "b",
+            "text": "Monza"
+          },
+          {
+            "id": "c",
+            "text": "Monaco"
+          },
+          {
+            "id": "d",
+            "text": "Silverstone"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      }
+    ],
+    "溺 Wetenschap & Natuur": [
+      {
+        "id": "imp-ca0ddd6f",
+        "type": "multiple_choice",
+        "prompt": "Welke bloedgroep geldt als universele donor voor rode bloedcellen?",
+        "category": "溺 Wetenschap & Natuur",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "O-negatief heeft geen A-, B- of rhesus-antigenen, waardoor het in noodgevallen aan bijna elke patiënt gegeven kan worden.",
+        "options": [
+          {
+            "id": "a",
+            "text": "AB+"
+          },
+          {
+            "id": "b",
+            "text": "O+"
+          },
+          {
+            "id": "c",
+            "text": "A+"
+          },
+          {
+            "id": "d",
+            "text": "O-"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      },
+      {
+        "id": "imp-6d9cf593",
+        "type": "true_false",
+        "prompt": "Haaien zwemmen op aarde al langer rond dan er bomen bestaan.",
+        "category": "溺 Wetenschap & Natuur",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "De oudste haaienfossielen zijn ruim 400 miljoen jaar oud, terwijl de eerste echte bomen zo'n 350 miljoen jaar geleden ontstonden.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Waar"
+          },
+          {
+            "id": "false",
+            "text": "Niet waar"
+          }
+        ],
+        "correctOptionIds": [
+          "true"
+        ]
+      },
+      {
+        "id": "imp-7cb5d502",
+        "type": "multiple_choice",
+        "prompt": "Welk gas vormt het grootste deel (~78%) van de lucht om ons heen?",
+        "category": "溺 Wetenschap & Natuur",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "De meeste mensen denken meteen aan zuurstof, maar dat is maar ~21%. Stikstof domineert met zo'n 78%.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Zuurstof"
+          },
+          {
+            "id": "b",
+            "text": "Koolstofdioxide"
+          },
+          {
+            "id": "c",
+            "text": "Stikstof"
+          },
+          {
+            "id": "d",
+            "text": "Argon"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      },
+      {
+        "id": "imp-33ce5ff4",
+        "type": "open_text",
+        "prompt": "Welk chemisch element heeft het symbool 'Au'?",
+        "category": "溺 Wetenschap & Natuur",
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": "Au komt van het Latijnse woord 'aurum' (goud). Dus als iemand op je gouden ketting gaat staan: 'Au!'",
+        "acceptedAnswers": [
+          "Goud",
+          "Gold"
+        ]
+      }
+    ],
+    " Popcultuur & Historie": [
+      {
+        "id": "imp-43f2a0c0",
+        "type": "multiple_choice",
+        "prompt": "Uit welk land komt de Netflix-hitserie Squid Game oorspronkelijk?",
+        "category": " Popcultuur & Historie",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Squid Game is een Zuid-Koreaanse serie van bedenker Hwang Dong-hyuk en groeide uit tot de grootste Netflix-hit ooit.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Zuid-Korea"
+          },
+          {
+            "id": "b",
+            "text": "Japan"
+          },
+          {
+            "id": "c",
+            "text": "China"
+          },
+          {
+            "id": "d",
+            "text": "Thailand"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "imp-ca162b12",
+        "type": "multiple_choice",
+        "prompt": "In welk jaar viel de Berlijnse Muur?",
+        "category": " Popcultuur & Historie",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Op 9 november 1989 gingen de grensovergangen open na een rommelige persconferentie — de muur viel vrijwel direct.",
+        "options": [
+          {
+            "id": "a",
+            "text": "1985"
+          },
+          {
+            "id": "b",
+            "text": "1989"
+          },
+          {
+            "id": "c",
+            "text": "1991"
+          },
+          {
+            "id": "d",
+            "text": "1993"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      },
+      {
+        "id": "imp-6906e14f",
+        "type": "true_false",
+        "prompt": "De Eiffeltoren wordt in de zomer tot 15 cm hoger door de warmte.",
+        "category": " Popcultuur & Historie",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Door thermische uitzetting zet het smeedijzer bij hoge zomertemperaturen uit, waardoor de toren merkbaar groeit.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Waar"
+          },
+          {
+            "id": "false",
+            "text": "Niet waar"
+          }
+        ],
+        "correctOptionIds": [
+          "true"
+        ]
+      },
+      {
+        "id": "imp-7ee32315",
+        "type": "multiple_choice",
+        "prompt": "Welke band bracht in 1975 de megahit 'Bohemian Rhapsody' uit?",
+        "category": " Popcultuur & Historie",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Zes minuten opera, rock en ballad zonder refrein — platenbazen vonden het veel te lang, maar Queen bewees hun ongelijk.",
+        "options": [
+          {
+            "id": "a",
+            "text": "The Rolling Stones"
+          },
+          {
+            "id": "b",
+            "text": "Pink Floyd"
+          },
+          {
+            "id": "c",
+            "text": "ABBA"
+          },
+          {
+            "id": "d",
+            "text": "Queen"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      }
+    ]
+  }
+}

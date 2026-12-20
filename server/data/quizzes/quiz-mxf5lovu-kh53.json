@@ -1,0 +1,183 @@
+{
+  "id": "quiz-mxf5lovu-kh53",
+  "title": "Quiz 2",
+  "description": "Zelf samengestelde QuizLive quiz",
+  "createdAt": "2026-12-08T20:30:29.945Z",
+  "updatedAt": "2026-12-08T20:30:29.949Z",
+  "settings": {
+    "defaultRerolls": 3,
+    "leaderboardInterval": 3,
+    "speedBonusEnabled": true,
+    "wordCloudBonusPoints": 250,
+    "powerUpsEnabled": true,
+    "powerUpDraftMode": "draft_3"
+  },
+  "rounds": [
+    {
+      "id": "round-mxf5lovu-u4zz",
+      "title": "Ronde 1: Algemene Kennis",
+      "subtitle": "Warming-up voor iedereen",
+      "questions": [
+        {
+          "id": "q-mxf5lovu-i6i7",
+          "type": "multiple_choice",
+          "prompt": "Nieuwe quizvraag",
+          "options": [
+            {
+              "id": "opt-mxf5lovu-0601",
+              "text": "Optie A"
+            },
+            {
+              "id": "opt-mxf5lovu-3x3m",
+              "text": "Optie B"
+            },
+            {
+              "id": "opt-mxf5lovu-5ozj",
+              "text": "Optie C"
+            },
+            {
+              "id": "opt-mxf5lovu-psq7",
+              "text": "Optie D"
+            }
+          ],
+          "correctOptionIds": [
+            "opt-mxf5lovu-0601"
+          ],
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": ""
+        }
+      ]
+    }
+  ],
+  "rerollPool": {
+    "Films & Series": [
+      {
+        "id": "q-mxf5lovu-aqcz",
+        "type": "multiple_choice",
+        "prompt": "Nieuwe quizvraag",
+        "category": "Films & Series",
+        "options": [
+          {
+            "id": "opt-mxf5lovu-4mbd",
+            "text": "Optie A"
+          },
+          {
+            "id": "opt-mxf5lovu-d37y",
+            "text": "Optie B"
+          },
+          {
+            "id": "opt-mxf5lovu-um6i",
+            "text": "Optie C"
+          },
+          {
+            "id": "opt-mxf5lovu-op60",
+            "text": "Optie D"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxf5lovu-4mbd"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": ""
+      }
+    ],
+    "Muziek & Hits": [
+      {
+        "id": "q-mxf5lovu-ornp",
+        "type": "multiple_choice",
+        "prompt": "Nieuwe quizvraag",
+        "category": "Muziek & Hits",
+        "options": [
+          {
+            "id": "opt-mxf5lovu-bsuo",
+            "text": "Optie A"
+          },
+          {
+            "id": "opt-mxf5lovu-4xfz",
+            "text": "Optie B"
+          },
+          {
+            "id": "opt-mxf5lovu-e9xw",
+            "text": "Optie C"
+          },
+          {
+            "id": "opt-mxf5lovu-81ut",
+            "text": "Optie D"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxf5lovu-bsuo"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": ""
+      }
+    ],
+    "Eten & Drinken": [
+      {
+        "id": "q-mxf5lovu-ft1d",
+        "type": "multiple_choice",
+        "prompt": "Nieuwe quizvraag",
+        "category": "Eten & Drinken",
+        "options": [
+          {
+            "id": "opt-mxf5lovu-drrp",
+            "text": "Optie A"
+          },
+          {
+            "id": "opt-mxf5lovu-eiwq",
+            "text": "Optie B"
+          },
+          {
+            "id": "opt-mxf5lovu-ibad",
+            "text": "Optie C"
+          },
+          {
+            "id": "opt-mxf5lovu-rlfr",
+            "text": "Optie D"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxf5lovu-drrp"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": ""
+      }
+    ],
+    "Wereld & Trivia": [
+      {
+        "id": "q-mxf5lovu-zsso",
+        "type": "multiple_choice",
+        "prompt": "Nieuwe quizvraag",
+        "category": "Wereld & Trivia",
+        "options": [
+          {
+            "id": "opt-mxf5lovu-izk6",
+            "text": "Optie A"
+          },
+          {
+            "id": "opt-mxf5lovu-me9e",
+            "text": "Optie B"
+          },
+          {
+            "id": "opt-mxf5lovu-b9kt",
+            "text": "Optie C"
+          },
+          {
+            "id": "opt-mxf5lovu-ex39",
+            "text": "Optie D"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxf5lovu-izk6"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": ""
+      }
+    ]
+  }
+}

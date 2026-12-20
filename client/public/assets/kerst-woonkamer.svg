@@ -1,0 +1,167 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" role="img" aria-label="Gezellige kerstwoonkamer met open haard, kerstsokken en kerstboom">
+  <defs>
+    <linearGradient id="wallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#2c1816" />
+      <stop offset="100%" stop-color="#4a241e" />
+    </linearGradient>
+    <linearGradient id="floorGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#5c331d" />
+      <stop offset="100%" stop-color="#381d0f" />
+    </linearGradient>
+    <radialGradient id="fireGlow" cx="50%" cy="65%" r="55%">
+      <stop offset="0%" stop-color="#ffde7d" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#f97316" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#c81e2b" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="nightSky" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#071326" />
+      <stop offset="100%" stop-color="#153254" />
+    </linearGradient>
+  </defs>
+
+  <!-- Room wall & floor -->
+  <rect width="1000" height="530" fill="url(#wallGrad)" />
+  <rect y="530" width="1000" height="170" fill="url(#floorGrad)" />
+  <line x1="0" y1="530" x2="1000" y2="530" stroke="#7d4a2d" stroke-width="5" />
+
+  <!-- Cozy rug -->
+  <ellipse cx="500" cy="618" rx="340" ry="58" fill="#7c1d24" stroke="#f5c451" stroke-width="3" stroke-dasharray="12 6" />
+
+  <!-- Frosty window (left) -->
+  <g transform="translate(65, 95)">
+    <rect x="0" y="0" width="185" height="235" rx="10" fill="url(#nightSky)" stroke="#e8dcc8" stroke-width="10" />
+    <circle cx="135" cy="52" r="22" fill="#fff3c4" />
+    <circle cx="145" cy="46" r="19" fill="#0d1e38" />
+    <g fill="#ffffff" fill-opacity="0.85">
+      <circle cx="38" cy="44" r="3" />
+      <circle cx="72" cy="82" r="2.5" />
+      <circle cx="148" cy="118" r="3" />
+      <circle cx="52" cy="150" r="2.5" />
+      <circle cx="110" cy="165" r="3" />
+      <circle cx="155" cy="188" r="2" />
+    </g>
+    <!-- Snowy sill -->
+    <path d="M 0 198 Q 48 182 95 196 Q 145 184 185 198 L 185 235 L 0 235 Z" fill="#e6f2f8" />
+    <line x1="92.5" y1="0" x2="92.5" y2="235" stroke="#e8dcc8" stroke-width="7" />
+    <line x1="0" y1="118" x2="185" y2="118" stroke="#e8dcc8" stroke-width="7" />
+  </g>
+
+  <!-- Fireplace (center) -->
+  <g transform="translate(305, 165)">
+    <!-- Chimney breast -->
+    <rect x="35" y="-165" width="320" height="530" fill="#6b342b" />
+    <!-- Brick texture lines -->
+    <g stroke="#50221c" stroke-width="2" opacity="0.55">
+      <line x1="35" y1="-110" x2="355" y2="-110" />
+      <line x1="35" y1="-55" x2="355" y2="-55" />
+      <line x1="35" y1="0" x2="355" y2="0" />
+      <line x1="35" y1="55" x2="355" y2="55" />
+      <line x1="35" y1="110" x2="355" y2="110" />
+    </g>
+
+    <!-- Warm wreath above mantel -->
+    <circle cx="195" cy="-42" r="56" fill="none" stroke="#1e5631" stroke-width="24" />
+    <circle cx="195" cy="-42" r="56" fill="none" stroke="#2d7a47" stroke-width="12" stroke-dasharray="10 8" />
+    <circle cx="170" cy="-84" r="5" fill="#e11d48" />
+    <circle cx="230" cy="-76" r="5" fill="#f5c451" />
+    <circle cx="152" cy="-28" r="5" fill="#f5c451" />
+    <circle cx="240" cy="-16" r="5" fill="#e11d48" />
+    <path d="M 180 12 L 195 -4 L 210 12 L 195 26 Z" fill="#c81e2b" />
+
+    <!-- Firebox -->
+    <rect x="55" y="140" width="280" height="225" rx="12" fill="#2a1614" stroke="#8f4a39" stroke-width="8" />
+    <rect x="85" y="175" width="220" height="190" rx="14" fill="#140b0a" />
+    <circle cx="195" cy="285" r="145" fill="url(#fireGlow)" />
+
+    <!-- Logs & flames -->
+    <rect x="132" y="328" width="126" height="22" rx="8" fill="#5b341b" />
+    <rect x="150" y="316" width="90" height="18" rx="7" fill="#734222" />
+    <path d="M 150 326 Q 140 265 182 232 Q 178 272 198 258 Q 204 218 228 242 Q 252 278 238 326 Z" fill="#f97316" />
+    <path d="M 168 326 Q 165 282 195 256 Q 214 282 222 326 Z" fill="#facc15" />
+
+    <!-- Mantelpiece -->
+    <rect x="15" y="122" width="360" height="26" rx="6" fill="#6b3e26" stroke="#3d2213" stroke-width="3" />
+
+    <!-- Pine garland & candles on mantel -->
+    <path d="M 30 122 Q 110 104 195 122 Q 280 104 360 122" fill="none" stroke="#1e5631" stroke-width="10" stroke-linecap="round" />
+    <rect x="44" y="88" width="16" height="34" rx="2" fill="#fff6e5" />
+    <ellipse cx="52" cy="81" rx="4" ry="8" fill="#f5c451" />
+    <rect x="330" y="88" width="16" height="34" rx="2" fill="#fff6e5" />
+    <ellipse cx="338" cy="81" rx="4" ry="8" fill="#f5c451" />
+
+    <!-- 4 Distinct Christmas Stockings hanging from mantel -->
+    <!-- Stocking 1: Red & white -->
+    <g transform="translate(65, 145)">
+      <path d="M 8 0 L 34 0 L 34 46 Q 34 64 12 64 L 0 64 Q -10 64 -10 52 Q -10 42 8 42 Z" fill="#c81e2b" />
+      <rect x="4" y="-4" width="34" height="13" rx="4" fill="#fff6e5" />
+    </g>
+    <!-- Stocking 2: Forest green & gold -->
+    <g transform="translate(145, 145)">
+      <path d="M 8 0 L 34 0 L 34 46 Q 34 64 12 64 L 0 64 Q -10 64 -10 52 Q -10 42 8 42 Z" fill="#1c6e3d" />
+      <rect x="4" y="-4" width="34" height="13" rx="4" fill="#f5c451" />
+    </g>
+    <!-- Stocking 3: Royal red & white -->
+    <g transform="translate(225, 145)">
+      <path d="M 8 0 L 34 0 L 34 46 Q 34 64 12 64 L 0 64 Q -10 64 -10 52 Q -10 42 8 42 Z" fill="#b91c1c" />
+      <rect x="4" y="-4" width="34" height="13" rx="4" fill="#fff6e5" />
+    </g>
+    <!-- Stocking 4: Deep gold & cream -->
+    <g transform="translate(302, 145)">
+      <path d="M 8 0 L 34 0 L 34 46 Q 34 64 12 64 L 0 64 Q -10 64 -10 52 Q -10 42 8 42 Z" fill="#d97706" />
+      <rect x="4" y="-4" width="34" height="13" rx="4" fill="#fff6e5" />
+    </g>
+  </g>
+
+  <!-- Christmas Tree (right) -->
+  <g transform="translate(825, 95)">
+    <!-- Trunk -->
+    <rect x="-20" y="385" width="40" height="75" rx="4" fill="#5b341b" />
+    <!-- Foliage tiers -->
+    <polygon points="0,35 -75,160 75,160" fill="#175232" stroke="#0d3620" stroke-width="3" />
+    <polygon points="0,105 -105,260 105,260" fill="#14492c" stroke="#0d3620" stroke-width="3" />
+    <polygon points="0,190 -135,395 135,395" fill="#113f26" stroke="#0d3620" stroke-width="3" />
+
+    <!-- Golden Star on top -->
+    <polygon
+      points="0,-16 8,8 34,8 13,24 21,48 0,33 -21,48 -13,24 -34,8 -8,8"
+      fill="#f5c451"
+      stroke="#fff3c4"
+      stroke-width="2"
+    />
+
+    <!-- Ornaments & lights -->
+    <circle cx="-24" cy="128" r="9" fill="#e11d48" />
+    <circle cx="28" cy="140" r="9" fill="#f5c451" />
+    <circle cx="-48" cy="222" r="10" fill="#f5c451" />
+    <circle cx="14" cy="204" r="10" fill="#38bdf8" />
+    <circle cx="56" cy="236" r="10" fill="#e11d48" />
+    <circle cx="-74" cy="328" r="11" fill="#38bdf8" />
+    <circle cx="-18" cy="312" r="11" fill="#e11d48" />
+    <circle cx="42" cy="340" r="11" fill="#f5c451" />
+    <circle cx="84" cy="364" r="10" fill="#e11d48" />
+
+    <!-- Presents under the tree -->
+    <g transform="translate(-110, 425)">
+      <rect x="0" y="0" width="64" height="48" rx="4" fill="#c81e2b" />
+      <rect x="27" y="0" width="10" height="48" fill="#f5c451" />
+      <rect x="0" y="19" width="64" height="10" fill="#f5c451" />
+    </g>
+    <g transform="translate(22, 418)">
+      <rect x="0" y="0" width="76" height="54" rx="4" fill="#1d4ed8" />
+      <rect x="33" y="0" width="10" height="54" fill="#fff6e5" />
+      <rect x="0" y="22" width="76" height="10" fill="#fff6e5" />
+    </g>
+  </g>
+
+  <!-- Cozy side table with mug of hot cocoa (left foreground) -->
+  <g transform="translate(150, 455)">
+    <rect x="0" y="40" width="110" height="14" rx="4" fill="#6b3e26" />
+    <rect x="16" y="54" width="12" height="75" fill="#4f2d1b" />
+    <rect x="82" y="54" width="12" height="75" fill="#4f2d1b" />
+    <!-- Mug -->
+    <rect x="38" y="8" width="32" height="32" rx="5" fill="#c81e2b" />
+    <path d="M 70 15 Q 82 15 82 24 Q 82 33 70 33" fill="none" stroke="#c81e2b" stroke-width="4" />
+    <path d="M 46 -2 Q 42 -12 48 -20" fill="none" stroke="#fff6e5" stroke-opacity="0.65" stroke-width="2.5" stroke-linecap="round" />
+    <path d="M 58 -2 Q 62 -12 56 -20" fill="none" stroke="#fff6e5" stroke-opacity="0.65" stroke-width="2.5" stroke-linecap="round" />
+  </g>
+</svg>

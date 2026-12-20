@@ -1,0 +1,2355 @@
+{
+  "id": "quiz-mxoyakeg-wdrki",
+  "title": "KerstQuiz-DeBoys-2026-v2",
+  "description": "Geïmporteerd via Excel/PDF Import Wizard",
+  "createdAt": "2026-12-15T17:03:35.368Z",
+  "updatedAt": "2026-12-20T16:51:02.125Z",
+  "settings": {
+    "defaultRerolls": 2,
+    "leaderboardInterval": 5,
+    "speedBonusEnabled": true,
+    "wordCloudBonusPoints": 250,
+    "powerUpsEnabled": true,
+    "powerUpDraftMode": "draft_3",
+    "theme": "christmas"
+  },
+  "rounds": [
+    {
+      "id": "round-mxvpimqm-ys36",
+      "title": "Let's GO!",
+      "subtitle": "",
+      "questions": [
+        {
+          "id": "q-mxvpimqm-rkcb",
+          "type": "media_slide",
+          "prompt": "Fastboys from the Christmas",
+          "options": [
+            {
+              "id": "opt-mxvpimqm-6wm5",
+              "text": "Optie A"
+            },
+            {
+              "id": "opt-mxvpimqm-i563",
+              "text": "Optie B"
+            },
+            {
+              "id": "opt-mxvpimqm-11oa",
+              "text": "Optie C"
+            },
+            {
+              "id": "opt-mxvpimqm-v6va",
+              "text": "Optie D"
+            }
+          ],
+          "correctOptionIds": [
+            "opt-mxvpimqm-6wm5"
+          ],
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "explanation": "",
+          "media": {
+            "imageUrl": "/uploads/1797763742040-WhatsApp_Image_2026-12-20_at_11_37_52.jpeg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "round-1",
+      "title": "Ronde 1: De Aftrap",
+      "questions": [
+        {
+          "id": "imp-50d0eafc",
+          "type": "word_cloud",
+          "prompt": "In welk 1 woord beschrijf je deze vriendengroep na vier Disco's?",
+          "category": "Disco & Drank",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Disco's",
+          "timeLimitSec": 25,
+          "basePoints": 250,
+          "explanation": "Iedereen krijgt 250 punten! Het grappigste antwoord mag direct 2 slokken uitdelen."
+        },
+        {
+          "id": "imp-2175aae8",
+          "type": "player_ranking",
+          "prompt": "Gokken! Wie staan er aan het eind van vanavond in de Top 3?",
+          "category": "Boys Roast",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Disco's",
+          "timeLimitSec": 180,
+          "basePoints": 1000,
+          "explanation": "Kies jouw #1, #2 en #3 ",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-f0a3d46b",
+          "type": "multiple_choice",
+          "prompt": "Waar komt de amandelsmaak van Disaronno Amaretto écht vandaan?",
+          "category": "Disco & Drank",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Disco's",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Disaronno is 100% notenvrij! De smaak komt uit abrikozenpitolie. Goed? ",
+          "options": [
+            {
+              "id": "a",
+              "text": "Geroosterde amandelen"
+            },
+            {
+              "id": "b",
+              "text": "Abrikozenpitten"
+            },
+            {
+              "id": "c",
+              "text": "Gebrande walnoten"
+            },
+            {
+              "id": "d",
+              "text": "Bittere kersenpitten"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "imp-59bfbc90",
+          "type": "true_false",
+          "prompt": "Het Poolse woord 'Kurwa' wordt gebruikt als vloek, uitroep én vervanging voor een komma.",
+          "category": "Polen & Ultrace",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Disco's",
+          "timeLimitSec": 20,
+          "basePoints": 1000,
+          "explanation": "Waar! In het Pools kun je een complete zin bouwen rond 'kurwa' — van dikke pech tot puur respect voor een lage BMW.",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ],
+          "media": {
+            "audioUrl": "/uploads/1797765146147-Bober_Kurwa_Song__Love_You_like_a_Love__.mp3"
+          }
+        },
+        {
+          "id": "imp-22981b1d",
+          "type": "multiple_choice",
+          "prompt": "Welk automerk verkoopt per jaar méér eigen curryworsten (met onderdeelnummer) dan auto's?",
+          "category": "Auto's & Petrolheads",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Disco's",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "De Volkswagen Currywurst heeft echt VW-onderdeelnummer 199 398 500 A en wordt miljoenen keren per jaar verkocht!",
+          "options": [
+            {
+              "id": "a",
+              "text": "BMW"
+            },
+            {
+              "id": "b",
+              "text": "Mercedes-Benz"
+            },
+            {
+              "id": "c",
+              "text": "Volkswagen"
+            },
+            {
+              "id": "d",
+              "text": "Opel"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "imp-b059fe08",
+          "type": "slider",
+          "prompt": "Hoeveel procent MEER pizza krijg je bij één pizza van 35 cm vergeleken met één van 25 cm? NYP",
+          "category": "New York Pizza",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Disco's",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Bijna dubbel zoveel! Oppervlakte schaalt met het kwadraat: (35/25)² = 1,96, dus 96% meer pizza.",
+          "sliderConfig": {
+            "min": 20,
+            "max": 150,
+            "step": 5,
+            "correctValue": 96,
+            "tolerance": 10,
+            "unit": "%"
+          }
+        },
+        {
+          "id": "imp-9803cf76",
+          "type": "player_vote",
+          "prompt": "Wie van de fastboys heeft de meeste moeite met een hele fles amaretto?",
+          "category": "Boys Roast",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Disco's",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "De winnaar mag even laten zien hoe donker zijn glas nu is en direct 2 slokken nemen!",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "slide-mxw19cjb-9sl2",
+          "type": "media_slide",
+          "prompt": "Hoe kan deze man zo stoer doen?",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "explanation": "",
+          "media": {
+            "videoUrl": "/uploads/1797782491924-Xanderhomo05.mp4"
+          }
+        },
+        {
+          "id": "q-mxw1a59h-9jyy",
+          "type": "multiple_choice",
+          "prompt": "Welke score sloeg Xander na dit filmpje?",
+          "options": [
+            {
+              "id": "opt-mxw1a59h-4ejr",
+              "text": "605"
+            },
+            {
+              "id": "opt-mxw1a59h-0yt1",
+              "text": "251"
+            },
+            {
+              "id": "opt-mxw1a59h-07ya",
+              "text": "333"
+            },
+            {
+              "id": "opt-mxw1a59h-k6rm",
+              "text": "945"
+            }
+          ],
+          "correctOptionIds": [
+            "opt-mxw1a59h-4ejr"
+          ],
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": ""
+        },
+        {
+          "id": "slide-mxw1bmmp-mlg4",
+          "type": "media_slide",
+          "prompt": "Nieuwe media-slide",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "explanation": "",
+          "media": {
+            "videoUrl": "/uploads/1797782593126-Xanderhomo10.mp4"
+          }
+        },
+        {
+          "id": "imp-c5e014f9",
+          "type": "open_text",
+          "prompt": "Welke bekende website met een zwart-oranje logo publiceert elk jaar een 'Year in Review'?",
+          "category": "Vies & Kroegpraat",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Disco's",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Niet doen alsof je twijfelde! Wie hem binnen 3 seconden typte mag 1 extra slok nemen.",
+          "acceptedAnswers": [
+            "Pornhub",
+            "PornHub",
+            "Porn hub"
+          ]
+        },
+        {
+          "id": "imp-02d842a2",
+          "type": "multi_select",
+          "prompt": "Welke DRIE van deze automerken hebben een paard of stier in hun officiële logo?",
+          "category": "Auto's & Petrolheads",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Disco's",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "Ferrari (paard), Porsche (paard van Stuttgart) en Lamborghini (stier). Alfa Romeo heeft een slang en een kruis!",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ferrari"
+            },
+            {
+              "id": "b",
+              "text": "Porsche"
+            },
+            {
+              "id": "c",
+              "text": "Alfa Romeo"
+            },
+            {
+              "id": "d",
+              "text": "Lamborghini"
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b",
+            "d"
+          ]
+        },
+        {
+          "id": "q-mxvxp797-98op",
+          "type": "player_ranking",
+          "prompt": "Op wie kan je nooit bouwen als het gaat om tikkies?",
+          "options": [
+            {
+              "id": "opt-mxvxp797-xvs9",
+              "text": "Optie A"
+            },
+            {
+              "id": "opt-mxvxp797-i4ab",
+              "text": "Optie B"
+            },
+            {
+              "id": "opt-mxvxp797-7sez",
+              "text": "Optie C"
+            },
+            {
+              "id": "opt-mxvxp797-1mu5",
+              "text": "Optie D"
+            }
+          ],
+          "correctOptionIds": [
+            "opt-mxvyq1lg-1-he1",
+            "opt-mxvyq1lg-2-g4s",
+            "opt-mxvyq1lg-3-5ao",
+            "opt-mxvyq1lg-4-s6v"
+          ],
+          "timeLimitSec": 50,
+          "basePoints": 1000,
+          "explanation": "",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          },
+          "rankingItems": [
+            {
+              "id": "opt-mxvyq1lg-1-he1",
+              "text": "Eerste item"
+            },
+            {
+              "id": "opt-mxvyq1lg-2-g4s",
+              "text": "Tweede item"
+            },
+            {
+              "id": "opt-mxvyq1lg-3-5ao",
+              "text": "Derde item"
+            },
+            {
+              "id": "opt-mxvyq1lg-4-s6v",
+              "text": "Vierde item"
+            }
+          ]
+        },
+        {
+          "id": "q-mxvyrfcv-0i81",
+          "type": "slider",
+          "prompt": "Hoeveel mannen hebben deze mannen samen gezoend?",
+          "options": [
+            {
+              "id": "opt-mxvyrfcv-eaqq",
+              "text": "Optie A"
+            },
+            {
+              "id": "opt-mxvyrfcv-9ls0",
+              "text": "Optie B"
+            },
+            {
+              "id": "opt-mxvyrfcv-6198",
+              "text": "Optie C"
+            },
+            {
+              "id": "opt-mxvyrfcv-uh8v",
+              "text": "Optie D"
+            }
+          ],
+          "correctOptionIds": [
+            "opt-mxvyrfcv-eaqq"
+          ],
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "",
+          "media": {
+            "imageUrl": "/uploads/1797778275834-IMG_5715.jpeg"
+          },
+          "sliderConfig": {
+            "min": 0,
+            "max": 50,
+            "step": 3,
+            "correctValue": 12,
+            "tolerance": 2,
+            "unit": "mannen"
+          }
+        }
+      ]
+    },
+    {
+      "id": "round-2",
+      "title": "Ronde 2: Vol Gas",
+      "questions": [
+        {
+          "id": "imp-17101d19",
+          "type": "slider",
+          "prompt": "De hoeveelste editie van Fastboys word Polen 2027?",
+          "category": "Polen & Ultrace",
+          "roundTitle": "Ronde 2: Vol Gas & Kroegpraat",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "",
+          "options": [
+            {
+              "id": "a",
+              "text": "Warschau – PGE Narodowy"
+            },
+            {
+              "id": "b",
+              "text": "Wrocław – Tarczyński Arena"
+            },
+            {
+              "id": "c",
+              "text": "Krakau – Tauron Arena"
+            },
+            {
+              "id": "d",
+              "text": "Poznań – Enea Stadion"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "sliderConfig": {
+            "min": 0,
+            "max": 10,
+            "step": 1,
+            "correctValue": 3,
+            "tolerance": 1,
+            "unit": ""
+          }
+        },
+        {
+          "id": "imp-314517cd",
+          "type": "true_false",
+          "prompt": "Een gemiddelde menselijke scheet verlaat het lichaam met bijna 11 kilometer per uur.",
+          "category": "Vies & Kroegpraat",
+          "roundTitle": "Ronde 2: Vol Gas & Kroegpraat",
+          "timeLimitSec": 20,
+          "basePoints": 1000,
+          "explanation": "Waar! Ongeveer 3 m/s (10,8 km/u). Gemiddeld laat een mens er 14 per dag — na pizza en Disco waarschijnlijk iets meer.",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ]
+        },
+        {
+          "id": "imp-71db15ce",
+          "type": "multiple_choice",
+          "prompt": "In welk jaar en in welke stad opende de allereerste New York Pizza van Nederland?",
+          "category": "New York Pizza",
+          "roundTitle": "Ronde 2: Vol Gas & Kroegpraat",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "In 1993 opende Philippe Vorst de allereerste vestiging van New York Pizza aan de Spuistraat in Amsterdam.",
+          "options": [
+            {
+              "id": "a",
+              "text": "1990 in Rotterdam"
+            },
+            {
+              "id": "b",
+              "text": "1993 in Amsterdam"
+            },
+            {
+              "id": "c",
+              "text": "1997 in Utrecht"
+            },
+            {
+              "id": "d",
+              "text": "2001 in Eindhoven"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "imp-bd4f4683",
+          "type": "slider",
+          "prompt": "Wat is het exacte alcoholpercentage van een fles Disaronno Originale?",
+          "category": "Disco & Drank",
+          "roundTitle": "Ronde 2: Vol Gas & Kroegpraat",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Disaronno Originale bevat 28% alcohol. Verraderlijk zoet met cola, dus ideaal om te snel weg te tikken.",
+          "sliderConfig": {
+            "min": 10,
+            "max": 45,
+            "step": 1,
+            "correctValue": 28,
+            "tolerance": 2,
+            "unit": "%"
+          }
+        },
+        {
+          "id": "imp-52eb68a0",
+          "type": "player_vote",
+          "prompt": "Wie denkt dat hij Max Verstappen is op de snelweg, maar eigenlijk als een bejaarde fileparkeert?",
+          "category": "Boys Roast",
+          "roundTitle": "Ronde 2: Vol Gas & Kroegpraat",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "Lang leven de achteruitrijcamera! De winnaar neemt 2 slokken op zijn eigen stuurmanskunsten.",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-f32edfd8",
+          "type": "pin_image",
+          "prompt": "Pin op de kaart waar Gdansk ligt! Ons oord voor 2027!",
+          "category": "Polen & Ultrace",
+          "roundTitle": "Ronde 2: Vol Gas & Kroegpraat",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "Polen ligt in Centraal-Europa, direct ten oosten van Duitsland. Op naar de Autobahn en vol gas door!",
+          "media": {
+            "imageUrl": "/uploads/1797765907014-kaart-van-europa_6487-435.avif",
+            "blurReveal": false
+          },
+          "pinConfig": {
+            "targetX": 0.462,
+            "targetY": 0.483,
+            "radius": 0.03
+          }
+        },
+        {
+          "id": "imp-81ee4d3b",
+          "type": "multiple_choice",
+          "prompt": "Welk dier heeft in verhouding tot zijn eigen lengte de grootste penis ter wereld (8x zijn lijf)?",
+          "category": "Vies & Kroegpraat",
+          "roundTitle": "Ronde 2: Vol Gas & Kroegpraat",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "De zeepok! Omdat hij vastgeplakt zit op een rots moet hij wel ver kunnen reiken om zijn buren te bereiken.",
+          "options": [
+            {
+              "id": "a",
+              "text": "De blauwe vinvis"
+            },
+            {
+              "id": "b",
+              "text": "De zeepok (schelpdier)"
+            },
+            {
+              "id": "c",
+              "text": "De Afrikaanse olifant"
+            },
+            {
+              "id": "d",
+              "text": "De wilde eend"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "slide-mxvrgppw-6jgn",
+          "type": "media_slide",
+          "prompt": "De Zeepok!",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "explanation": "",
+          "media": {
+            "imageUrl": "/uploads/1797766071759-zeepokken.webp"
+          }
+        },
+        {
+          "id": "imp-3b366d72",
+          "type": "player_ranking",
+          "prompt": "Top 3 fastboys die tijdens het volgende weekend Ultrace als eerste een schande pakt?",
+          "category": "Boys Roast",
+          "roundTitle": "Ronde 2: Vol Gas & Kroegpraat",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "explanation": "Nummer 1 op de lijst neemt 2 strafslokken Disco als voorschot op de volgende Polen-trip.",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "slide-mxvxqbl9-pefd",
+          "type": "media_slide",
+          "prompt": "Wies idee was dit?",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "explanation": "",
+          "media": {
+            "videoUrl": "/uploads/1797777880892-1437BB43-D5D7-4097-9B6D-985317125713_MP4.mp4"
+          }
+        },
+        {
+          "id": "q-mxvyj8lh-m2e0",
+          "type": "player_vote",
+          "prompt": "Wie was het?",
+          "options": [
+            {
+              "id": "opt-mxvyj8lh-dm5w",
+              "text": "Optie A"
+            },
+            {
+              "id": "opt-mxvyj8lh-octh",
+              "text": "Optie B"
+            },
+            {
+              "id": "opt-mxvyj8lh-ty17",
+              "text": "Optie C"
+            },
+            {
+              "id": "opt-mxvyj8lh-bby0",
+              "text": "Optie D"
+            }
+          ],
+          "correctOptionIds": [
+            "opt-mxvyj8lh-dm5w"
+          ],
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Het was Noah, gekke guy",
+          "playerVoteConfig": {
+            "scoringMode": "fun_only",
+            "allowSelfVote": true
+          }
+        }
+      ]
+    },
+    {
+      "id": "round-3",
+      "title": "Ronde 3: Halve Finale voor de Pauze",
+      "questions": [
+        {
+          "id": "imp-427ec3b3",
+          "type": "multiple_choice",
+          "prompt": "Welk bekend Japans automerk begon oorspronkelijk als fabrikant van weefgetouwen?",
+          "category": "Auto's & Petrolheads",
+          "roundTitle": "Ronde 3: Halve Finale voor de Pauze",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Sakichi Toyoda bouwde automatische weefgetouwen; zijn zoon Kiichiro richtte in 1937 de autotak Toyota op.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Toyota"
+            },
+            {
+              "id": "b",
+              "text": "Honda"
+            },
+            {
+              "id": "c",
+              "text": "Nissan"
+            },
+            {
+              "id": "d",
+              "text": "Mazda"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ],
+          "media": {
+            "imageUrl": "/uploads/1797766269483-WLANL_-_jpa2003_-_Handweefgetouw__Herm__.jpg"
+          }
+        },
+        {
+          "id": "q-mxvv9kcw-2mki",
+          "type": "multi_select",
+          "prompt": "Er bestaat een filmpje uit Polen 2026, van de badkamer. Wat was hier allemaal te vinden?",
+          "options": [
+            {
+              "id": "opt-mxvv9kcw-tny9",
+              "text": "Amaretto"
+            },
+            {
+              "id": "opt-mxvv9kcw-aiq8",
+              "text": "Flesjes Blue Lagoon"
+            },
+            {
+              "id": "opt-mxvv9kcw-e51j",
+              "text": "Gebruikte condooms"
+            },
+            {
+              "id": "opt-mxvv9kcw-y437",
+              "text": "Jagermeister"
+            },
+            {
+              "id": "opt-mxvvl2ri-5-qa6",
+              "text": "Shampoo"
+            },
+            {
+              "id": "opt-mxvvn1t4-6-pzu",
+              "text": "Airpods"
+            }
+          ],
+          "correctOptionIds": [
+            "opt-mxvv9kcw-aiq8",
+            "opt-mxvv9kcw-e51j",
+            "opt-mxvv9kcw-y437",
+            "opt-mxvvn1t4-6-pzu"
+          ],
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "explanation": "",
+          "media": {}
+        },
+        {
+          "id": "slide-mxvvnbix-crqe",
+          "type": "media_slide",
+          "prompt": "De Ravage",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "explanation": "",
+          "media": {
+            "videoUrl": "/uploads/1797773195147-202612201418.mp4"
+          }
+        },
+        {
+          "id": "imp-4bf475f4",
+          "type": "true_false",
+          "prompt": "De bekende rode Kerstman-outfit is oorspronkelijk bedacht door Coca-Cola.",
+          "category": "Kerst & Trivia",
+          "roundTitle": "Ronde 3: Halve Finale voor de Pauze",
+          "timeLimitSec": 20,
+          "basePoints": 1000,
+          "explanation": "Kroegmythe! Tekenaar Thomas Nast tekende hem al in de 19e eeuw in het rood; Coca-Cola maakte hem alleen wereldberoemd.",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "false"
+          ]
+        },
+        {
+          "id": "imp-5a9a07d7",
+          "type": "slider",
+          "prompt": "Hoeveel minuten duurt een gemiddelde vrijpartij (start tot finish) volgens NL onderzoek?",
+          "category": "Vies & Kroegpraat",
+          "roundTitle": "Ronde 3: Halve Finale voor de Pauze",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "5,4 minuten! Stopwatch-onderzoek van de Universiteit Utrecht bewees dat iedereen in de kroeg staat te liegen.",
+          "sliderConfig": {
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "correctValue": 5,
+            "tolerance": 2,
+            "unit": "min"
+          }
+        },
+        {
+          "id": "imp-e79db559",
+          "type": "player_vote",
+          "prompt": "Wie was de grootste kantjes-eraf-loper op werk of at de meeste 'mislukte' pizza's op?",
+          "category": "Boys Roast",
+          "roundTitle": "Ronde 3: Halve Finale voor de Pauze",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "'Oeps, verkeerde topping erop, dan eet ik hem zelf wel op!' — Proost op de winnaar!",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-f5f3695c",
+          "type": "multiple_choice",
+          "prompt": "Keizer Vespasianus voerde in het oude Rome een speciale belasting in op... wat?",
+          "category": "Vies & Kroegpraat",
+          "roundTitle": "Ronde 3: Halve Finale voor de Pauze",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Urine werd gebruikt om leer te looien en kleding te bleken. Hier komt het gezegde 'geld stinkt niet' vandaan!",
+          "options": [
+            {
+              "id": "a",
+              "text": "Pizza-ovens"
+            },
+            {
+              "id": "b",
+              "text": "Paardenwagens"
+            },
+            {
+              "id": "c",
+              "text": "Lange baarden"
+            },
+            {
+              "id": "d",
+              "text": "Openbare urine"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ]
+        },
+        {
+          "id": "q-mxvytm2t-3wnm",
+          "type": "multiple_choice",
+          "prompt": "Welke wedstrijd werd hier gekeken? ",
+          "options": [
+            {
+              "id": "opt-mxvytm2t-3ba1",
+              "text": "Zweden - Noorwegen"
+            },
+            {
+              "id": "opt-mxvytm2t-vdi6",
+              "text": "Engeland - Congo"
+            },
+            {
+              "id": "opt-mxvytm2t-c73i",
+              "text": "Nederland - Marokko"
+            },
+            {
+              "id": "opt-mxvytm2t-7elp",
+              "text": "Belgie - senegal"
+            }
+          ],
+          "correctOptionIds": [
+            "opt-mxvytm2t-7elp"
+          ],
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Funfact: Noah zijn ballen zijn 412 gram. Gewogen door specialist D.Anthony"
+        },
+        {
+          "id": "imp-2ab71845",
+          "type": "ranking",
+          "prompt": "Zet deze iconische auto's van MINST (onder) naar MEEST (boven) vermogen vanaf fabriek.",
+          "category": "Auto's & Petrolheads",
+          "roundTitle": "Ronde 3: Halve Finale voor de Pauze",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "explanation": "MX-5 NA (~115 pk) → Golf 7 GTI (220 pk) → Skyline R34 (officieel 280 pk) → Audi RS6 C8 (600 pk).",
+          "rankingItems": [
+            {
+              "id": "rank-2",
+              "text": "Audi RS6 Avant (C8)"
+            },
+            {
+              "id": "rank-1",
+              "text": "Nissan Skyline GT-R R34"
+            },
+            {
+              "id": "rank-4",
+              "text": "Volkswagen Golf 7 GTI"
+            },
+            {
+              "id": "rank-3",
+              "text": "Mazda MX-5 NA (1.6)"
+            }
+          ],
+          "correctOptionIds": [
+            "rank-2",
+            "rank-1",
+            "rank-4",
+            "rank-3"
+          ]
+        },
+        {
+          "id": "imp-19b60835",
+          "type": "player_vote",
+          "prompt": "Wie van de boys zit het zwaarst onder de plak bij zijn vriendin (of zou dat op dag 1 zitten)?",
+          "category": "Boys Roast",
+          "roundTitle": "Ronde 3: Halve Finale voor de Pauze",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "'Schat, mag ik nog één Disco met de jongens?' — De winnaar moet nu 2 slokken nemen als bewijs van vrijheid.",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "slide-mxvsu9al-ou2e",
+          "type": "media_slide",
+          "prompt": "Z'n heilige fix",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "explanation": "",
+          "media": {
+            "videoUrl": "/uploads/1797768492575-Heilige_fix.mp4"
+          }
+        },
+        {
+          "id": "slide-mxvyyqzt-9m7e",
+          "type": "media_slide",
+          "prompt": "Nu atje bier ten ere van bier koning Sem",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "explanation": "",
+          "media": {
+            "imageUrl": "/uploads/1797778683876-IMG_8173_JPG.jpg"
+          }
+        }
+      ]
+    },
+    {
+      "id": "round-4",
+      "title": "Ronde 4: Tweede Helft ",
+      "questions": [
+        {
+          "id": "imp-4af1926a",
+          "type": "multiple_choice",
+          "prompt": "Wat is de wettelijke maximumsnelheid op Poolse snelwegen (Autostrada) voor auto's?",
+          "category": "Polen & Ultrace",
+          "roundTitle": "Ronde 4: Tweede Helft — Pizza & Chaos",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Polen heeft met 140 km/u (samen met Bulgarije) de hoogste vaste snelweg-limiet van Europa.",
+          "options": [
+            {
+              "id": "a",
+              "text": "120 km/u"
+            },
+            {
+              "id": "b",
+              "text": "130 km/u"
+            },
+            {
+              "id": "c",
+              "text": "140 km/u"
+            },
+            {
+              "id": "d",
+              "text": "Onbeperkt zoals in Duitsland"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "slide-mxvxfd3b-d8d0",
+          "type": "media_slide",
+          "prompt": "Wat word hier gezegd/gezongen?",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "explanation": "",
+          "media": {
+            "videoUrl": "/uploads/1797776040173-202612201418__3_.mp4"
+          }
+        },
+        {
+          "id": "q-mxvxe54u-wevp",
+          "type": "word_cloud",
+          "prompt": "Wat werd er gezegd/gezongen? ",
+          "options": [
+            {
+              "id": "opt-mxvxe54u-3e1d",
+              "text": "Optie A"
+            },
+            {
+              "id": "opt-mxvxe54u-kv6d",
+              "text": "Optie B"
+            },
+            {
+              "id": "opt-mxvxe54u-jicd",
+              "text": "Optie C"
+            },
+            {
+              "id": "opt-mxvxe54u-dvbu",
+              "text": "Optie D"
+            }
+          ],
+          "correctOptionIds": [
+            "opt-mxvxe54u-3e1d"
+          ],
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": ""
+        },
+        {
+          "id": "slide-mxvxfsat-49l3",
+          "type": "media_slide",
+          "prompt": "Chinese steen: 石头 (Shítou)",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "explanation": "",
+          "media": {
+            "videoUrl": "/uploads/1797776119405-202612201418__2_.mp4"
+          }
+        },
+        {
+          "id": "imp-6d783d8f",
+          "type": "multiple_choice",
+          "prompt": "Waarvan werden de eerste herbruikbare condooms in de 17e eeuw onder andere gemaakt?",
+          "category": "Vies & Kroegpraat",
+          "roundTitle": "Ronde 4: Tweede Helft — Pizza & Chaos",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Linnen en schapendarmen — en na gebruik spoelde je ze gewoon even uit. Wees blij met de 21e eeuw!",
+          "options": [
+            {
+              "id": "a",
+              "text": "Linnen en schapendarmen"
+            },
+            {
+              "id": "b",
+              "text": "Bijenwas en kalfsleer"
+            },
+            {
+              "id": "c",
+              "text": "Boomhars en schapenwol"
+            },
+            {
+              "id": "d",
+              "text": "Visblaas en hennep"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "imp-cd67d17a",
+          "type": "slider",
+          "prompt": "Hoeveel kilometer is het rijden van Hier, naar Gdansk, naar Praag en terug naar hier samen? ",
+          "category": "Polen & Ultrace",
+          "roundTitle": "Ronde 4: Tweede Helft — Pizza & Chaos",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Halsterseweg -> Gdansk: 1261km - Praag: 731 km - Halsterseweg: 907",
+          "sliderConfig": {
+            "min": 600,
+            "max": 3000,
+            "step": 50,
+            "correctValue": 2898,
+            "tolerance": 200,
+            "unit": "km"
+          },
+          "media": {
+            "imageUrl": "/uploads/1797766631647-Route27.png"
+          }
+        },
+        {
+          "id": "imp-e399152f",
+          "type": "player_vote",
+          "prompt": "Wie is de slechtste bijrijder naar Polen (slaapt direct of verpest de Spotify-queue)?",
+          "category": "Boys Roast",
+          "roundTitle": "Ronde 4: Tweede Helft — Pizza & Chaos",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "De winnaar verliest officieel zijn recht op de voorstoel én de AUX-kabel tijdens Ultrace volgend jaar!",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-47763fa2",
+          "type": "multiple_choice",
+          "prompt": "Hoe heet het als wielen bovenaan schuin naar binnen staan (zoals bij stance-builds)?",
+          "category": "Auto's & Petrolheads",
+          "roundTitle": "Ronde 4: Tweede Helft — Pizza & Chaos",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Negatieve camber! Staat superstrak op Ultrace, maar vreet je banden op de terugweg razendsnel op.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Toe-in"
+            },
+            {
+              "id": "b",
+              "text": "Negatieve camber"
+            },
+            {
+              "id": "c",
+              "text": "Positieve caster"
+            },
+            {
+              "id": "d",
+              "text": "Bump steer"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "imp-690352ce",
+          "type": "player_ranking",
+          "prompt": "Top 3 fastboys die over 10 jaar stinkend blut zijn!",
+          "category": "Boys Roast",
+          "roundTitle": "Ronde 4: Tweede Helft — Pizza & Chaos",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "explanation": "Grote verschillen in werk en opleiding, maar één ding is zeker: geld moet rollen (liefst op dikke velgen).",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "slide-mxvyoc3u-tobr",
+          "type": "media_slide",
+          "prompt": "piemels",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "explanation": "",
+          "media": {
+            "videoUrl": "/uploads/1797778129777-1F6C01F5-700C-457F-AC90-DB367FDC5931_MOV.mov"
+          }
+        },
+        {
+          "id": "q-mxvynzaa-tam1",
+          "type": "slider",
+          "prompt": "Hoe vaak is er geragged in deze badkamer?",
+          "options": [
+            {
+              "id": "opt-mxvynzaa-30ta",
+              "text": "Optie A"
+            },
+            {
+              "id": "opt-mxvynzaa-ip64",
+              "text": "Optie B"
+            },
+            {
+              "id": "opt-mxvynzaa-6lyt",
+              "text": "Optie C"
+            },
+            {
+              "id": "opt-mxvynzaa-wxr3",
+              "text": "Optie D"
+            }
+          ],
+          "correctOptionIds": [
+            "opt-mxvynzaa-30ta"
+          ],
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "",
+          "sliderConfig": {
+            "min": 0,
+            "max": 5,
+            "step": 1,
+            "correctValue": 3,
+            "tolerance": 1,
+            "unit": "ragsessies"
+          }
+        }
+      ]
+    },
+    {
+      "id": "round-5",
+      "title": "Ronde 5: Disco",
+      "questions": [
+        {
+          "id": "imp-e4b83848",
+          "type": "multiple_choice",
+          "prompt": "Wat was de letterlijke betekenis van het Azteekse woord voor 'avocado' (āhuacatl)?",
+          "category": "Vies & Kroegpraat",
+          "roundTitle": "Ronde 5: Schandalig & Scherp",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "De Azteken vonden dat avocado's in paren aan de boom hingen precies zoals... testikels. Eet smakelijk!",
+          "options": [
+            {
+              "id": "a",
+              "text": "Groene boter"
+            },
+            {
+              "id": "b",
+              "text": "Liefdesvrucht"
+            },
+            {
+              "id": "c",
+              "text": "Testikel"
+            },
+            {
+              "id": "d",
+              "text": "Dikke peer"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "imp-b6ce2933",
+          "type": "true_false",
+          "prompt": "De Pizza Hawaï (met ananas) is niet op Hawaï bedacht",
+          "category": "New York Pizza",
+          "roundTitle": "Ronde 5: Schandalig & Scherp",
+          "timeLimitSec": 20,
+          "basePoints": 1000,
+          "explanation": "Waar! Sam Panopoulos bedacht hem in 1962 in Ontario, Canada, en vernoemde hem naar het merk ingeblikte ananas.",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ]
+        },
+        {
+          "id": "imp-02d25a87",
+          "type": "multiple_choice",
+          "prompt": "In welk land riskeer je direct een boete als je zonder brandstof stilvalt op de snelweg?",
+          "category": "Auto's & Petrolheads",
+          "roundTitle": "Ronde 5: Schandalig & Scherp",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Op de Duitse Autobahn is zonder benzine komen te staan officieel strafbaar omdat het 'vermijdbaar' is.",
+          "options": [
+            {
+              "id": "a",
+              "text": "België"
+            },
+            {
+              "id": "b",
+              "text": "Italië"
+            },
+            {
+              "id": "c",
+              "text": "Zweden"
+            },
+            {
+              "id": "d",
+              "text": "Duitsland"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ]
+        },
+        {
+          "id": "slide-mxvyxiiv-in4z",
+          "type": "media_slide",
+          "prompt": "Zit autisme in de familie?",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "explanation": "",
+          "media": {
+            "videoUrl": "/uploads/1797778559056-B3B4F586-478C-4B4D-86B0-92850C211860_MOV.mov"
+          }
+        },
+        {
+          "id": "q-mxvyxafs-ieu6",
+          "type": "true_false",
+          "prompt": "Zit het in de familie?",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ],
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Alleen Kai niet"
+        },
+        {
+          "id": "imp-3988247f",
+          "type": "multi_select",
+          "prompt": "Welke van deze opvallende feiten over Polen zijn écht waar?",
+          "category": "Polen & Ultrace",
+          "roundTitle": "Ronde 5: Schandalig & Scherp",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "Polen heeft de Błędów-woestijn, kasteel Malbork (grootste qua oppervlakte) en Żubrówka — maar betaalt met de Złoty!",
+          "options": [
+            {
+              "id": "a",
+              "text": "Polen heeft een echte zandwoestijn (Błędów)"
+            },
+            {
+              "id": "b",
+              "text": "Het grootste kasteel ter wereld staat in Polen"
+            },
+            {
+              "id": "c",
+              "text": "Het is verboden om Pirogi doormidden te snijden. "
+            },
+            {
+              "id": "d",
+              "text": "De oudst bekende schriftelijke verwijzing naar wodka stamt uit 1405"
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b",
+            "d"
+          ]
+        },
+        {
+          "id": "imp-42a3d749",
+          "type": "slider",
+          "prompt": "Hoeveel km/u reed de Bugatti Chiron Super Sport 300+ tijdens zijn recordrit in 2019?",
+          "category": "Auto's & Petrolheads",
+          "roundTitle": "Ronde 5: Schandalig & Scherp",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "490,48 km/u (304,77 mph) op testcircuit Ehra-Lessien. De eerste productieauto boven de 300 mph!",
+          "sliderConfig": {
+            "min": 350,
+            "max": 550,
+            "step": 5,
+            "correctValue": 490,
+            "tolerance": 15,
+            "unit": "km/u"
+          }
+        },
+        {
+          "id": "imp-6d9d81c9",
+          "type": "player_vote",
+          "prompt": "Wie heeft de meest schandalige zoekgeschiedenis als we nu live zijn telefoon op tafel leggen?",
+          "category": "Boys Roast",
+          "roundTitle": "Ronde 5: Schandalig & Scherp",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "Incognito-modus is je beste vriend, maar de boys vertrouwen jouw browser voor geen meter.",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-fb960dab",
+          "type": "multi_select",
+          "prompt": "Welke DRIE van deze bizarre dingen zijn (of waren) écht bij wet verboden?",
+          "category": "Vies & Kroegpraat",
+          "roundTitle": "Ronde 5: Schandalig & Scherp",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "",
+          "options": [
+            {
+              "id": "a",
+              "text": "Kauwgom verkopen in Singapore"
+            },
+            {
+              "id": "b",
+              "text": "Dronken een koe besturen in Engeland (1872)"
+            },
+            {
+              "id": "c",
+              "text": "Als bijrijder drinken in de auto (Italie)"
+            },
+            {
+              "id": "d",
+              "text": "Op zondag je auto wassen in delen van Duitsland"
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b",
+            "d"
+          ]
+        },
+        {
+          "id": "imp-75083f77",
+          "type": "player_ranking",
+          "prompt": "Wie zijn de officiële Top 3 grootste viespeukjes van de groep (smerigste grappen en praat)?",
+          "category": "Boys Roast",
+          "roundTitle": "Ronde 5: Schandalig & Scherp",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "explanation": "De eregalerij van de smerigheid! Nummer 1 mag een eretitel opeisen én 2 slokken uitdelen.",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "slide-mxvym9a2-lwr6",
+          "type": "media_slide",
+          "prompt": "Wie mogged?",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "explanation": "",
+          "media": {
+            "videoUrl": "/uploads/1797778035865-FE55B272-D2D1-4902-AF7E-6A9CAC482474_MOV.mov"
+          }
+        },
+        {
+          "id": "q-mxvymzvl-sv5c",
+          "type": "multiple_choice",
+          "prompt": "Wie mogged?",
+          "options": [
+            {
+              "id": "opt-mxvymzvl-2824",
+              "text": "Dame"
+            },
+            {
+              "id": "opt-mxvymzvl-4s17",
+              "text": "Dion"
+            }
+          ],
+          "correctOptionIds": [
+            "opt-mxvymzvl-2824"
+          ],
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": ""
+        }
+      ]
+    },
+    {
+      "id": "round-6",
+      "title": "Ronde 6: FASTBOYSFROMTHENETHERLANDS",
+      "questions": [
+        {
+          "id": "imp-5067a976",
+          "type": "slider",
+          "prompt": "Hoeveel liter speeksel produceert een gemiddeld mens ongeveer in zijn hele leven?",
+          "category": "Vies & Kroegpraat",
+          "roundTitle": "Ronde 6: De Grote Boys-Finale",
+          "timeLimitSec": 25,
+          "basePoints": 1200,
+          "explanation": "Ongeveer 25.000 liter — genoeg om twee hele zwembaden mee te vullen.",
+          "sliderConfig": {
+            "min": 5000,
+            "max": 50000,
+            "step": 1000,
+            "correctValue": 25000,
+            "tolerance": 6000,
+            "unit": "liter"
+          }
+        },
+        {
+          "id": "imp-9ba547d8",
+          "type": "true_false",
+          "prompt": "Echte honing bederft nooit; er is eetbare honing gevonden in 3000 jaar oude Egyptische graven.",
+          "category": "Kerst & Trivia",
+          "roundTitle": "Ronde 6: De Grote Boys-Finale",
+          "timeLimitSec": 20,
+          "basePoints": 1200,
+          "explanation": "Waar! Door het extreem lage vochtgehalte en de hoge zuurgraad kunnen bacteriën er niet in overleven.",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ]
+        },
+        {
+          "id": "imp-1c58accb",
+          "type": "open_text",
+          "prompt": "Hoe heet het beroemde Duitse racecircuit in de Eifel met de bijnaam 'De Groene Hel'?",
+          "category": "Auto's & Petrolheads",
+          "roundTitle": "Ronde 6: De Grote Boys-Finale",
+          "timeLimitSec": 25,
+          "basePoints": 1200,
+          "explanation": "De Nürburgring Nordschleife! 20,8 km asfalt en 73 bochten waar menig droomauto de vangrail kust.",
+          "acceptedAnswers": [
+            "Nürburgring",
+            "Nurburgring",
+            "Nordschleife",
+            "De Nordschleife",
+            "Nurburgring Nordschleife",
+            "Nürburgring Nordschleife"
+          ]
+        },
+        {
+          "id": "imp-5edfdbd4",
+          "type": "multiple_choice",
+          "prompt": "Hoeveel keer wordt het woord 'Tequila' gezongen in de hit 'Tequila' van The Champs (1958)?",
+          "category": "Disco & Drank",
+          "roundTitle": "Ronde 6: De Grote Boys-Finale",
+          "timeLimitSec": 25,
+          "basePoints": 1200,
+          "explanation": "Precies 3 keer! De complete songtekst bestaat letterlijk uit drie keer 'Tequila!'. Dus begin jij ook maar met drinken! 3 shotjes!",
+          "options": [
+            {
+              "id": "a",
+              "text": "1 keer"
+            },
+            {
+              "id": "b",
+              "text": "3 keer"
+            },
+            {
+              "id": "c",
+              "text": "5 keer"
+            },
+            {
+              "id": "d",
+              "text": "8 keer"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "media": {
+            "audioUrl": "/uploads/1797768181033-Tequila.mp3"
+          }
+        },
+        {
+          "id": "imp-e6b43c2b",
+          "type": "player_vote",
+          "prompt": "Wie van de fastboys houdt het op een onbewoond eiland (zonder WiFi ) het KORTST vol?",
+          "category": "Boys Roast",
+          "roundTitle": "Ronde 6: De Grote Boys-Finale",
+          "timeLimitSec": 30,
+          "basePoints": 1200,
+          "explanation": "Geen bereik, geen warme pizza, geen Disco... degene met de meeste stemmen redt het maximaal 4 uur.",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-494d36ee",
+          "type": "multiple_choice",
+          "prompt": "Welke kleur heeft de beroemde 'zwarte doos' (flight recorder) in een vliegtuig echt?",
+          "category": "Kerst & Trivia",
+          "roundTitle": "Ronde 6: De Grote Boys-Finale",
+          "timeLimitSec": 25,
+          "basePoints": 1200,
+          "explanation": "Feloranje! Zodat bergingsteams hem na een crash direct kunnen terugvinden tussen de wrakstukken.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Matzwart"
+            },
+            {
+              "id": "b",
+              "text": "Feloranje"
+            },
+            {
+              "id": "c",
+              "text": "Neongroen"
+            },
+            {
+              "id": "d",
+              "text": "Zilver"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "slide-mxvxj1v7-jy9y",
+          "type": "media_slide",
+          "prompt": "Wie was de dupe na deze bijeenkomst van de Magic Mikes",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "explanation": "",
+          "media": {
+            "videoUrl": "/uploads/1797776217606-202612201418__1_.mp4"
+          }
+        },
+        {
+          "id": "q-mxvxi1gt-i2sp",
+          "type": "multiple_choice",
+          "prompt": "Wie was het?",
+          "options": [
+            {
+              "id": "opt-mxvxi1gt-plwv",
+              "text": "Francis"
+            },
+            {
+              "id": "opt-mxvxi1gt-il7d",
+              "text": "Kai"
+            },
+            {
+              "id": "opt-mxvxi1gt-hzne",
+              "text": "Niels"
+            },
+            {
+              "id": "opt-mxvxi1gt-5lhu",
+              "text": "Sem"
+            }
+          ],
+          "correctOptionIds": [
+            "opt-mxvxi1gt-hzne"
+          ],
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": ""
+        },
+        {
+          "id": "slide-mxvxnun4-r902",
+          "type": "media_slide",
+          "prompt": "Ragsessie",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "explanation": "",
+          "media": {
+            "videoUrl": "/uploads/1797776429577-Nielsraggen.mp4"
+          }
+        },
+        {
+          "id": "imp-69dd2cd6",
+          "type": "player_ranking",
+          "prompt": "Laatste vraag! Top 3 Fastboys die het meeste kunnen hebben (Alcohol)!",
+          "category": "Boys Roast",
+          "roundTitle": "Ronde 6: De Grote Boys-Finale",
+          "timeLimitSec": 35,
+          "basePoints": 1200,
+          "explanation": "Glas omhoog en op naar de eindstand!",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        }
+      ]
+    }
+  ],
+  "rerollPool": {
+    "🚗 Auto's & Ultrace": [
+      {
+        "id": "imp-893fd06f",
+        "type": "multiple_choice",
+        "prompt": "Welk automerk bouwde in 1948 zijn allereerste sportwagen (de 356) in een Oostenrijkse zagerij?",
+        "category": "🚗 Auto's & Ultrace",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Ferry Porsche bouwde de allereerste Porsche 356 met de hand in een oude zagerij in Gmünd, Oostenrijk.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ferrari"
+          },
+          {
+            "id": "b",
+            "text": "Porsche"
+          },
+          {
+            "id": "c",
+            "text": "Audi"
+          },
+          {
+            "id": "d",
+            "text": "BMW"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      },
+      {
+        "id": "imp-938370cc",
+        "type": "true_false",
+        "prompt": "De merknaam 'Audi' is de Latijnse vertaling van de achternaam van oprichter August Horch ('luister!').",
+        "category": "🚗 Auto's & Ultrace",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Waar! Omdat hij zijn eigen naam Horch niet meer mocht gebruiken, vertaalde hij 'horch' (luister) naar het Latijn: Audi.",
+        "options": [
+          {
+            "id": "true",
+            "text": "Waar"
+          },
+          {
+            "id": "false",
+            "text": "Niet waar"
+          }
+        ],
+        "correctOptionIds": [
+          "true"
+        ]
+      },
+      {
+        "id": "q-mxw26xx2-anpr",
+        "type": "multiple_choice",
+        "prompt": "Hoe heete Ultrace voordat het rond 2020 van naam veranderde?",
+        "category": "🚗 Auto's & Ultrace",
+        "options": [
+          {
+            "id": "opt-mxw26xx2-h0i3",
+            "text": "SuperDriftClub"
+          },
+          {
+            "id": "opt-mxw26xx2-hpcz",
+            "text": "Raceism"
+          },
+          {
+            "id": "opt-mxw26xx2-1cpz",
+            "text": "DontStopDrifting"
+          },
+          {
+            "id": "opt-mxw26xx2-ec83",
+            "text": "Racecarbrr"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxw26xx2-hpcz"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": ""
+      },
+      {
+        "id": "q-mxw28dji-571n",
+        "type": "multiple_choice",
+        "prompt": "Hoe kwam de klassieke VW Kever vroeger aan de luchtdruk om de ruitensproeier te laten spuiten?",
+        "category": "🚗 Auto's & Ultrace",
+        "options": [
+          {
+            "id": "opt-mxw28dji-tzfs",
+            "text": "Handpompje"
+          },
+          {
+            "id": "opt-mxw28dji-ph1o",
+            "text": "Voetpompje"
+          },
+          {
+            "id": "opt-mxw28dji-g5wa",
+            "text": "Blaasbuisje"
+          },
+          {
+            "id": "opt-mxw28dji-9kcs",
+            "text": "Je banden"
+          },
+          {
+            "id": "opt-mxw29f8p-5-s3l",
+            "text": "Reservewiel"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxw29f8p-5-s3l"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": ""
+      }
+    ],
+    "🇵🇱 Polen & Roadtrip": [
+      {
+        "id": "imp-d367df52",
+        "type": "multiple_choice",
+        "prompt": "Hoe heten de beroemde Poolse gevulde deegkussentjes die je op elke hoek in Wrocław kunt eten?",
+        "category": "🇵🇱 Polen & Roadtrip",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Pierogi! De ultieme Poolse bodem voor of na een avondje doorhalen.",
+        "options": [
+          {
+            "id": "a",
+            "text": "Pierogi"
+          },
+          {
+            "id": "b",
+            "text": "Gyoza"
+          },
+          {
+            "id": "c",
+            "text": "Pelmeni"
+          },
+          {
+            "id": "d",
+            "text": "Empanadas"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "imp-84b673ab",
+        "type": "open_text",
+        "prompt": "Hoe heet de iconische Poolse buurtsuper met het groene kikkertje in het logo?",
+        "category": "🇵🇱 Polen & Roadtrip",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Żabka betekent letterlijk 'klein kikkertje' — en op elk blok in Polen staan er minstens drie.",
+        "acceptedAnswers": [
+          "Zabka",
+          "Żabka"
+        ]
+      },
+      {
+        "id": "q-mxw29ziw-kh19",
+        "type": "multiple_choice",
+        "prompt": "Welke onwaarschijnlijke nieuwe soldaat werd in WWII officieel ingeschreven in het Poolse leger, eigen rang, en kreeg een zwak voor bier en peuken?",
+        "category": "🇵🇱 Polen & Roadtrip",
+        "options": [
+          {
+            "id": "opt-mxw29ziw-fzl6",
+            "text": "Ijsbeer"
+          },
+          {
+            "id": "opt-mxw29ziw-4zh4",
+            "text": "Huiskat Sam"
+          },
+          {
+            "id": "opt-mxw29ziw-9cbq",
+            "text": "Bruine beer"
+          },
+          {
+            "id": "opt-mxw29ziw-1oqj",
+            "text": "Adelaar"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxw29ziw-9cbq"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": ""
+      },
+      {
+        "id": "q-mxw2s28j-4yf7",
+        "type": "multiple_choice",
+        "prompt": "Wat is een vaste traditie als je door de stad Wroclaw loopt?",
+        "category": "🇵🇱 Polen & Roadtrip",
+        "options": [
+          {
+            "id": "opt-mxw2s28j-dsfc",
+            "text": "Kabouters spotten"
+          },
+          {
+            "id": "opt-mxw2s28j-wx0d",
+            "text": "Monumenten aankleden"
+          },
+          {
+            "id": "opt-mxw2s28j-mszl",
+            "text": "Marktkraampjes om zegels vragen"
+          },
+          {
+            "id": "opt-mxw2s28j-unjn",
+            "text": "Stempels op geheimen plekken verzamelen"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxw2s28j-dsfc"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": "Er staan er inmiddels honderden verstopt op stoepen, vensterbanken en lantaarnpalen. Oorspronkelijk een knipoog naar een jaren 80-protestbeweging die kabouters schilderde over overheidsmuren waar anticommunistische leuzen waren weggekladderd."
+      },
+      {
+        "id": "q-mxw2tq11-d8rh",
+        "type": "multiple_choice",
+        "prompt": "Welke nogal vrije handeling in je auto is op de Duitse Autobahn in principe niet verboden.",
+        "category": "🇵🇱 Polen & Roadtrip",
+        "options": [
+          {
+            "id": "opt-mxw2tq11-mi0r",
+            "text": "Middelvinger opsteken"
+          },
+          {
+            "id": "opt-mxw2tq11-avzn",
+            "text": "Toeteren om in te halen"
+          },
+          {
+            "id": "opt-mxw2tq11-khqj",
+            "text": "Porno kijken"
+          },
+          {
+            "id": "opt-mxw2tq11-7q99",
+            "text": "Naakt autorijden"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxw2tq11-7q99"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": ""
+      }
+    ],
+    "🔥 Vies & Kroegpraat": [
+      {
+        "id": "imp-c6b4a9b3",
+        "type": "multiple_choice",
+        "prompt": "Welk bekend dier heeft een kurkentrekkervormige penis van soms wel 20 centimeter lang?",
+        "category": "🔥 Vies & Kroegpraat",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "De eend (en vooral de Argentijnse stekelstaart)! De biologie heeft er een bizarre wapenwedloop van gemaakt.",
+        "options": [
+          {
+            "id": "a",
+            "text": "De eend"
+          },
+          {
+            "id": "b",
+            "text": "De haai"
+          },
+          {
+            "id": "c",
+            "text": "De giraffe"
+          },
+          {
+            "id": "d",
+            "text": "De otter"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ]
+      },
+      {
+        "id": "q-mxw1li3v-u15j",
+        "type": "multiple_choice",
+        "prompt": "Hoe snel vliegt sperma gemiddeld door de lucht als je klaarkomt? : KM/u",
+        "category": "🔥 Vies & Kroegpraat",
+        "options": [
+          {
+            "id": "opt-mxw1li3v-dz52",
+            "text": "15"
+          },
+          {
+            "id": "opt-mxw1li3v-65p8",
+            "text": "80"
+          },
+          {
+            "id": "opt-mxw1li3v-3czr",
+            "text": "45"
+          },
+          {
+            "id": "opt-mxw1li3v-q79q",
+            "text": "28"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxw1li3v-3czr"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": ""
+      },
+      {
+        "id": "q-mxw2vdug-i7zp",
+        "type": "multiple_choice",
+        "prompt": "Welke alledaagse ontbijt werd eind 19e eeuw door John Harvey Kellogg mede bedacht met het serieuze doel om masturbatie en geile gedachten tegen te gaan?",
+        "category": "🔥 Vies & Kroegpraat",
+        "options": [
+          {
+            "id": "opt-mxw2vdug-cxo2",
+            "text": "Cornflakes"
+          },
+          {
+            "id": "opt-mxw2vdug-0vob",
+            "text": "Museli"
+          },
+          {
+            "id": "opt-mxw2vdug-26uo",
+            "text": "Roze Koek"
+          },
+          {
+            "id": "opt-mxw2vdug-i8ex",
+            "text": "De Mergpijp"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxw2vdug-cxo2"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": ""
+      }
+    ],
+    "🍻 De Boys Roast": [
+      {
+        "id": "imp-8919f6ee",
+        "type": "player_vote",
+        "prompt": "Wie van de boys is het allervaakst te laat als we ergens hebben afgesproken?",
+        "category": "🍻 De Boys Roast",
+        "timeLimitSec": 50,
+        "basePoints": 1000,
+        "explanation": "'Ik trek nu mijn schoenen aan!' — terwijl hij nog onder de douche staat. 2 slokken!",
+        "playerVoteConfig": {
+          "scoringMode": "consensus",
+          "allowSelfVote": false
+        }
+      },
+      {
+        "id": "imp-f5b75475",
+        "type": "player_vote",
+        "prompt": "Wie zet als eerste een enorm slechte tattoo na een avondje doorhalen in Polen?",
+        "category": "🍻 De Boys Roast",
+        "timeLimitSec": 50,
+        "basePoints": 1000,
+        "explanation": "Een Żabka-kikker of een Ultrace-logo op je bil? De groep weet precies wie het doet.",
+        "playerVoteConfig": {
+          "scoringMode": "consensus",
+          "allowSelfVote": false
+        }
+      },
+      {
+        "id": "q-mxw2dl92-wnqk",
+        "type": "player_vote",
+        "prompt": "Wie zou zich het meest moeten schamen als we zijn bankafschriften op tafel zouden leggen?",
+        "category": "🍻 De Boys Roast",
+        "options": [
+          {
+            "id": "opt-mxw2dl92-44qc",
+            "text": "Optie A"
+          },
+          {
+            "id": "opt-mxw2dl92-y49o",
+            "text": "Optie B"
+          },
+          {
+            "id": "opt-mxw2dl92-w262",
+            "text": "Optie C"
+          },
+          {
+            "id": "opt-mxw2dl92-pedc",
+            "text": "Optie D"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxw2dl92-44qc"
+        ],
+        "timeLimitSec": 180,
+        "basePoints": 1000,
+        "explanation": "",
+        "playerVoteConfig": {
+          "scoringMode": "consensus",
+          "allowSelfVote": true
+        }
+      },
+      {
+        "id": "q-mxw2wwea-lokh",
+        "type": "player_ranking",
+        "prompt": "Van wie in deze groep weet je bijna zeker dat je hem NIET moet bellen als je bent opgepakt. Omdat hij zelf naast je in de cel zit?",
+        "category": "🍻 De Boys Roast",
+        "options": [
+          {
+            "id": "opt-mxw2wwea-b7sc",
+            "text": "Optie A"
+          },
+          {
+            "id": "opt-mxw2wwea-xa08",
+            "text": "Optie B"
+          },
+          {
+            "id": "opt-mxw2wwea-uhp8",
+            "text": "Optie C"
+          },
+          {
+            "id": "opt-mxw2wwea-9m7u",
+            "text": "Optie D"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxw2wwea-b7sc"
+        ],
+        "timeLimitSec": 50,
+        "basePoints": 1000,
+        "explanation": "",
+        "playerVoteConfig": {
+          "scoringMode": "consensus",
+          "allowSelfVote": false
+        }
+      }
+    ],
+    "🎮 Gaming & Boys": [
+      {
+        "id": "imp-1d42ac4f",
+        "type": "slider",
+        "prompt": "In welk jaar verscheen de allereerste Grand Theft Auto (GTA 1)?",
+        "category": "🎮 Gaming & Boys",
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": "In 1997 verscheen de eerste top-down GTA op de pc en PlayStation. Hoeveel uren hebben we daar samen wel niet in zitten?",
+        "sliderConfig": {
+          "min": 1990,
+          "max": 2006,
+          "step": 1,
+          "correctValue": 1997,
+          "tolerance": 2
+        }
+      },
+      {
+        "id": "q-mxw1nmzp-4yw5",
+        "type": "multiple_choice",
+        "prompt": "Hoeveel omzet heeft Rockstar gedraaid door GTA6 (Dollar)",
+        "category": "🎮 Gaming & Boys",
+        "options": [
+          {
+            "id": "opt-mxw1nmzp-lunw",
+            "text": "12 Miljard "
+          },
+          {
+            "id": "opt-mxw1nmzp-x3od",
+            "text": "4.8 Miljard"
+          },
+          {
+            "id": "opt-mxw1nmzp-o9k9",
+            "text": "9.2 Miljard"
+          },
+          {
+            "id": "opt-mxw1nmzp-vzpy",
+            "text": "5.4 Miljard"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxw1nmzp-vzpy"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": ""
+      },
+      {
+        "id": "q-mxw2foiw-4r3g",
+        "type": "multiple_choice",
+        "prompt": "Welk spel werd door epidemiologen gebruikt om echt menselijk gedrag tijdens een pandemie te begrijpen?",
+        "category": "🎮 Gaming & Boys",
+        "options": [
+          {
+            "id": "opt-mxw2foiw-kfkx",
+            "text": "GTA 3"
+          },
+          {
+            "id": "opt-mxw2foiw-6qfl",
+            "text": "Red Dead Redemption"
+          },
+          {
+            "id": "opt-mxw2foiw-8eim",
+            "text": "Genshin Impact"
+          },
+          {
+            "id": "opt-mxw2foiw-452z",
+            "text": "World of Warcraft"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxw2foiw-452z"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": "Het Corrupted Blood-incident"
+      },
+      {
+        "id": "q-mxw2yomr-1r3n",
+        "type": "multiple_choice",
+        "prompt": "Welke console werd door Japan in de 00s zwaar gereguleerd omdat er wilde geruchten rond gingen?",
+        "category": "🎮 Gaming & Boys",
+        "options": [
+          {
+            "id": "opt-mxw2yomr-ib39",
+            "text": "XBOX 360"
+          },
+          {
+            "id": "opt-mxw2yomr-wslu",
+            "text": "Gameboy color"
+          },
+          {
+            "id": "opt-mxw2yomr-t81y",
+            "text": "IBM"
+          },
+          {
+            "id": "opt-mxw2yomr-ynzl",
+            "text": "PS2"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxw2yomr-ynzl"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": "Men was bang dat de processor krachtig genoeg was om als onderdeel voor geleide raketten of supercomputers te dienen. (Bonusfeitje: de Amerikaanse luchtmacht koppelde jaren later daadwerkelijk ruim 1.700 PlayStation 3’s aan elkaar als officiële supercomputer, de Condor Cluster.)"
+      }
+    ],
+    "Muziek & Hits": [
+      {
+        "id": "q-mxw1rfk5-nuxn",
+        "type": "multiple_choice",
+        "prompt": "Welke \"Normale\" geluid zit stiekem verwerkt als ritmisch tik/piep in de beat van \" Bad Guy \" - Billie Eilish ",
+        "category": "Muziek & Hits",
+        "options": [
+          {
+            "id": "opt-mxw1rfk5-rk7d",
+            "text": "Kranten omvouwen"
+          },
+          {
+            "id": "opt-mxw1rfk5-ywo6",
+            "text": "Toeters en bellen van fietsen en autos"
+          },
+          {
+            "id": "opt-mxw1rfk5-6ar0",
+            "text": "Voetgangersstoplicht"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxw1rfk5-6ar0"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": ""
+      },
+      {
+        "id": "q-mxw2imt9-bos9",
+        "type": "multiple_choice",
+        "prompt": "Nieuwe quizvraag",
+        "category": "Muziek & Hits",
+        "options": [
+          {
+            "id": "opt-mxw2imt9-jdjh",
+            "text": "Optie A"
+          },
+          {
+            "id": "opt-mxw2imt9-vjak",
+            "text": "Optie B"
+          },
+          {
+            "id": "opt-mxw2imt9-si6a",
+            "text": "Optie C"
+          },
+          {
+            "id": "opt-mxw2imt9-kum5",
+            "text": "Optie D"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxw2imt9-jdjh"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": ""
+      }
+    ],
+    "Geografie": [
+      {
+        "id": "q-mxw26qxb-v2ym",
+        "type": "multiple_choice",
+        "prompt": "In Europa is er een eilandje wat elke 6 maanden van eigenaar veranderd. Tussen welke twee landen is dit?",
+        "category": "Geografie",
+        "options": [
+          {
+            "id": "opt-mxw26qxb-qun6",
+            "text": "Oosterijk en Duitsland"
+          },
+          {
+            "id": "opt-mxw26qxb-dahd",
+            "text": "Frankrijk - Spanje"
+          },
+          {
+            "id": "opt-mxw26qxb-wy8b",
+            "text": "Italie - Griekenland"
+          },
+          {
+            "id": "opt-mxw26qxb-as6j",
+            "text": "Portugal - Spanje"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxw26qxb-dahd"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": "(Île des Faisans) Het wisselt officieel van land. Ongeveer de helft van het jaar is het Spaans grondgebied, de andere helft Frans. Die afspraak stamt al uit de 17e eeuw."
+      },
+      {
+        "id": "q-mxw2oma9-ag1l",
+        "type": "open_text",
+        "prompt": "Welke nederlandse provincies heeft de meeste gemeentes (56)",
+        "category": "Geografie",
+        "options": [
+          {
+            "id": "opt-mxw2oma9-l7re",
+            "text": "Optie A"
+          },
+          {
+            "id": "opt-mxw2oma9-ue8w",
+            "text": "Optie B"
+          },
+          {
+            "id": "opt-mxw2oma9-xss0",
+            "text": "Optie C"
+          },
+          {
+            "id": "opt-mxw2oma9-0fl2",
+            "text": "Optie D"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxw2oma9-l7re"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": "",
+        "acceptedAnswers": [
+          "Noord-Brabant",
+          "Brabant"
+        ]
+      },
+      {
+        "id": "q-mxw2qb3j-trhc",
+        "type": "multiple_choice",
+        "prompt": "Wat is de hoofdstad van Canada?",
+        "category": "Geografie",
+        "options": [
+          {
+            "id": "opt-mxw2qb3j-tw72",
+            "text": "Toronto"
+          },
+          {
+            "id": "opt-mxw2qb3j-9931",
+            "text": "Ottawa"
+          },
+          {
+            "id": "opt-mxw2qb3j-58wq",
+            "text": "Moosia"
+          },
+          {
+            "id": "opt-mxw2qb3j-8gul",
+            "text": "Vancouver"
+          }
+        ],
+        "correctOptionIds": [
+          "opt-mxw2qb3j-9931"
+        ],
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": ""
+      }
+    ]
+  }
+}

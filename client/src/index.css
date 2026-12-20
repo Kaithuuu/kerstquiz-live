@@ -1,0 +1,854 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================================
+   QuizLive Multi-Theme Design Token System
+   5 Themes (pub_tavern, pub_arcade, pub_chalkboard, christmas, apple_studio)
+   + Apple Light/Dark sub-mode + Neutral Dark Host Control Studio scope.
+   RGB channel tokens (--t-*) power Tailwind opacity modifiers seamlessly.
+   ============================================================================ */
+
+:root,
+:root[data-theme="pub_tavern"] {
+  color-scheme: dark;
+
+  /* Pixel-Tavern Pub: warm dark mahogany, burnished brass, amber hearth glow */
+  --t-canvas: 20 11 8;
+  --t-night: 26 15 11;
+  --t-evergreen: 36 21 15;
+  --t-card: 44 26 18;
+  --t-pine: 54 32 22;
+  --t-spruce: 72 44 30;
+  --t-raised: 66 40 27;
+  --t-sunken: 14 8 6;
+  --t-crimson: 168 42 46;
+  --t-holly: 217 72 65;
+  --t-gold: 242 184 75;
+  --t-amber: 217 125 43;
+  --t-champagne: 253 245 232;
+  --t-secondary: 226 208 188;
+  --t-muted: 184 159 136;
+  --t-reroll: 94 196 212;
+  --t-power: 214 114 235;
+  --t-snow: 255 251 245;
+  --t-accent-contrast: 20 11 8;
+
+  /* Active theme signature accent (carried into Host Control Studio) */
+  --theme-accent-rgb: 242 184 75;
+  --theme-accent: rgb(var(--theme-accent-rgb));
+
+  /* Typography */
+  --font-display: 'Fraunces Variable', 'Bricolage Grotesque', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Derived surface, border, text & glass tokens */
+  --surface-canvas: rgb(var(--t-canvas));
+  --surface-night: rgb(var(--t-night));
+  --surface-evergreen: rgb(var(--t-evergreen));
+  --surface-card: rgb(var(--t-card));
+  --surface-pine: rgb(var(--t-pine));
+  --surface-raised: rgb(var(--t-raised));
+  --surface-sunken: rgb(var(--t-sunken));
+  --border-subtle: rgba(253, 240, 215, 0.14);
+  --border-strong: rgba(253, 240, 215, 0.28);
+  --border-gold: rgba(242, 184, 75, 0.44);
+  --text-primary: rgb(var(--t-champagne));
+  --text-secondary: rgb(var(--t-secondary));
+  --text-muted: rgb(var(--t-muted));
+  --accent-gold: rgb(var(--t-gold));
+  --accent-amber: rgb(var(--t-amber));
+  --accent-crimson: rgb(var(--t-crimson));
+  --accent-holly: rgb(var(--t-holly));
+  --accent-reroll: rgb(var(--t-reroll));
+  --accent-power: rgb(var(--t-power));
+
+  --theme-glass-bg: rgba(44, 26, 18, 0.78);
+  --theme-glass-border: rgba(242, 184, 75, 0.24);
+  --theme-glass-shadow: 0 18px 44px rgba(8, 3, 2, 0.5), inset 0 1px 0 rgba(253, 245, 232, 0.12);
+  --theme-radius-card: 1rem;
+  --scrollbar-thumb: rgba(242, 184, 75, 0.55);
+  --scrollbar-track: rgb(var(--t-sunken));
+}
+
+:root[data-theme="pub_arcade"] {
+  color-scheme: dark;
+
+  /* 16-Bit Arcade Show: obsidian CRT cabinet, arcade gold, laser cyan, neon magenta */
+  --t-canvas: 9 11 20;
+  --t-night: 13 17 31;
+  --t-evergreen: 18 24 44;
+  --t-card: 22 30 56;
+  --t-pine: 28 38 70;
+  --t-spruce: 40 54 98;
+  --t-raised: 34 46 84;
+  --t-sunken: 6 8 15;
+  --t-crimson: 224 36 108;
+  --t-holly: 255 59 139;
+  --t-gold: 255 210 63;
+  --t-amber: 255 138 36;
+  --t-champagne: 244 248 255;
+  --t-secondary: 194 212 240;
+  --t-muted: 142 165 206;
+  --t-reroll: 0 229 255;
+  --t-power: 185 110 255;
+  --t-snow: 255 255 255;
+  --t-accent-contrast: 9 11 20;
+
+  --theme-accent-rgb: 0 229 255;
+  --theme-accent: rgb(var(--theme-accent-rgb));
+
+  --font-display: 'Chakra Petch', 'Silkscreen', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Silkscreen', ui-monospace, monospace;
+
+  --border-subtle: rgba(0, 229, 255, 0.18);
+  --border-strong: rgba(0, 229, 255, 0.36);
+  --border-gold: rgba(255, 210, 63, 0.52);
+
+  --theme-glass-bg: rgba(18, 24, 44, 0.84);
+  --theme-glass-border: rgba(0, 229, 255, 0.3);
+  --theme-glass-shadow: 0 16px 40px rgba(3, 6, 16, 0.65), 0 0 24px rgba(0, 229, 255, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --theme-radius-card: 0.75rem;
+  --scrollbar-thumb: rgba(0, 229, 255, 0.55);
+  --scrollbar-track: rgb(var(--t-sunken));
+}
+
+:root[data-theme="pub_chalkboard"] {
+  color-scheme: dark;
+
+  /* Chalkboard Pub: deep slate blackboard, warm pub lamp amber, crisp chalk white & gold */
+  --t-canvas: 20 26 24;
+  --t-night: 25 32 30;
+  --t-evergreen: 30 39 36;
+  --t-card: 36 46 43;
+  --t-pine: 43 55 51;
+  --t-spruce: 56 71 66;
+  --t-raised: 51 64 60;
+  --t-sunken: 15 20 18;
+  --t-crimson: 196 77 77;
+  --t-holly: 224 102 96;
+  --t-gold: 243 201 105;
+  --t-amber: 227 158 72;
+  --t-champagne: 247 245 238;
+  --t-secondary: 214 217 208;
+  --t-muted: 164 173 166;
+  --t-reroll: 125 207 224;
+  --t-power: 204 156 235;
+  --t-snow: 252 251 247;
+  --t-accent-contrast: 20 26 24;
+
+  --theme-accent-rgb: 243 201 105;
+  --theme-accent: rgb(var(--theme-accent-rgb));
+
+  --font-display: 'Bricolage Grotesque', 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --border-subtle: rgba(247, 245, 238, 0.16);
+  --border-strong: rgba(247, 245, 238, 0.34);
+  --border-gold: rgba(243, 201, 105, 0.48);
+
+  --theme-glass-bg: rgba(34, 44, 41, 0.84);
+  --theme-glass-border: rgba(247, 245, 238, 0.22);
+  --theme-glass-shadow: 0 16px 36px rgba(7, 11, 10, 0.5), inset 0 1px 0 rgba(247, 245, 238, 0.12);
+  --theme-radius-card: 0.875rem;
+  --scrollbar-thumb: rgba(243, 201, 105, 0.55);
+  --scrollbar-track: rgb(var(--t-sunken));
+}
+
+:root[data-theme="christmas"] {
+  color-scheme: dark;
+
+  /* Illuminated Storybook & Ghibli Watercolor Winter: twilight pine, antique gold, holly crimson */
+  --t-canvas: 11 33 27;
+  --t-night: 13 38 31;
+  --t-evergreen: 19 52 42;
+  --t-card: 23 62 49;
+  --t-pine: 28 73 57;
+  --t-spruce: 38 92 72;
+  --t-raised: 34 84 66;
+  --t-sunken: 8 24 19;
+  --t-crimson: 166 28 42;
+  --t-holly: 214 48 63;
+  --t-gold: 245 196 81;
+  --t-amber: 232 157 60;
+  --t-champagne: 255 246 229;
+  --t-secondary: 213 229 221;
+  --t-muted: 164 189 178;
+  --t-reroll: 99 197 218;
+  --t-power: 192 108 164;
+  --t-snow: 248 250 252;
+  --t-accent-contrast: 11 33 27;
+
+  --theme-accent-rgb: 245 196 81;
+  --theme-accent: rgb(var(--theme-accent-rgb));
+
+  --font-display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --border-subtle: rgba(255, 246, 229, 0.15);
+  --border-strong: rgba(255, 246, 229, 0.3);
+  --border-gold: rgba(245, 196, 81, 0.45);
+
+  --theme-glass-bg: rgba(19, 52, 42, 0.8);
+  --theme-glass-border: rgba(245, 196, 81, 0.28);
+  --theme-glass-shadow: 0 18px 44px rgba(4, 14, 11, 0.52), inset 0 1px 0 rgba(255, 246, 229, 0.14);
+  --theme-radius-card: 1.25rem;
+  --scrollbar-thumb: rgba(245, 196, 81, 0.52);
+  --scrollbar-track: rgb(var(--t-sunken));
+}
+
+:root[data-theme="apple_studio"],
+:root[data-theme="apple_studio"][data-apple-mode="light"] {
+  color-scheme: light;
+
+  /* Apple Studio (Light Porcelain & Liquid Glass — default) */
+  --t-canvas: 245 245 247;
+  --t-night: 236 237 242;
+  --t-evergreen: 255 255 255;
+  --t-card: 255 255 255;
+  --t-pine: 240 241 246;
+  --t-spruce: 229 231 238;
+  --t-raised: 255 255 255;
+  --t-sunken: 235 236 241;
+  --t-crimson: 215 0 21;
+  --t-holly: 255 59 48;
+  --t-gold: 0 113 227;
+  --t-amber: 178 80 0;
+  --t-champagne: 29 29 31;
+  --t-secondary: 66 66 69;
+  --t-muted: 99 99 102;
+  --t-reroll: 0 122 255;
+  --t-power: 137 68 171;
+  --t-snow: 29 29 31;
+  --t-accent-contrast: 255 255 255;
+
+  /* Bright Apple blue for Host Control Studio dark accent */
+  --theme-accent-rgb: 41 151 255;
+  --theme-accent: rgb(var(--theme-accent-rgb));
+
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'JetBrains Mono', ui-monospace, monospace;
+
+  --border-subtle: rgba(29, 29, 31, 0.11);
+  --border-strong: rgba(29, 29, 31, 0.24);
+  --border-gold: rgba(0, 113, 227, 0.38);
+
+  --theme-glass-bg: rgba(255, 255, 255, 0.74);
+  --theme-glass-border: rgba(255, 255, 255, 0.85);
+  --theme-glass-shadow: 0 12px 36px rgba(15, 23, 42, 0.08), 0 1px 2px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  --theme-radius-card: 1.5rem;
+  --scrollbar-thumb: rgba(29, 29, 31, 0.36);
+  --scrollbar-track: rgba(29, 29, 31, 0.06);
+}
+
+:root[data-theme="apple_studio"][data-apple-mode="dark"] {
+  color-scheme: dark;
+
+  /* Apple Studio (Obsidian Titanium Pro) */
+  --t-canvas: 10 10 12;
+  --t-night: 18 18 22;
+  --t-evergreen: 26 26 31;
+  --t-card: 28 28 34;
+  --t-pine: 36 36 43;
+  --t-spruce: 48 48 56;
+  --t-raised: 44 44 52;
+  --t-sunken: 14 14 18;
+  --t-crimson: 255 69 58;
+  --t-holly: 255 105 97;
+  --t-gold: 41 151 255;
+  --t-amber: 255 159 10;
+  --t-champagne: 245 245 247;
+  --t-secondary: 199 199 204;
+  --t-muted: 152 152 157;
+  --t-reroll: 100 210 255;
+  --t-power: 191 90 242;
+  --t-snow: 255 255 255;
+  --t-accent-contrast: 10 10 12;
+
+  --theme-accent-rgb: 41 151 255;
+  --theme-accent: rgb(var(--theme-accent-rgb));
+
+  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Plus Jakarta Sans Variable', system-ui, sans-serif;
+  --font-mono: 'SF Mono', 'JetBrains Mono', ui-monospace, monospace;
+
+  --border-subtle: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --border-gold: rgba(41, 151, 255, 0.45);
+
+  --theme-glass-bg: rgba(28, 28, 34, 0.72);
+  --theme-glass-border: rgba(255, 255, 255, 0.16);
+  --theme-glass-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+  --theme-radius-card: 1.5rem;
+  --scrollbar-thumb: rgba(245, 245, 247, 0.34);
+  --scrollbar-track: rgb(var(--t-sunken));
+}
+
+/* ============================================================================
+   Host Control Studio Scope
+   Keeps /host a calm, neutral dark control console regardless of active theme,
+   while subtly tinting accents with the active TV/Player theme's --theme-accent.
+   ============================================================================ */
+:root[data-host-studio="true"],
+:root[data-theme][data-host-studio="true"],
+:root[data-theme][data-apple-mode][data-host-studio="true"],
+[data-host-studio="true"] {
+  color-scheme: dark;
+
+  --t-canvas: 11 13 17;
+  --t-night: 15 18 24;
+  --t-evergreen: 20 24 32;
+  --t-card: 24 29 39;
+  --t-pine: 31 37 49;
+  --t-spruce: 42 50 66;
+  --t-raised: 38 45 60;
+  --t-sunken: 8 10 14;
+  --t-crimson: 225 45 72;
+  --t-holly: 244 63 94;
+  --t-gold: var(--theme-accent-rgb);
+  --t-amber: 245 158 11;
+  --t-champagne: 244 246 250;
+  --t-secondary: 196 204 218;
+  --t-muted: 146 157 176;
+  --t-reroll: 56 189 248;
+  --t-power: 168 85 247;
+  --t-snow: 248 250 252;
+  --t-accent-contrast: 11 13 17;
+
+  --font-display: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', system-ui, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --surface-canvas: rgb(var(--t-canvas));
+  --surface-night: rgb(var(--t-night));
+  --surface-evergreen: rgb(var(--t-evergreen));
+  --surface-card: rgb(var(--t-card));
+  --surface-pine: rgb(var(--t-pine));
+  --surface-raised: rgb(var(--t-raised));
+  --surface-sunken: rgb(var(--t-sunken));
+  --border-subtle: rgba(244, 246, 250, 0.12);
+  --border-strong: rgba(244, 246, 250, 0.24);
+  --border-gold: rgb(var(--theme-accent-rgb) / 0.45);
+  --text-primary: rgb(var(--t-champagne));
+  --text-secondary: rgb(var(--t-secondary));
+  --text-muted: rgb(var(--t-muted));
+  --accent-gold: rgb(var(--theme-accent-rgb));
+  --accent-amber: rgb(var(--t-amber));
+  --accent-crimson: rgb(var(--t-crimson));
+  --accent-holly: rgb(var(--t-holly));
+  --accent-reroll: rgb(var(--t-reroll));
+  --accent-power: rgb(var(--t-power));
+
+  --theme-glass-bg: rgba(20, 24, 32, 0.85);
+  --theme-glass-border: rgba(244, 246, 250, 0.12);
+  --theme-glass-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+  --theme-radius-card: 1rem;
+  --scrollbar-thumb: rgba(196, 204, 218, 0.38);
+  --scrollbar-track: rgb(var(--t-sunken));
+
+  /* Re-specify inherited color properties when overriding color-scheme */
+  background-color: var(--surface-canvas);
+  color: var(--text-primary);
+  caret-color: var(--accent-gold);
+  accent-color: var(--accent-gold);
+}
+
+@layer base {
+  html,
+  body {
+    min-height: 100%;
+    font-family: var(--font-sans);
+    background-color: var(--surface-canvas);
+    color: var(--text-primary);
+    caret-color: var(--accent-gold);
+    accent-color: var(--accent-gold);
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  }
+
+  ::selection {
+    background-color: rgb(var(--t-gold));
+    color: rgb(var(--t-accent-contrast));
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+    font-variation-settings: 'opsz' 72;
+  }
+
+  :root[data-theme="apple_studio"]:not([data-host-studio="true"]) .font-display {
+    letter-spacing: -0.025em;
+  }
+
+  :root[data-theme="pub_arcade"]:not([data-host-studio="true"]) .font-display {
+    letter-spacing: 0.015em;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid rgb(var(--t-gold));
+    outline-offset: 3px;
+  }
+
+  label:has(> input[type="file"]:focus-visible) {
+    outline: 2px solid rgb(var(--t-gold));
+    outline-offset: 3px;
+  }
+
+  dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  dialog::backdrop {
+    overflow: hidden;
+    overscroll-behavior: contain;
+    background: rgba(6, 10, 14, 0.72);
+    backdrop-filter: blur(8px);
+  }
+}
+
+/* Legacy scrollbar fallback for browsers without scrollbar-color support */
+@supports not (scrollbar-color: auto) {
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+
+  html::-webkit-scrollbar-thumb,
+  body::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+    border-radius: 9999px;
+  }
+
+  html::-webkit-scrollbar-track,
+  body::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+}
+
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+  select,
+  textarea {
+    font-size: max(16px, 1rem);
+  }
+}
+
+/* ============================================================================
+   Theme-Adaptive Stage Backgrounds (.festive-bg / .festive-tv-bg + aliases)
+   ============================================================================ */
+
+/* Default / pub_tavern: cozy mahogany tavern with amber bar lamp & hearth glow */
+.festive-bg,
+.theme-stage-bg {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(217, 125, 43, 0.22), transparent 45%),
+    radial-gradient(circle at 84% 14%, rgba(242, 184, 75, 0.16), transparent 40%),
+    radial-gradient(circle at 50% 96%, rgba(168, 42, 46, 0.18), transparent 55%),
+    linear-gradient(165deg, #140B08 0%, #24150F 52%, #170D0A 100%);
+}
+
+.festive-tv-bg,
+.theme-tv-bg {
+  background:
+    radial-gradient(circle at 16% 18%, rgba(217, 125, 43, 0.25), transparent 46%),
+    radial-gradient(circle at 84% 16%, rgba(242, 184, 75, 0.2), transparent 44%),
+    radial-gradient(circle at 50% 100%, rgba(168, 42, 46, 0.24), transparent 60%),
+    linear-gradient(160deg, #0F0806 0%, #24150F 48%, #140B08 100%);
+}
+
+/* pub_arcade: vibrant 16-bit neon CRT game show stage */
+:root[data-theme="pub_arcade"] .festive-bg,
+:root[data-theme="pub_arcade"] .theme-stage-bg {
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255, 46, 136, 0.22), transparent 44%),
+    radial-gradient(circle at 86% 12%, rgba(0, 229, 255, 0.2), transparent 42%),
+    radial-gradient(circle at 50% 96%, rgba(255, 210, 63, 0.14), transparent 54%),
+    linear-gradient(165deg, #070912 0%, #12182C 52%, #090B14 100%);
+}
+
+:root[data-theme="pub_arcade"] .festive-tv-bg,
+:root[data-theme="pub_arcade"] .theme-tv-bg {
+  background:
+    radial-gradient(circle at 12% 18%, rgba(255, 46, 136, 0.28), transparent 46%),
+    radial-gradient(circle at 88% 14%, rgba(0, 229, 255, 0.24), transparent 44%),
+    radial-gradient(circle at 50% 100%, rgba(185, 110, 255, 0.18), transparent 58%),
+    linear-gradient(160deg, #06080F 0%, #141B33 50%, #090B14 100%);
+}
+
+/* pub_chalkboard: matte slate chalkboard with warm hanging pub lamp light */
+:root[data-theme="pub_chalkboard"] .festive-bg,
+:root[data-theme="pub_chalkboard"] .theme-stage-bg {
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(243, 201, 105, 0.16), transparent 52%),
+    radial-gradient(circle at 85% 88%, rgba(227, 158, 72, 0.1), transparent 45%),
+    linear-gradient(170deg, #141A18 0%, #1E2724 52%, #151C1A 100%);
+}
+
+:root[data-theme="pub_chalkboard"] .festive-tv-bg,
+:root[data-theme="pub_chalkboard"] .theme-tv-bg {
+  background:
+    radial-gradient(ellipse at 50% -4%, rgba(243, 201, 105, 0.2), transparent 54%),
+    radial-gradient(circle at 14% 88%, rgba(227, 158, 72, 0.12), transparent 48%),
+    linear-gradient(165deg, #0F1412 0%, #1E2724 50%, #141A18 100%);
+}
+
+/* christmas: Ghibli watercolor twilight pine + warm candle gold + holly crimson */
+:root[data-theme="christmas"] .festive-bg,
+:root[data-theme="christmas"] .theme-stage-bg {
+  background:
+    radial-gradient(circle at 18% 12%, rgba(166, 28, 42, 0.24), transparent 44%),
+    radial-gradient(circle at 82% 10%, rgba(245, 196, 81, 0.16), transparent 40%),
+    radial-gradient(circle at 50% 94%, rgba(34, 84, 66, 0.52), transparent 58%),
+    linear-gradient(165deg, #0B211B 0%, #13342A 52%, #0D261F 100%);
+}
+
+:root[data-theme="christmas"] .festive-tv-bg,
+:root[data-theme="christmas"] .theme-tv-bg {
+  background:
+    radial-gradient(circle at 15% 18%, rgba(214, 48, 63, 0.22), transparent 46%),
+    radial-gradient(circle at 85% 14%, rgba(245, 196, 81, 0.2), transparent 42%),
+    radial-gradient(circle at 50% 100%, rgba(34, 84, 66, 0.62), transparent 62%),
+    linear-gradient(160deg, #081813 0%, #13342A 48%, #0B211B 100%);
+}
+
+/* apple_studio (light): crisp light porcelain & diffused liquid-glass aura */
+:root[data-theme="apple_studio"] .festive-bg,
+:root[data-theme="apple_studio"] .theme-stage-bg,
+:root[data-theme="apple_studio"][data-apple-mode="light"] .festive-bg,
+:root[data-theme="apple_studio"][data-apple-mode="light"] .theme-stage-bg {
+  background:
+    radial-gradient(circle at 12% 10%, rgba(0, 113, 227, 0.11), transparent 42%),
+    radial-gradient(circle at 88% 14%, rgba(100, 210, 255, 0.13), transparent 40%),
+    radial-gradient(circle at 50% 100%, rgba(175, 82, 222, 0.06), transparent 50%),
+    linear-gradient(180deg, #FBFBFD 0%, #F5F5F7 55%, #ECEEF4 100%);
+}
+
+:root[data-theme="apple_studio"] .festive-tv-bg,
+:root[data-theme="apple_studio"] .theme-tv-bg,
+:root[data-theme="apple_studio"][data-apple-mode="light"] .festive-tv-bg,
+:root[data-theme="apple_studio"][data-apple-mode="light"] .theme-tv-bg {
+  background:
+    radial-gradient(circle at 14% 12%, rgba(0, 113, 227, 0.13), transparent 46%),
+    radial-gradient(circle at 86% 18%, rgba(90, 200, 250, 0.16), transparent 44%),
+    radial-gradient(circle at 50% 95%, rgba(0, 122, 255, 0.07), transparent 55%),
+    linear-gradient(165deg, #FFFFFF 0%, #F5F5F7 52%, #EAECEF 100%);
+}
+
+/* apple_studio (dark): obsidian titanium pro with restrained studio spotlight */
+:root[data-theme="apple_studio"][data-apple-mode="dark"] .festive-bg,
+:root[data-theme="apple_studio"][data-apple-mode="dark"] .theme-stage-bg {
+  background:
+    radial-gradient(circle at 16% 10%, rgba(41, 151, 255, 0.14), transparent 44%),
+    radial-gradient(circle at 84% 12%, rgba(100, 210, 255, 0.1), transparent 40%),
+    linear-gradient(180deg, #0A0A0C 0%, #121216 58%, #0B0B0E 100%);
+}
+
+:root[data-theme="apple_studio"][data-apple-mode="dark"] .festive-tv-bg,
+:root[data-theme="apple_studio"][data-apple-mode="dark"] .theme-tv-bg {
+  background:
+    radial-gradient(circle at 20% 14%, rgba(41, 151, 255, 0.18), transparent 46%),
+    radial-gradient(circle at 84% 16%, rgba(191, 90, 242, 0.1), transparent 44%),
+    linear-gradient(165deg, #070709 0%, #121218 52%, #0A0A0C 100%);
+}
+
+/* Host Control Studio override: neutral dark console with whisper-subtle theme accent glow */
+:root[data-host-studio="true"] .festive-bg,
+:root[data-host-studio="true"] .theme-stage-bg,
+:root[data-theme][data-host-studio="true"] .festive-bg,
+:root[data-theme][data-host-studio="true"] .theme-stage-bg,
+:root[data-theme][data-apple-mode][data-host-studio="true"] .festive-bg,
+:root[data-theme][data-apple-mode][data-host-studio="true"] .theme-stage-bg,
+[data-host-studio="true"] .festive-bg,
+[data-host-studio="true"] .theme-stage-bg {
+  background:
+    radial-gradient(circle at 12% 0%, rgb(var(--theme-accent-rgb) / 0.11), transparent 42%),
+    radial-gradient(circle at 92% 4%, rgb(var(--theme-accent-rgb) / 0.06), transparent 36%),
+    linear-gradient(180deg, #0B0D11 0%, #0F1218 55%, #0B0D11 100%);
+}
+
+/* ============================================================================
+   Theme-Specific Surface & Texture Utilities
+   ============================================================================ */
+
+.theme-glass,
+.apple-liquid-glass {
+  background: rgb(var(--t-card) / 0.92);
+  border: 1px solid var(--theme-glass-border);
+  box-shadow: var(--theme-glass-shadow);
+}
+
+:root[data-theme="apple_studio"]:not([data-host-studio="true"]) .theme-glass,
+:root[data-theme="apple_studio"]:not([data-host-studio="true"]) .apple-liquid-glass {
+  background: var(--theme-glass-bg);
+  backdrop-filter: blur(22px) saturate(175%);
+  -webkit-backdrop-filter: blur(22px) saturate(175%);
+}
+
+.theme-chalkboard-surface {
+  background-color: rgb(var(--t-card) / 0.9);
+  background-image:
+    radial-gradient(rgba(247, 245, 238, 0.045) 1px, transparent 0),
+    radial-gradient(rgba(247, 245, 238, 0.03) 1px, transparent 0);
+  background-size: 24px 24px;
+  background-position: 0 0, 12px 12px;
+  border: 1.5px solid rgba(247, 245, 238, 0.24);
+  box-shadow: inset 0 0 28px rgba(0, 0, 0, 0.28), 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+.theme-arcade-crt {
+  background-image: repeating-linear-gradient(
+    0deg,
+    rgba(255, 255, 255, 0.032) 0px,
+    rgba(255, 255, 255, 0.032) 1px,
+    transparent 1px,
+    transparent 4px
+  );
+  pointer-events: none;
+}
+
+.theme-arcade-bevel {
+  background: rgb(var(--t-card) / 0.92);
+  border: 1.5px solid rgb(var(--t-reroll) / 0.36);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    inset 0 -2px 0 rgba(0, 0, 0, 0.45),
+    0 0 22px rgb(var(--t-reroll) / 0.14);
+}
+
+.theme-tavern-wood {
+  background: linear-gradient(180deg, rgb(var(--t-pine) / 0.88) 0%, rgb(var(--t-card) / 0.92) 100%);
+  border: 1px solid rgba(242, 184, 75, 0.3);
+  box-shadow:
+    inset 0 1px 0 rgba(253, 245, 232, 0.14),
+    0 14px 34px rgba(8, 3, 2, 0.45);
+}
+
+.theme-storybook-card {
+  background: linear-gradient(175deg, rgb(var(--t-card) / 0.86) 0%, rgb(var(--t-evergreen) / 0.92) 100%);
+  border: 1px solid rgba(245, 196, 81, 0.32);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 246, 229, 0.16),
+    0 16px 38px rgba(4, 14, 11, 0.48);
+}
+
+/* Adaptive card surface that adopts the active theme's craft automatically */
+.theme-surface-card {
+  border-radius: var(--theme-radius-card);
+  background: var(--theme-glass-bg);
+  border: 1px solid var(--theme-glass-border);
+  box-shadow: var(--theme-glass-shadow);
+}
+
+:root[data-theme="apple_studio"]:not([data-host-studio="true"]) .theme-surface-card {
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+}
+
+@media (pointer: coarse) {
+  .theme-glass,
+  .apple-liquid-glass,
+  :root[data-theme="apple_studio"]:not([data-host-studio="true"]) .theme-glass,
+  :root[data-theme="apple_studio"]:not([data-host-studio="true"]) .apple-liquid-glass,
+  :root[data-theme="apple_studio"]:not([data-host-studio="true"]) .theme-surface-card {
+    background: rgb(var(--t-card) / 0.94);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+:root[data-theme="pub_chalkboard"]:not([data-host-studio="true"]) .theme-surface-card {
+  background-image: radial-gradient(rgba(247, 245, 238, 0.035) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+.theme-text-glow {
+  text-shadow: 0 2px 18px rgb(var(--t-gold) / 0.28);
+}
+
+:root[data-theme="apple_studio"][data-apple-mode="light"]:not([data-host-studio="true"]) .theme-text-glow,
+:root[data-theme="apple_studio"]:not([data-apple-mode="dark"]):not([data-host-studio="true"]) .theme-text-glow {
+  text-shadow: none;
+}
+
+/* ============================================================================
+   Theme-Adaptive Range Slider
+   ============================================================================ */
+
+.festive-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 2.25rem;
+  background: transparent;
+  cursor: pointer;
+}
+
+.festive-slider::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--t-gold) / 0.38),
+    rgb(var(--t-champagne) / 0.18)
+  );
+  border: 1px solid var(--border-subtle);
+}
+
+.festive-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 30px;
+  height: 30px;
+  margin-top: -12px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgb(var(--t-snow)) 0%,
+    rgb(var(--t-gold)) 48%,
+    rgb(var(--t-amber)) 100%
+  );
+  border: 2px solid rgb(var(--t-canvas));
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.38);
+  transition: transform 140ms ease;
+}
+
+.festive-slider:hover::-webkit-slider-thumb,
+.festive-slider:active::-webkit-slider-thumb {
+  transform: scale(1.06);
+}
+
+.festive-slider::-moz-range-track {
+  height: 0.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(
+    90deg,
+    rgb(var(--t-gold) / 0.38),
+    rgb(var(--t-champagne) / 0.18)
+  );
+  border: 1px solid var(--border-subtle);
+}
+
+.festive-slider::-moz-range-thumb {
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle at 35% 35%,
+    rgb(var(--t-snow)) 0%,
+    rgb(var(--t-gold)) 48%,
+    rgb(var(--t-amber)) 100%
+  );
+  border: 2px solid rgb(var(--t-canvas));
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.38);
+  transition: transform 140ms ease;
+}
+
+:root[data-theme="apple_studio"]:not([data-host-studio="true"]) .festive-slider::-webkit-slider-thumb {
+  background: #ffffff;
+  border: 1.5px solid rgba(0, 113, 227, 0.45);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+}
+
+:root[data-theme="apple_studio"]:not([data-host-studio="true"]) .festive-slider::-moz-range-thumb {
+  background: #ffffff;
+  border: 1.5px solid rgba(0, 113, 227, 0.45);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.22);
+}
+
+/* ============================================================================
+   Safe-Area Helpers & Ambient Keyframes
+   ============================================================================ */
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.pb-safe-lg {
+  padding-bottom: max(2.5rem, calc(1.5rem + env(safe-area-inset-bottom)));
+}
+
+@keyframes fairy-pulse {
+  0%,
+  100% {
+    opacity: 0.58;
+    transform: scale(0.94);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.1);
+  }
+}
+
+.fairy-bulb {
+  will-change: opacity, transform;
+}
+
+:root[data-tv-stage="true"] .fairy-bulb {
+  animation: fairy-pulse var(--fairy-duration, 1.9s) ease-in-out var(--fairy-delay, 0s) infinite;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fairy-bulb {
+    animation: fairy-pulse var(--fairy-duration, 1.9s) ease-in-out var(--fairy-delay, 0s) infinite;
+  }
+}
+
+/* ============================================================================
+   Accessibility: Forced Colors Mode & Reduced Motion
+   ============================================================================ */
+
+@media (forced-colors: active) {
+  .theme-glass,
+  .apple-liquid-glass,
+  .theme-surface-card,
+  .theme-chalkboard-surface,
+  .theme-arcade-bevel,
+  .theme-tavern-wood,
+  .theme-storybook-card {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .theme-arcade-crt {
+    display: none;
+  }
+
+  :where(a, button, input, select, textarea, summary, [tabindex]:not([tabindex="-1"])):focus-visible {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-tv-stage="true"]) .fairy-bulb,
+  :root:not([data-tv-stage="true"]) .animate-pulse,
+  :root:not([data-tv-stage="true"]) .animate-bounce,
+  :root:not([data-tv-stage="true"]) .animate-border-beam,
+  :root:not([data-tv-stage="true"]) .animate-shimmer-slide,
+  :root:not([data-tv-stage="true"]) .animate-spin-around,
+  :root:not([data-tv-stage="true"]) .animate-marquee,
+  :root:not([data-tv-stage="true"]) .animate-marquee-vertical,
+  :root:not([data-tv-stage="true"]) .animate-pulse-soft,
+  :root:not([data-tv-stage="true"]) .animate-grid-scroll,
+  :root:not([data-tv-stage="true"]) .animate-sparkle-pop {
+    animation: none !important;
+  }
+
+  :root:not([data-tv-stage="true"]) .festive-slider::-webkit-slider-thumb,
+  :root:not([data-tv-stage="true"]) .festive-slider::-moz-range-thumb {
+    transition: none;
+  }
+
+  :root:not([data-tv-stage="true"])::view-transition-group(*),
+  :root:not([data-tv-stage="true"])::view-transition-old(*),
+  :root:not([data-tv-stage="true"])::view-transition-new(*) {
+    animation: none !important;
+  }
+}

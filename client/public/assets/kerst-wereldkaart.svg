@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 700" width="1000" height="700" role="img" aria-label="Geïllustreerde Kerstatlas van Europa en het Hoge Noorden">
+  <!-- Rovaniemi / Lapland reference normalized coords: targetX=0.68, targetY=0.24 (x=680, y=168) -->
+  <defs>
+    <radialGradient id="oceanGrad" cx="50%" cy="40%" r="70%">
+      <stop offset="0%" stop-color="#143a52" />
+      <stop offset="65%" stop-color="#0c2638" />
+      <stop offset="100%" stop-color="#071824" />
+    </radialGradient>
+    <linearGradient id="landGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e8efd8" />
+      <stop offset="45%" stop-color="#7fa37c" />
+      <stop offset="100%" stop-color="#3c6648" />
+    </linearGradient>
+    <linearGradient id="snowCapGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" />
+      <stop offset="100%" stop-color="#d7e6ec" />
+    </linearGradient>
+    <filter id="landShadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#041019" flood-opacity="0.5" />
+    </filter>
+  </defs>
+
+  <!-- Ocean background -->
+  <rect width="1000" height="700" fill="url(#oceanGrad)" />
+
+  <!-- Subtle lat/lon grid -->
+  <g stroke="#8ecae6" stroke-opacity="0.14" stroke-width="1" fill="none">
+    <line x1="0" y1="120" x2="1000" y2="120" />
+    <line x1="0" y1="260" x2="1000" y2="260" />
+    <line x1="0" y1="400" x2="1000" y2="400" />
+    <line x1="0" y1="540" x2="1000" y2="540" />
+    <line x1="160" y1="0" x2="160" y2="700" />
+    <line x1="330" y1="0" x2="330" y2="700" />
+    <line x1="500" y1="0" x2="500" y2="700" />
+    <line x1="670" y1="0" x2="670" y2="700" />
+    <line x1="840" y1="0" x2="840" y2="700" />
+  </g>
+
+  <!-- Arctic Circle dashed line -->
+  <path
+    d="M 0 185 Q 500 155 1000 185"
+    stroke="#f5c451"
+    stroke-width="2"
+    stroke-dasharray="10 8"
+    stroke-opacity="0.55"
+    fill="none"
+  />
+  <text x="28" y="174" fill="#f5c451" fill-opacity="0.7" font-family="Georgia, serif" font-size="14" font-style="italic">
+    Poolcirkel (66°33′ N)
+  </text>
+
+  <!-- Greenland (top left) -->
+  <path
+    d="M 40 20 L 210 15 L 245 75 L 185 150 L 110 165 L 55 105 Z"
+    fill="url(#snowCapGrad)"
+    stroke="#b5d1dc"
+    stroke-width="2"
+    filter="url(#landShadow)"
+  />
+
+  <!-- Iceland -->
+  <path
+    d="M 190 210 Q 225 190 265 208 Q 275 235 235 245 Q 190 242 190 210 Z"
+    fill="url(#snowCapGrad)"
+    stroke="#9dc2cf"
+    stroke-width="2"
+    filter="url(#landShadow)"
+  />
+
+  <!-- Svalbard -->
+  <path
+    d="M 545 42 L 600 35 L 615 72 L 560 85 Z"
+    fill="url(#snowCapGrad)"
+    stroke="#9dc2cf"
+    stroke-width="2"
+    filter="url(#landShadow)"
+  />
+
+  <!-- Great Britain & Ireland -->
+  <g filter="url(#landShadow)" stroke="#d9e7c5" stroke-width="1.5">
+    <path
+      d="M 322 365 L 352 350 L 368 388 L 386 435 L 372 470 L 328 475 L 315 445 L 332 415 Z"
+      fill="url(#landGrad)"
+    />
+    <path
+      d="M 272 405 L 302 398 L 308 442 L 278 455 L 265 430 Z"
+      fill="url(#landGrad)"
+    />
+  </g>
+
+  <!-- Continental Europe (Iberia, France, Benelux, Germany, Italy, Balkans, Eastern Europe) -->
+  <path
+    d="M 255 585 L 270 535 L 330 530 L 365 495 L 420 475 L 460 442 L 495 435 L 530 445 L 575 430 L 630 412 L 690 390 L 750 370 L 820 340 L 920 320 L 970 365 L 970 660 L 760 660 L 710 615 L 665 635 L 620 610 L 585 650 L 555 615 L 520 570 L 495 570 L 455 595 L 405 585 L 365 620 L 315 645 L 260 630 Z"
+    fill="url(#landGrad)"
+    stroke="#d9e7c5"
+    stroke-width="2"
+    filter="url(#landShadow)"
+  />
+
+  <!-- Scandinavia (Norway, Sweden, Finland) + Kola/North -->
+  <path
+    d="M 480 395 L 465 340 L 485 275 L 535 210 L 595 150 L 665 118 L 725 135 L 775 160 L 855 170 L 960 175 L 960 335 L 820 345 L 740 375 L 695 360 L 695 315 L 655 290 L 635 335 L 605 375 L 575 395 L 550 365 L 535 405 L 495 408 Z"
+    fill="url(#landGrad)"
+    stroke="#e2edd2"
+    stroke-width="2"
+    filter="url(#landShadow)"
+  />
+
+  <!-- Gulf of Bothnia & Baltic Sea cut-in so Finland / Sweden / Norway silhouette is unmistakable -->
+  <path
+    d="M 580 412 Q 595 365 618 320 Q 625 270 645 250 Q 672 260 665 305 Q 655 345 685 365 Q 720 375 745 375 L 690 400 L 615 418 Z"
+    fill="#103146"
+    stroke="#a8d5e5"
+    stroke-opacity="0.4"
+    stroke-width="1.2"
+  />
+
+  <!-- Subtle snow blanket across Northern Scandinavia / Lapland -->
+  <path
+    d="M 545 215 L 595 153 L 665 121 L 725 137 L 775 162 L 855 172 L 958 177 L 958 238 L 760 232 L 700 225 L 650 238 L 595 230 Z"
+    fill="url(#snowCapGrad)"
+    fill-opacity="0.72"
+  />
+
+  <!-- Denmark -->
+  <path
+    d="M 490 412 L 516 408 L 522 438 L 492 440 Z"
+    fill="url(#landGrad)"
+    stroke="#d9e7c5"
+    stroke-width="1.5"
+  />
+
+  <!-- Compass Rose (bottom left) -->
+  <g transform="translate(105, 585)" stroke="#f5c451" fill="none" opacity="0.85">
+    <circle cx="0" cy="0" r="44" stroke-width="1.5" />
+    <circle cx="0" cy="0" r="36" stroke-width="0.8" stroke-dasharray="3 4" />
+    <polygon points="0,-40 7,-7 0,-14 -7,-7" fill="#f5c451" />
+    <polygon points="0,40 7,7 0,14 -7,7" fill="#c81e2b" />
+    <polygon points="40,0 7,7 14,0 7,-7" fill="#f5c451" fill-opacity="0.6" />
+    <polygon points="-40,0 -7,7 -14,0 -7,-7" fill="#f5c451" fill-opacity="0.6" />
+    <text x="0" y="-49" text-anchor="middle" fill="#f5c451" stroke="none" font-family="Georgia, serif" font-size="14" font-weight="bold">N</text>
+  </g>
+
+  <!-- Decorative snowflakes in ocean -->
+  <g fill="#ffffff" fill-opacity="0.22" font-size="18" font-family="sans-serif">
+    <text x="340" y="135">❄</text>
+    <text x="415" y="255">❄</text>
+    <text x="150" y="340">❄</text>
+    <text x="210" y="495">❄</text>
+    <text x="430" y="105">❄</text>
+  </g>
+
+  <!-- Map frame & banner -->
+  <rect x="12" y="12" width="976" height="676" rx="18" fill="none" stroke="#f5c451" stroke-opacity="0.45" stroke-width="2" />
+  <g transform="translate(320, 26)">
+    <rect x="0" y="0" width="360" height="42" rx="21" fill="#0b241a" fill-opacity="0.88" stroke="#f5c451" stroke-width="1.5" />
+    <text x="180" y="27" text-anchor="middle" fill="#fff6e5" font-family="Georgia, serif" font-size="19" font-weight="bold" letter-spacing="1">
+      KERSTATLAS VAN HET NOORDEN
+    </text>
+  </g>
+</svg>

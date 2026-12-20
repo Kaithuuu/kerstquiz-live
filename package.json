@@ -1,0 +1,15 @@
+{
+  "name": "kerstquiz-live",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KerstQuiz Live — interactive multiplayer family Christmas quiz",
+  "scripts": {
+    "install:all": "npm --prefix server install && npm --prefix client install",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "dev": "powershell -NoProfile -Command \"Start-Process npm -ArgumentList '--prefix','server','run','dev' -NoNewWindow; npm --prefix client run dev\"",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "start": "node server/dist/server/src/index.js",
+    "test": "npm --prefix server test"
+  }
+}

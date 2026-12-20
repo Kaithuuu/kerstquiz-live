@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="nl" data-theme="pub_tavern" data-apple-mode="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#140B08" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>QuizLive — Interactieve Multiplayer Quiz</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Caveat:wght@600;700&family=Chakra+Petch:wght@600;700&family=JetBrains+Mono:wght@500;700&family=Silkscreen:wght@400;700&display=swap"
+    />
+    <script>
+      (function () {
+        try {
+          var valid = {
+            pub_tavern: true,
+            pub_arcade: true,
+            pub_chalkboard: true,
+            christmas: true,
+            apple_studio: true,
+          };
+          var raw = localStorage.getItem('quizlive_theme_cache');
+          if (raw) {
+            var parsed = JSON.parse(raw);
+            if (parsed && valid[parsed.theme]) {
+              document.documentElement.dataset.theme = parsed.theme;
+            }
+            if (parsed && (parsed.appleColorMode === 'light' || parsed.appleColorMode === 'dark')) {
+              document.documentElement.dataset.appleMode = parsed.appleColorMode;
+            }
+          }
+          if (window.location && window.location.pathname.indexOf('/host') === 0) {
+            document.documentElement.dataset.hostStudio = 'true';
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-festive-canvas text-festive-champagne antialiased selection:bg-festive-gold selection:text-theme-on-accent">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

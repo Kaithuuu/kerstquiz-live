@@ -1,0 +1,29 @@
+# Dependencies & build output (Start-KerstQuiz.bat installs & builds automatically)
+# Anchored so .tools/nodejs/node_modules/ (npm itself!) stays tracked.
+/node_modules/
+/server/node_modules/
+/client/node_modules/
+/server/dist/
+/client/dist/
+
+# Secrets & local AI configuration (NEVER commit!)
+server/data/ai-settings.json
+.env
+.env.*
+
+# Unrelated workspace / agent / video export files
+.agents/
+.claude/
+agent/
+brag-output/
+brag-output-*/
+skills-lock.json
+
+# OS / logs
+*.log
+.DS_Store
+Thumbs.db
+
+# Note: .tools/ (portable Node.js + cloudflared), server/data/quizzes/,
+# server/data/uploads/, active-quiz.json and ui-theme.json ARE intentionally
+# tracked so downloading this repo as a ZIP works on a blank Windows laptop.
