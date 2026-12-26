@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type MouseEvent } from 'react';
+import { useEffect, useId, useRef, useState, type MouseEvent } from 'react';
 import {
   AlertTriangle,
   ArrowDown,
@@ -173,6 +173,18 @@ export function QuestionForm({
     null
   );
   const [previewOpen, setPreviewOpen] = useState(false);
+  const previewVideoRef = useRef<HTMLVideoElement | null>(null);
+  const previewVideoUrl = previewOpen ? question.media?.videoUrl : undefined;
+
+  useEffect(() => {
+    const el = previewVideoRef.current;
+    return () => {
+      if (!el) return;
+      el.pause();
+      el.removeAttribute('src');
+      el.load();
+    };
+  }, [previewVideoUrl]);
   const imageRef = useRef<HTMLImageElement | null>(null);
 
   const baseId = useId();
@@ -1549,6 +1561,8 @@ export function QuestionForm({
 
           {question.media?.videoUrl && (
             <video
+              key={question.media.videoUrl}
+              ref={previewVideoRef}
               controls
               src={question.media.videoUrl}
               className="max-h-56 w-full rounded-xl bg-black"

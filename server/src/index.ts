@@ -233,14 +233,38 @@ export function createAppServer(options?: {
     },
   });
 
-  function broadcastAllStates(): void {
-    const publicState = gameManager.getPublicState();
+  let broadcastTimer: ReturnType<typeof setTimeout> | null = null;
+  let lastBroadcastKey = '';
+
+  function flushAllStates(precomputedPublicState?: ReturnType<GameManager['getPublicState']>): void {
+    if (broadcastTimer) {
+      clearTimeout(broadcastTimer);
+      broadcastTimer = null;
+    }
+    const publicState = precomputedPublicState ?? gameManager.getPublicState();
+    lastBroadcastKey = `${publicState.phase}|${publicState.question?.id ?? ''}|${publicState.isPaused}|${publicState.questionEndsAt ?? ''}|${publicState.activeTheme}|${publicState.appleColorMode}|${publicState.podiumStep}`;
     const hostState: ReturnType<GameManager['getHostState']> = {
       ...gameManager.getHostState(publicState),
       networkInfo: buildNetworkInfo(true),
     };
     io.to('players').to('tv').emit('game:state', publicState);
     io.to('host').emit('host:state', hostState);
+  }
+
+  // Coalesce rapid same-phase updates (e.g. 20 players answering in a burst) within 50ms,
+  // while flushing phase/question/pause/timer/theme transitions immediately.
+  function broadcastAllStates(): void {
+    const snapshot = gameManager.getPublicState();
+    const key = `${snapshot.phase}|${snapshot.question?.id ?? ''}|${snapshot.isPaused}|${snapshot.questionEndsAt ?? ''}|${snapshot.activeTheme}|${snapshot.appleColorMode}|${snapshot.podiumStep}`;
+    if (key !== lastBroadcastKey) {
+      flushAllStates(snapshot);
+      return;
+    }
+    if (broadcastTimer) return;
+    broadcastTimer = setTimeout(() => {
+      broadcastTimer = null;
+      flushAllStates();
+    }, 50);
   }
 
   // ---- Static assets & uploads ----
@@ -1049,6 +1073,10 @@ export function createAppServer(options?: {
   };
 
   const stop = async (): Promise<void> => {
+    if (broadcastTimer) {
+      clearTimeout(broadcastTimer);
+      broadcastTimer = null;
+    }
     gameManager.dispose();
     await tunnelManager.stop();
     await new Promise<void>((resolve) => {

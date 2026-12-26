@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useState } from 'react';
+import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   ArrowRight,
   Award,
@@ -119,10 +119,17 @@ export function LiveControls({ hostState, activeQuiz, onNotify }: LiveControlsPr
   const [sfxOpen, setSfxOpen] = useState(true);
   const lobbyJumpSelectId = useId();
   const quickJumpSelectId = useId();
+  const actionTimersRef = useRef<Set<number>>(new Set());
 
   const isMediaSlide =
     hostState.phase === 'QUESTION_ACTIVE' &&
     hostState.question?.type === 'media_slide';
+
+  const roundsSummaryKey = activeQuiz
+    ? ''
+    : hostState.roundsSummary
+        .map((r) => `${r.id}:${r.title}:${r.questionCount}`)
+        .join('|');
 
   // Build quick jump options from activeQuiz (with question titles) or fallback to roundsSummary
   const jumpOptions = useMemo(() => {
@@ -155,7 +162,8 @@ export function LiveControls({ hostState, activeQuiz, onNotify }: LiveControlsPr
     }
 
     return items;
-  }, [activeQuiz, hostState.roundsSummary]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeQuiz, roundsSummaryKey]);
 
   useEffect(() => {
     if (jumpOptions.length > 0 && !jumpOptions.some((o) => o.key === jumpTarget)) {
@@ -204,9 +212,12 @@ export function LiveControls({ hostState, activeQuiz, onNotify }: LiveControlsPr
 
   useEffect(() => {
     const onDisconnect = () => setBusyAction(null);
+    const timers = actionTimersRef.current;
     socket.on('disconnect', onDisconnect);
     return () => {
       socket.off('disconnect', onDisconnect);
+      for (const id of timers) window.clearTimeout(id);
+      timers.clear();
     };
   }, []);
 
@@ -219,16 +230,19 @@ export function LiveControls({ hostState, activeQuiz, onNotify }: LiveControlsPr
       setBusyAction(actionKey);
       let settled = false;
       const timer = window.setTimeout(() => {
+        actionTimersRef.current.delete(timer);
         if (settled) return;
         settled = true;
         setBusyAction(null);
         onNotify?.('Geen reactie van de server (timeout).', 'error');
       }, 5000);
+      actionTimersRef.current.add(timer);
 
       emitFn((res) => {
         if (settled) return;
         settled = true;
         window.clearTimeout(timer);
+        actionTimersRef.current.delete(timer);
         setBusyAction(null);
         if (!res?.ok) {
           onNotify?.(res?.error || 'Actie mislukt.', 'error');

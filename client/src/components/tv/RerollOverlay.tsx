@@ -16,11 +16,13 @@ import {
 interface RerollOverlayProps {
   rerollState: ActiveRerollState;
   currentSlotRerollCount: number;
+  ambientFxEnabled?: boolean;
 }
 
 export function RerollOverlay({
   rerollState,
   currentSlotRerollCount,
+  ambientFxEnabled = true,
 }: RerollOverlayProps) {
   const prefersReducedMotion = useReducedMotionConfig();
   const { themeId, appleColorMode, theme, isLightMode } = useTheme();
@@ -30,11 +32,13 @@ export function RerollOverlay({
 
   // Fire coordinated PixelFX + Sakuga reroll burst when a reroll triggers
   useEffect(() => {
+    if (!ambientFxEnabled) return;
     if (isPixelFxThemeVariant(themeId)) {
       emitPixelFx({ type: 'reroll', surface: 'tv', intensity: 1.15 });
     }
     triggerSakuga('reroll', 'center', themeId, appleColorMode);
   }, [
+    ambientFxEnabled,
     rerollState.triggeredByPlayerId,
     rerollState.expiresAt,
     themeId,
@@ -46,7 +50,7 @@ export function RerollOverlay({
       setRemainingMs(Math.max(0, rerollState.expiresAt - Date.now()));
     };
     update();
-    const id = window.setInterval(update, 100);
+    const id = window.setInterval(update, 200);
     return () => window.clearInterval(id);
   }, [rerollState.expiresAt]);
 

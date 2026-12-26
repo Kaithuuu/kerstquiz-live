@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { memo, useEffect, useMemo, useRef } from 'react';
 import { motion, useReducedMotionConfig } from 'framer-motion';
 import {
   CheckCircle2,
@@ -13,7 +13,6 @@ import {
 } from 'lucide-react';
 import type { PublicGameState } from '@shared/types';
 import { QUESTION_TYPE_LABELS } from '../../lib/labels';
-import { resolveEmbedUrl } from '../../lib/mediaEmbed';
 import { resolveEmbedUrl } from '../../lib/mediaEmbed';
 import { useTheme } from '../../theme';
 import { BlurFade, BorderBeam, MagicCard, NumberTicker } from '../magic';
@@ -56,15 +55,18 @@ function BlurRevealImage({
   totalMs: number;
   className: string;
 }) {
-  const [blurPx, setBlurPx] = useState<number>(() => (blurReveal ? 24 : 0));
+  const imgRef = useRef<HTMLImageElement | null>(null);
 
   useEffect(() => {
+    const el = imgRef.current;
+    if (!el) return;
     if (!blurReveal) {
-      setBlurPx(0);
+      el.style.filter = '';
       return;
     }
 
-    const computeBlur = () => {
+    let lastPx = -1;
+    const applyBlur = () => {
       let rem = 0;
       if (isPaused && typeof pausedRemainingMs === 'number') {
         rem = Math.max(0, pausedRemainingMs);
@@ -73,18 +75,22 @@ function BlurRevealImage({
       }
       const safeTotal = Math.max(1000, totalMs);
       const ratio = Math.max(0, Math.min(1, rem / safeTotal));
-      const rawBlur = Math.max(0, ratio * 24);
-      const stepped = Math.round(rawBlur * 2) / 2;
-      setBlurPx((prev) => (prev === stepped ? prev : stepped));
+      const stepped = Math.round(Math.max(0, ratio * 24) * 2) / 2;
+      if (stepped !== lastPx) {
+        lastPx = stepped;
+        el.style.filter = stepped > 0 ? `blur(${stepped}px)` : '';
+      }
     };
 
-    computeBlur();
+    applyBlur();
     if (isPaused) {
       return;
     }
 
-    const id = window.setInterval(computeBlur, 120);
-    return () => window.clearInterval(id);
+    const id = window.setInterval(applyBlur, 200);
+    return () => {
+      window.clearInterval(id);
+    };
   }, [
     blurReveal,
     questionStartedAt,
@@ -96,17 +102,16 @@ function BlurRevealImage({
 
   return (
     <img
+      ref={imgRef}
       src={src}
       alt={alt}
-      style={
-        blurReveal && blurPx > 0 ? { filter: `blur(${blurPx}px)` } : undefined
-      }
+      style={blurReveal ? { filter: 'blur(24px)' } : undefined}
       className={className}
     />
   );
 }
 
-export function TvQuestion({ state, totalMs }: TvQuestionProps) {
+export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestionProps) {
   const prefersReducedMotion = useReducedMotionConfig();
   const { themeId, theme, isLightMode } = useTheme();
   const tvCopy = getTvCopy(themeId, theme);
@@ -116,23 +121,68 @@ export function TvQuestion({ state, totalMs }: TvQuestionProps) {
   const insetClass = getTvInsetClass(themeId, isLightMode);
   const optionStyles = getOptionCardStyles(themeId, isLightMode);
 
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
+  const iframeRef = useRef<HTMLIFrameElement | null>(null);
+
   const q = state.question;
+  const audioUrl = q?.media?.audioUrl;
+  const videoUrl = q?.type === 'media_slide' ? q.media?.videoUrl : undefined;
+  const resolvedEmbed = q?.media?.embedUrl
+    ? resolveEmbedUrl(q.media.embedUrl)
+    : null;
+  const embedUrl = q?.type === 'media_slide' ? resolvedEmbed?.url : undefined;
+
+  // Release HTMLMediaElement decoder pipelines & iframe embeds explicitly on switch/unmount
+  useEffect(() => {
+    const el = audioRef.current;
+    return () => {
+      if (!el) return;
+      el.pause();
+      el.removeAttribute('src');
+      el.load();
+    };
+  }, [q?.id, audioUrl]);
+
+  useEffect(() => {
+    const el = videoRef.current;
+    return () => {
+      if (!el) return;
+      el.pause();
+      el.removeAttribute('src');
+      el.load();
+    };
+  }, [q?.id, videoUrl]);
+
+  useEffect(() => {
+    const el = iframeRef.current;
+    return () => {
+      if (el) el.src = 'about:blank';
+    };
+  }, [q?.id, embedUrl]);
+
+  const answeredSet = useMemo(
+    () => new Set(state.answeredPlayerIds),
+    [state.answeredPlayerIds]
+  );
+
   if (!q) return null;
 
   const isMediaSlide = q.type === 'media_slide';
-  const resolvedEmbed = q.media?.embedUrl
-    ? resolveEmbedUrl(q.media.embedUrl)
-    : null;
   const resolvedTotalMs = totalMs ?? q.timeLimitSec * 1000;
-  const connectedPlayers = state.players.filter((p) => p.connected);
-  const totalTarget = connectedPlayers.length || state.players.length;
+  const connectedCount = state.players.reduce(
+    (acc, p) => (p.connected ? acc + 1 : acc),
+    0
+  );
+  const totalTarget = connectedCount || state.players.length;
   const answeredCount = state.answeredPlayerIds.length;
   const liveWords = state.liveWordCloudCounts;
+  const pillBlurClass = themeId === 'apple_studio' ? 'backdrop-blur-md' : '';
 
   const statusLeft = (
     <>
       <span
-        className={`rounded-full border px-4 py-1.5 text-sm font-bold backdrop-blur-md ${getTvTonePillClass(
+        className={`rounded-full border px-4 py-1.5 text-sm font-bold ${pillBlurClass} ${getTvTonePillClass(
           'neutral',
           isLightMode
         )}`}
@@ -215,7 +265,7 @@ export function TvQuestion({ state, totalMs }: TvQuestionProps) {
       {isMediaSlide ? (
         <div className="flex flex-wrap items-center gap-2 pt-1">
           <span
-            className={`rounded-full border px-4 py-1.5 text-sm font-bold backdrop-blur-md ${getTvTonePillClass(
+            className={`rounded-full border px-4 py-1.5 text-sm font-bold ${pillBlurClass} ${getTvTonePillClass(
               'neutral',
               isLightMode
             )}`}
@@ -279,6 +329,8 @@ export function TvQuestion({ state, totalMs }: TvQuestionProps) {
                 aria-hidden="true"
               />
               <audio
+                key={`${q.id}-${q.media.audioUrl}`}
+                ref={audioRef}
                 controls
                 autoPlay
                 src={q.media.audioUrl}
@@ -294,6 +346,8 @@ export function TvQuestion({ state, totalMs }: TvQuestionProps) {
         {isMediaSlide && resolvedEmbed && (
           <div className={`w-full overflow-hidden p-2 shadow-2xl ${panelCardClass} ${resolvedEmbed.kind === 'spotify' ? 'max-w-xl' : 'max-w-4xl'}`}>
             <iframe
+              key={`${q.id}-${resolvedEmbed.url}`}
+              ref={iframeRef}
               src={resolvedEmbed.url}
               title={q.prompt}
               className={
@@ -311,6 +365,8 @@ export function TvQuestion({ state, totalMs }: TvQuestionProps) {
         {isMediaSlide && q.media?.videoUrl && (
           <div className={`w-full max-w-4xl overflow-hidden p-2 shadow-2xl ${panelCardClass}`}>
             <video
+              key={`${q.id}-${q.media.videoUrl}`}
+              ref={videoRef}
               controls
               autoPlay
               playsInline
@@ -344,7 +400,7 @@ export function TvQuestion({ state, totalMs }: TvQuestionProps) {
             />
             {q.media.blurReveal && (
               <span
-                className={`absolute bottom-3 right-3 rounded-full border px-3 py-1 text-xs sm:text-sm font-bold backdrop-blur-md ${getTvTonePillClass(
+                className={`absolute bottom-3 right-3 rounded-full border px-3 py-1 text-xs sm:text-sm font-bold ${pillBlurClass} ${getTvTonePillClass(
                   'accent',
                   isLightMode
                 )}`}
@@ -434,7 +490,7 @@ export function TvQuestion({ state, totalMs }: TvQuestionProps) {
             </p>
             <div className="flex flex-wrap justify-center gap-2 pt-2">
               {state.players
-                .filter((p) => state.answeredPlayerIds.includes(p.id))
+                .filter((p) => answeredSet.has(p.id))
                 .map((p) => (
                   <motion.div
                     key={p.id}
@@ -478,7 +534,7 @@ export function TvQuestion({ state, totalMs }: TvQuestionProps) {
             ) : (
               <div className="flex flex-wrap justify-center gap-2.5 pt-2">
                 {state.players
-                  .filter((p) => state.answeredPlayerIds.includes(p.id))
+                  .filter((p) => answeredSet.has(p.id))
                   .map((p) => (
                     <motion.div
                       key={p.id}
@@ -590,7 +646,7 @@ export function TvQuestion({ state, totalMs }: TvQuestionProps) {
                   className="block h-auto max-h-[260px] w-auto max-w-full transition-[filter] duration-150 ease-linear md:max-h-[360px]"
                 />
                 <div
-                  className={`absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-1.5 text-xs sm:text-sm font-bold backdrop-blur-md ${getTvTonePillClass(
+                  className={`absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-1.5 text-xs sm:text-sm font-bold ${pillBlurClass} ${getTvTonePillClass(
                     'neutral',
                     isLightMode
                   )}`}
@@ -617,7 +673,7 @@ export function TvQuestion({ state, totalMs }: TvQuestionProps) {
             </p>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
               {state.players.map((p) => {
-                const hasVoted = state.answeredPlayerIds.includes(p.id);
+                const hasVoted = answeredSet.has(p.id);
                 return (
                   <div
                     key={p.id}
@@ -645,4 +701,4 @@ export function TvQuestion({ state, totalMs }: TvQuestionProps) {
       </div>
     </div>
   );
-}
+});

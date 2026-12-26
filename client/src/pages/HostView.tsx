@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState, type FormEvent } from 'react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   AlertCircle,
   CheckCircle2,
@@ -19,6 +19,7 @@ import {
 import type { HostGameState, NetworkInfo, QuizData } from '@shared/types';
 import { socket } from '../socket';
 import { useTheme } from '../theme';
+import { clearAllEffects } from '../vfx/sakuga';
 import { BlurFade, BorderBeam, NumberTicker } from '../components/magic';
 import { LiveControls } from '../components/host/LiveControls';
 import { PlayerManager } from '../components/host/PlayerManager';
@@ -74,9 +75,19 @@ export function HostView() {
   const [quizzes, setQuizzes] = useState<QuizData[]>([]);
   const [activeQuiz, setActiveQuiz] = useState<QuizData | null>(null);
   const [toast, setToast] = useState<ToastBanner | null>(null);
+  const toastTimerRef = useRef<number | null>(null);
 
   const serverActiveTheme = hostState?.activeTheme;
   const serverAppleMode = hostState?.appleColorMode;
+
+  useEffect(() => {
+    return () => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+      clearAllEffects();
+    };
+  }, []);
 
   // Keep ThemeProvider synced with authoritative server hostState
   useEffect(() => {
@@ -88,7 +99,11 @@ export function HostView() {
     (message: string, level: 'info' | 'success' | 'error' = 'info') => {
       const id = Date.now();
       setToast({ id, message, level });
-      window.setTimeout(() => {
+      if (toastTimerRef.current !== null) {
+        window.clearTimeout(toastTimerRef.current);
+      }
+      toastTimerRef.current = window.setTimeout(() => {
+        toastTimerRef.current = null;
         setToast((prev) => (prev?.id === id ? null : prev));
       }, 3600);
     },
@@ -570,7 +585,12 @@ export function HostView() {
         ) : (
           <>
             {/* Prominent Pre-Game / Collapsible Theme Selector Banner */}
-            <ThemeSelectorBanner hostState={hostState} onNotify={notify} />
+            <ThemeSelectorBanner
+              isLobby={hostState.phase === 'LOBBY'}
+              activeTheme={hostState.activeTheme}
+              appleColorMode={hostState.appleColorMode}
+              onNotify={notify}
+            />
 
             {/* Active Tab Workspace */}
             <BlurFade key={activeTab} duration={0.22} yOffset={6} blur="3px">

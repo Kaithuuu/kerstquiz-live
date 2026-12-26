@@ -253,16 +253,31 @@ export class Painter {
   // ---- light
   /** Radial glow into the light buffer: k at the center, falling to 0 at radius r. */
   glow(x, y, r, c, k = 0.5) {
-    if (r < 1 || k <= 0.004) return;
+    const effK = k * this.fade * this.lightK;
+    if (r < 1 || effK <= 0.004) return;
     const cx = this.toX(x, y), cy = this.toY(x, y);
-    const x0 = Math.floor(cx - r), x1 = Math.ceil(cx + r), y0 = Math.floor(cy - r), y1 = Math.ceil(cy + r);
+    const ox = this.ox, oy = this.oy, w = this.w, h = this.h;
+    const x0 = Math.max(ox, Math.floor(cx - r)), x1 = Math.min(ox + w - 1, Math.ceil(cx + r));
+    const y0 = Math.max(oy, Math.floor(cy - r)), y1 = Math.min(oy + h - 1, Math.ceil(cy + r));
+    if (x0 > x1 || y0 > y1) return;
+    const L = this.L, invR = 1 / r;
+    const cr = c & 255, cg = (c >>> 8) & 255, cb = (c >>> 16) & 255;
     for (let sy = y0; sy <= y1; sy++) {
-      const dy = (sy + 0.5 - cy) / r;
+      const dy = (sy + 0.5 - cy) * invR;
+      const dy2 = dy * dy;
+      if (dy2 >= 1) continue;
+      const rowBase = (sy - oy) * w - ox;
       for (let sx = x0; sx <= x1; sx++) {
-        const dx = (sx + 0.5 - cx) / r, d = dx * dx + dy * dy;
+        const dx = (sx + 0.5 - cx) * invR, d = dx * dx + dy2;
         if (d >= 1) continue;
         const f = 1 - Math.sqrt(d);
-        this.add(sx, sy, c, f * f * k);
+        const fk = f * f * effK;
+        if (fk <= 0.004) continue;
+        const i = rowBase + sx, cur = L[i];
+        const nr = Math.min(255, (cur & 255) + cr * fk) | 0;
+        const ng = Math.min(255, ((cur >>> 8) & 255) + cg * fk) | 0;
+        const nb = Math.min(255, ((cur >>> 16) & 255) + cb * fk) | 0;
+        L[i] = (255 << 24) | (nb << 16) | (ng << 8) | nr;
       }
     }
   }

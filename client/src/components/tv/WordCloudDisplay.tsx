@@ -38,14 +38,16 @@ export function WordCloudDisplay({
   return (
     <div className="relative flex w-full items-center justify-center py-1">
       {/* Soft radial cloud aura */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none absolute inset-x-6 inset-y-2 rounded-[999px] blur-2xl ${
-          isLightMode
-            ? 'bg-radial from-[#0071E3]/10 via-sky-200/20 to-transparent'
-            : 'bg-white/[0.04]'
-        }`}
-      />
+      {!prefersReducedMotion && (
+        <div
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-x-6 inset-y-2 rounded-[999px] blur-2xl ${
+            isLightMode
+              ? 'bg-radial from-[#0071E3]/10 via-sky-200/20 to-transparent'
+              : 'bg-white/[0.04]'
+          }`}
+        />
+      )}
       <div
         style={{
           width: boxWidth,

@@ -216,7 +216,9 @@ class SoundEngine {
   }
 
   setVolume(vol: number): void {
-    this.volume = Math.max(0, Math.min(1, vol));
+    const next = Math.max(0, Math.min(1, vol));
+    if (Math.abs(next - this.volume) < 0.0001) return;
+    this.volume = next;
     this.applyGainValues();
   }
 
@@ -225,6 +227,7 @@ class SoundEngine {
   }
 
   setMuted(muted: boolean): void {
+    if (muted === this.muted) return;
     this.muted = muted;
     this.applyGainValues();
   }
@@ -509,7 +512,8 @@ class SoundEngine {
     channel.audio.removeEventListener('error', channel.onError);
     try {
       channel.audio.pause();
-      channel.audio.src = '';
+      channel.audio.removeAttribute('src');
+      channel.audio.load();
     } catch {
       // Ignore cleanup errors
     }
@@ -776,6 +780,14 @@ class SoundEngine {
 
       src.connect(voiceGain);
       voiceGain.connect(this.sfxGain);
+      src.onended = () => {
+        try {
+          src.disconnect();
+          voiceGain.disconnect();
+        } catch {
+          // Already disconnected
+        }
+      };
       src.start(now);
       return true;
     } catch {
@@ -792,8 +804,11 @@ class SoundEngine {
     if (this.transientSfxAudios.size >= MAX_TRANSIENT_SFX_ELEMENTS) {
       const oldest = this.transientSfxAudios.values().next().value;
       if (oldest) {
+        oldest.onended = null;
+        oldest.onerror = null;
         oldest.pause();
-        oldest.src = '';
+        oldest.removeAttribute('src');
+        oldest.load();
         this.transientSfxAudios.delete(oldest);
       }
     }
@@ -808,9 +823,17 @@ class SoundEngine {
     }
 
     const cleanup = () => {
+      if (!this.transientSfxAudios.has(audio)) return;
       this.transientSfxAudios.delete(audio);
       audio.onended = null;
       audio.onerror = null;
+      try {
+        audio.pause();
+        audio.removeAttribute('src');
+        audio.load();
+      } catch {
+        // Ignore cleanup errors
+      }
     };
 
     audio.onended = cleanup;
@@ -926,8 +949,9 @@ class SoundEngine {
     env.gain.linearRampToValueAtTime(peak, start + 0.015);
     env.gain.exponentialRampToValueAtTime(0.0001, start + duration);
 
+    let filter: BiquadFilterNode | null = null;
     if (options.filterFreq) {
-      const filter = ctx.createBiquadFilter();
+      filter = ctx.createBiquadFilter();
       filter.type = 'lowpass';
       filter.frequency.setValueAtTime(options.filterFreq, start);
       osc.connect(filter);
@@ -937,6 +961,15 @@ class SoundEngine {
     }
 
     env.connect(dest);
+    osc.onended = () => {
+      try {
+        osc.disconnect();
+        filter?.disconnect();
+        env.disconnect();
+      } catch {
+        // Already disconnected
+      }
+    };
     osc.start(start);
     osc.stop(start + duration + 0.03);
   }
@@ -972,15 +1005,17 @@ class SoundEngine {
     env.gain.exponentialRampToValueAtTime(0.0001, start + duration);
 
     let lastNode: AudioNode = src;
+    let hp: BiquadFilterNode | null = null;
+    let bp: BiquadFilterNode | null = null;
     if (options.highpass) {
-      const hp = ctx.createBiquadFilter();
+      hp = ctx.createBiquadFilter();
       hp.type = 'highpass';
       hp.frequency.setValueAtTime(options.highpass, start);
       lastNode.connect(hp);
       lastNode = hp;
     }
     if (options.bandpass) {
-      const bp = ctx.createBiquadFilter();
+      bp = ctx.createBiquadFilter();
       bp.type = 'bandpass';
       bp.frequency.setValueAtTime(options.bandpass, start);
       bp.Q.setValueAtTime(1.8, start);
@@ -991,6 +1026,16 @@ class SoundEngine {
     lastNode.connect(env);
     env.connect(options.target === 'music' ? this.musicGain : this.sfxGain);
 
+    src.onended = () => {
+      try {
+        src.disconnect();
+        hp?.disconnect();
+        bp?.disconnect();
+        env.disconnect();
+      } catch {
+        // Already disconnected
+      }
+    };
     src.start(start);
     src.stop(start + duration + 0.02);
   }

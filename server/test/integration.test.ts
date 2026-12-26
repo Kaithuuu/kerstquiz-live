@@ -190,4 +190,92 @@ describe('Server HTTP + Socket.IO integration', () => {
       playerSocket.disconnect();
     }
   });
+
+  it('coalesces burst same-phase broadcasts when 20 players answer simultaneously', async () => {
+    const burstQuiz: QuizData = {
+      id: 'burst-coalesce-test',
+      title: 'Burst Test',
+      createdAt: new Date().toISOString(),
+      updatedAt: new Date().toISOString(),
+      settings: {
+        speedBonusEnabled: true,
+        streakBonusEnabled: false,
+        powerUpsEnabled: false,
+        powerUpDraftMode: 'draft_3',
+        defaultRerolls: 0,
+        leaderboardInterval: 0,
+      },
+      rounds: [
+        {
+          id: 'r1',
+          title: 'Ronde 1',
+          questions: [
+            {
+              id: 'q-burst',
+              type: 'multiple_choice',
+              prompt: 'Burst?',
+              options: [
+                { id: 'a', text: 'A' },
+                { id: 'b', text: 'B' },
+              ],
+              correctOptionIds: ['a'],
+              timeLimitSec: 30,
+              basePoints: 1000,
+            },
+          ],
+        },
+      ],
+      rerollPool: {},
+    };
+    server.gameManager.setQuiz(burstQuiz, false);
+    server.gameManager.resetGame(false);
+
+    const playerIds: string[] = [];
+    for (let i = 0; i < 20; i++) {
+      const { player } = server.gameManager.joinPlayer({
+        name: `Speler ${i + 1}`,
+        avatar: { kind: 'preset', value: '🎅' },
+      });
+      playerIds.push(player.id);
+    }
+
+    const tvSocket: ClientSocket = createClient(baseUrl, { transports: ['websocket'] });
+    const hostSocket: ClientSocket = createClient(baseUrl, { transports: ['websocket'] });
+    await Promise.all([
+      new Promise<void>((r) => tvSocket.on('connect', () => r())),
+      new Promise<void>((r) => hostSocket.on('connect', () => r())),
+    ]);
+
+    try {
+      await emitAck(tvSocket, 'display:join');
+      await emitAck(hostSocket, 'host:join', { pin: '1234' });
+      await emitAck(hostSocket, 'host:start_game');
+      await emitAck(hostSocket, 'host:start_question');
+      await new Promise((r) => setTimeout(r, 80));
+
+      let tvBroadcasts = 0;
+      let hostBroadcasts = 0;
+      let latestAnswered = 0;
+      tvSocket.on('game:state', (st) => {
+        tvBroadcasts += 1;
+        latestAnswered = st.answeredPlayerIds.length;
+      });
+      hostSocket.on('host:state', () => {
+        hostBroadcasts += 1;
+      });
+
+      // 19 of 20 players answer in a tight burst -> should coalesce into 1 broadcast (not 19)
+      for (let i = 0; i < 19; i++) {
+        server.gameManager.submitAnswer(playerIds[i], 'q-burst', { optionId: 'a' });
+      }
+      await new Promise((r) => setTimeout(r, 120));
+
+      expect(tvBroadcasts).toBe(1);
+      expect(hostBroadcasts).toBe(1);
+      expect(latestAnswered).toBe(19);
+    } finally {
+      tvSocket.disconnect();
+      hostSocket.disconnect();
+    }
+  });
 });

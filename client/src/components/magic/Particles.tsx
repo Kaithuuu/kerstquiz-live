@@ -85,13 +85,17 @@ export function Particles({
     if (!ctx) return;
 
     const reducedMotion = shouldReduceMotion();
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const isTvStage =
+      typeof document !== 'undefined' &&
+      document.documentElement.dataset.tvStage === 'true';
+    const dpr = 1;
 
     let width = 0;
     let height = 0;
     let cachedRect = container.getBoundingClientRect();
     let rafId = 0;
     let rgb = resolveThemeParticleRgb(color);
+    let fillColor = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
     const mouse = { x: 0, y: 0, active: false };
     let circles: ParticleCircle[] = [];
 
@@ -108,14 +112,17 @@ export function Particles({
       magnetism: 0.2 + Math.random() * 3.2,
     });
 
-    const drawCircle = (c: ParticleCircle) => {
-      ctx.save();
-      ctx.translate(c.translateX, c.translateY);
-      ctx.beginPath();
-      ctx.arc(c.x, c.y, c.size, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(${rgb[0]}, ${rgb[1]}, ${rgb[2]}, ${c.alpha})`;
-      ctx.fill();
-      ctx.restore();
+    const drawAll = () => {
+      ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = fillColor;
+      for (let i = 0; i < circles.length; i++) {
+        const c = circles[i];
+        ctx.globalAlpha = c.alpha;
+        ctx.beginPath();
+        ctx.arc(c.x + c.translateX, c.y + c.translateY, c.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
     };
 
     const resize = () => {
@@ -129,10 +136,10 @@ export function Particles({
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       cachedRect = canvas.getBoundingClientRect();
       rgb = resolveThemeParticleRgb(color);
+      fillColor = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
       const count = Math.max(6, Math.min(120, quantity));
       circles = Array.from({ length: count }, createCircle);
-      ctx.clearRect(0, 0, width, height);
-      circles.forEach(drawCircle);
+      drawAll();
     };
 
     const handlePointerMove = (e: PointerEvent) => {
@@ -151,12 +158,21 @@ export function Particles({
       }
     };
 
-    const animate = () => {
+    const minFrameMs = 1000 / 30;
+    let lastDraw = 0;
+
+    const animate = (now: number) => {
       if (document.hidden) {
         rafId = 0;
         return;
       }
+      rafId = window.requestAnimationFrame(animate);
+      if (now - lastDraw < minFrameMs - 1) return;
+      const stepScale = lastDraw > 0 ? Math.min(2.5, (now - lastDraw) / 16.67) : 1;
+      lastDraw = now;
+
       ctx.clearRect(0, 0, width, height);
+      ctx.fillStyle = fillColor;
       for (let i = 0; i < circles.length; i++) {
         const c = circles[i];
         const edgeDist = Math.min(
@@ -167,20 +183,25 @@ export function Particles({
         );
         const edgeFactor = Math.max(0, Math.min(1, edgeDist / 24));
         if (edgeFactor >= 1) {
-          c.alpha = Math.min(c.targetAlpha, c.alpha + 0.015);
+          c.alpha = Math.min(c.targetAlpha, c.alpha + 0.015 * stepScale);
         } else {
           c.alpha = c.targetAlpha * edgeFactor;
         }
 
-        c.x += c.dx + vx;
-        c.y += c.dy + vy;
+        c.x += (c.dx + vx) * stepScale;
+        c.y += (c.dy + vy) * stepScale;
 
-        const targetTx = mouse.active ? mouse.x / (staticity / c.magnetism) : 0;
-        const targetTy = mouse.active ? mouse.y / (staticity / c.magnetism) : 0;
-        c.translateX += (targetTx - c.translateX) / ease;
-        c.translateY += (targetTy - c.translateY) / ease;
+        if (!isTvStage) {
+          const targetTx = mouse.active ? mouse.x / (staticity / c.magnetism) : 0;
+          const targetTy = mouse.active ? mouse.y / (staticity / c.magnetism) : 0;
+          c.translateX += (targetTx - c.translateX) / ease;
+          c.translateY += (targetTy - c.translateY) / ease;
+        }
 
-        drawCircle(c);
+        ctx.globalAlpha = c.alpha;
+        ctx.beginPath();
+        ctx.arc(c.x + c.translateX, c.y + c.translateY, c.size, 0, Math.PI * 2);
+        ctx.fill();
 
         if (
           c.x < -c.size ||
@@ -191,7 +212,7 @@ export function Particles({
           circles[i] = createCircle();
         }
       }
-      rafId = window.requestAnimationFrame(animate);
+      ctx.globalAlpha = 1;
     };
 
     resize();
@@ -202,9 +223,9 @@ export function Particles({
     const mo = !color
       ? new MutationObserver(() => {
           rgb = resolveThemeParticleRgb();
+          fillColor = `rgb(${rgb[0]}, ${rgb[1]}, ${rgb[2]})`;
           if (reducedMotion) {
-            ctx.clearRect(0, 0, width, height);
-            circles.forEach(drawCircle);
+            drawAll();
           }
         })
       : null;
@@ -220,12 +241,15 @@ export function Particles({
           rafId = 0;
         }
       } else if (!reducedMotion && !rafId) {
+        lastDraw = 0;
         rafId = window.requestAnimationFrame(animate);
       }
     };
 
     if (!reducedMotion) {
-      window.addEventListener('pointermove', handlePointerMove, { passive: true });
+      if (!isTvStage) {
+        window.addEventListener('pointermove', handlePointerMove, { passive: true });
+      }
       document.addEventListener('visibilitychange', handleVisibilityChange);
       if (!document.hidden) {
         rafId = window.requestAnimationFrame(animate);
@@ -238,6 +262,9 @@ export function Particles({
       window.removeEventListener('pointermove', handlePointerMove);
       document.removeEventListener('visibilitychange', handleVisibilityChange);
       if (rafId) window.cancelAnimationFrame(rafId);
+      circles = [];
+      canvas.width = 0;
+      canvas.height = 0;
     };
   }, [color, ease, quantity, refreshKey, size, staticity, vx, vy]);
 

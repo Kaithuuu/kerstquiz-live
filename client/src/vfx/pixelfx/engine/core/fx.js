@@ -92,13 +92,54 @@ export function createFx(mod, o = {}) {
   };
 }
 
+const IS_LITTLE_ENDIAN = new Uint8Array(new Uint32Array([0x01020304]).buffer)[0] === 4;
+const out32Cache = new WeakMap();
+function getOut32(out, n) {
+  if (!IS_LITTLE_ENDIAN || !out?.buffer || (out.byteOffset & 3) !== 0 || out.byteLength < n * 4) return null;
+  let view = out32Cache.get(out);
+  if (!view || view.length !== n) {
+    view = new Uint32Array(out.buffer, out.byteOffset, n);
+    out32Cache.set(out, view);
+  }
+  return view;
+}
+
 /**
  * Color over a background, plus light, into RGBA bytes (a Uint8ClampedArray or Buffer, w * h * 4).
  * bg: null for transparent, a color number, or a Uint32Array of the frame's size. Over transparency, light
  * becomes color with alpha (its brightest channel), which reads as additive over dark backgrounds.
  */
 export function composite(f, out, bg = null, lightK = 1) {
-  const n = f.w * f.h, C = f.color, L = f.light, flat = typeof bg === "number";
+  const n = f.w * f.h, C = f.color, L = f.light;
+  if (bg === null) {
+    const out32 = getOut32(out, n);
+    if (out32) {
+      for (let i = 0; i < n; i++) {
+        const c = C[i], l = L[i] & 0xffffff;
+        if ((c | l) === 0) {
+          out32[i] = 0;
+          continue;
+        }
+        if (l === 0) {
+          out32[i] = c;
+          continue;
+        }
+        let r = c & 255, g = (c >>> 8) & 255, b = (c >>> 16) & 255, a = c >>> 24;
+        const lr = (l & 255) * lightK, lg = ((l >>> 8) & 255) * lightK, lb = ((l >>> 16) & 255) * lightK;
+        if (a < 255) {
+          const pa = a / 255, pr = r * pa + lr, pg = g * pa + lg, pb = b * pa + lb;
+          const na = Math.min(1, Math.max(pa, Math.max(lr, lg, lb) / 255));
+          if (na > 0) { r = Math.min(255, pr / na); g = Math.min(255, pg / na); b = Math.min(255, pb / na); a = na * 255; }
+        } else {
+          r = Math.min(255, r + lr); g = Math.min(255, g + lg); b = Math.min(255, b + lb);
+        }
+        const j = i * 4;
+        out[j] = r; out[j + 1] = g; out[j + 2] = b; out[j + 3] = a;
+      }
+      return out;
+    }
+  }
+  const flat = typeof bg === "number";
   for (let i = 0; i < n; i++) {
     const c = C[i], l = L[i] & 0xffffff;
     let r, g, b, a;

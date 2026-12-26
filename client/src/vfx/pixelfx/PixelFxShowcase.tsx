@@ -441,21 +441,26 @@ export const PixelFxShowcase: React.FC<PixelFxShowcaseProps> = ({
         }
       }
       drawActors();
-      return;
+      return () => {
+        canvas.width = 0;
+        canvas.height = 0;
+      };
     }
 
     let rafId = 0;
     let lastTime = performance.now();
     let accumMs = 0;
     let waitingGap = 0;
+    let finished = false;
     const minFrameMs = 1000 / 36;
 
     const tick = (now: number) => {
-      rafId = window.requestAnimationFrame(tick);
-      if (typeof document !== 'undefined' && document.hidden) {
+      rafId = 0;
+      if (finished || (typeof document !== 'undefined' && document.hidden)) {
         lastTime = now;
         return;
       }
+      rafId = window.requestAnimationFrame(tick);
       const rawMs = now - lastTime;
       lastTime = now;
       accumMs += Math.min(rawMs, 64);
@@ -490,13 +495,42 @@ export const PixelFxShowcase: React.FC<PixelFxShowcaseProps> = ({
         if (loop) {
           waitingGap = cfg.loopGap > 0 ? cfg.loopGap : 0.01;
         } else {
-          window.cancelAnimationFrame(rafId);
+          finished = true;
+          if (rafId) {
+            window.cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
         }
       }
     };
 
-    rafId = window.requestAnimationFrame(tick);
-    return () => window.cancelAnimationFrame(rafId);
+    const onVisibility = () => {
+      if (document.hidden) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else if (!finished && !rafId) {
+        lastTime = performance.now();
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', onVisibility);
+    }
+
+    if (typeof document === 'undefined' || !document.hidden) {
+      rafId = window.requestAnimationFrame(tick);
+    }
+    return () => {
+      finished = true;
+      if (rafId) window.cancelAnimationFrame(rafId);
+      if (typeof document !== 'undefined') {
+        document.removeEventListener('visibilitychange', onVisibility);
+      }
+      canvas.width = 0;
+      canvas.height = 0;
+    };
   }, [preset, variant, pixelWidth, pixelHeight, loop, showTarget, flip, replayKey, reducedMotion]);
 
   return (

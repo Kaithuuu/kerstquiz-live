@@ -197,18 +197,47 @@ export interface SakugaLayer {
 let activeCtx: CanvasRenderingContext2D | null = null;
 let dpr = 1;
 let resizeBound = false;
+let visibilityBound = false;
+let rafId = 0;
 
 const front: SakugaLayer = { c: null, g: null, live: [], dirty: false };
 const layers: SakugaLayer[] = [front];
+const MAX_LIVE_EFFECTS = 64;
 
 function sizeFront(): void {
   if (!isBrowser) return;
-  dpr = Math.min(2.5, window.devicePixelRatio || 1);
+  dpr = Math.min(2, window.devicePixelRatio || 1);
   if (front.c) {
     const w = Math.max(1, Math.round(window.innerWidth * dpr));
     const h = Math.max(1, Math.round(window.innerHeight * dpr));
     if (front.c.width !== w) front.c.width = w;
     if (front.c.height !== h) front.c.height = h;
+  }
+}
+
+/** Release the full-viewport overlay canvas GPU surface while idle. */
+function releaseFrontCanvas(): void {
+  if (!front.c) return;
+  front.c.width = 0;
+  front.c.height = 0;
+  if (front.c.isConnected) {
+    front.c.remove();
+  }
+  front.c = null;
+  front.g = null;
+  front.dirty = false;
+}
+
+function handleVisibilityChange(): void {
+  if (!isBrowser) return;
+  if (document.hidden) {
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+    running = false;
+  } else if (!paused && hasActiveWork()) {
+    startLoop();
   }
 }
 
@@ -239,6 +268,10 @@ function ensureFront(): void {
     window.addEventListener('resize', sizeFront, { passive: true });
     resizeBound = true;
   }
+  if (!visibilityBound) {
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    visibilityBound = true;
+  }
 }
 
 export function backLayer(canvas: HTMLCanvasElement): SakugaLayer {
@@ -264,9 +297,12 @@ function addEffect(life: number, draw: EffectDrawFn, layer?: SakugaLayer): Effec
   const handle: EffectHandle = { t: 0, life, draw };
   if (!isBrowser) return handle;
   initBrowserHooks();
-  if (!calm) {
+  if (!calm && !document.hidden) {
     const target = layer ?? front;
     if (target === front) ensureFront();
+    if (target.live.length >= MAX_LIVE_EFFECTS) {
+      target.live.shift();
+    }
     target.live.push(handle);
     startLoop();
   }
@@ -280,8 +316,17 @@ export function persist(draw: EffectDrawFn, layer?: SakugaLayer): EffectHandle {
 
 export function clearAllEffects(): void {
   timers.length = 0;
+  if (rafId) {
+    window.cancelAnimationFrame(rafId);
+    rafId = 0;
+  }
+  running = false;
   for (const L of layers) {
     L.live = [];
+    if (L === front) {
+      releaseFrontCanvas();
+      continue;
+    }
     if (L.c && L.g) {
       L.g.setTransform(dpr, 0, 0, dpr, 0, 0);
       L.g.clearRect(0, 0, L.c.width / dpr, L.c.height / dpr);
@@ -356,7 +401,7 @@ export function later(ms: number, fn: () => void): () => void {
   const entry: ScheduledTimer = { at: clockNow + Math.max(0, ms) / 1000, f: fn };
   if (!isBrowser) return () => {};
   initBrowserHooks();
-  if (calm) return () => {};
+  if (calm || document.hidden) return () => {};
   timers.push(entry);
   startLoop();
   return () => {
@@ -404,22 +449,29 @@ function hasActiveWork(): boolean {
 }
 
 function loop(ms: number): void {
-  if (!running) return;
-  const dt = clamp((ms - lastTimestamp) / 1000, 0, 0.034);
-  lastTimestamp = ms;
-  if (!paused) advance(dt);
-  if (!hasActiveWork()) {
+  rafId = 0;
+  if (!running || document.hidden) {
     running = false;
     return;
   }
-  window.requestAnimationFrame(loop);
+  const dt = clamp((ms - lastTimestamp) / 1000, 0, 0.034);
+  lastTimestamp = ms;
+  if (!paused) advance(dt);
+  if (paused || !hasActiveWork()) {
+    running = false;
+    if (!paused && front.live.length === 0 && timers.length === 0) {
+      releaseFrontCanvas();
+    }
+    return;
+  }
+  rafId = window.requestAnimationFrame(loop);
 }
 
 export function startLoop(): void {
-  if (!isBrowser || running) return;
+  if (!isBrowser || running || paused || document.hidden) return;
   running = true;
   lastTimestamp = performance.now();
-  window.requestAnimationFrame(loop);
+  rafId = window.requestAnimationFrame(loop);
 }
 
 export function getClockNow(): number {
@@ -1294,7 +1346,7 @@ interface ParsedWordShape {
 
 const wordShapes: Partial<Record<SakugaWordKey, ParsedWordShape>> = {};
 const bakedWords = new Map<string, HTMLCanvasElement>();
-const MAX_BAKED_CACHE = 96;
+const MAX_BAKED_CACHE = 24;
 
 function getWordShape(key: SakugaWordKey): ParsedWordShape | null {
   if (!isBrowser || typeof Path2D === 'undefined') return null;
@@ -1369,7 +1421,14 @@ function bakeWord(
 
   if (bakedWords.size >= MAX_BAKED_CACHE) {
     const firstKey = bakedWords.keys().next().value;
-    if (firstKey !== undefined) bakedWords.delete(firstKey);
+    if (firstKey !== undefined) {
+      const evicted = bakedWords.get(firstKey);
+      if (evicted) {
+        evicted.width = 0;
+        evicted.height = 0;
+      }
+      bakedWords.delete(firstKey);
+    }
   }
   bakedWords.set(cacheKey, c);
   return c;

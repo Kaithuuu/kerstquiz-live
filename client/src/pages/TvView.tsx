@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { AnimatePresence, motion, useReducedMotionConfig } from 'framer-motion';
+import { AnimatePresence, MotionConfig, motion, useReducedMotionConfig } from 'framer-motion';
 import {
   Volume2,
   VolumeX,
@@ -19,8 +19,9 @@ import { readStoredHostPin } from '../lib/hostPin';
 import { soundEngine } from '../audio/soundEngine';
 import { useTheme } from '../theme';
 import { emitPixelFx, isPixelFxThemeVariant } from '../vfx/pixelfx';
-import { triggerSakuga } from '../vfx/sakuga';
+import { clearAllEffects, triggerSakuga } from '../vfx/sakuga';
 import { BlurFade, BorderBeam, MagicCard, NumberTicker, SparklesText } from '../components/magic';
+import { clearFestiveConfetti } from '../components/festive/ConfettiBurst';
 import { FairyLightsHeader } from '../components/festive/FairyLightsHeader';
 import { TvThemeBackdrop } from '../components/tv/TvThemeBackdrop';
 import { TvLobby } from '../components/tv/TvLobby';
@@ -64,12 +65,14 @@ export function TvView() {
   const [controlFeedback, setControlFeedback] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
 
-  const [remainingSec, setRemainingSec] = useState(0);
+  const [urgentSec, setUrgentSec] = useState<number | null>(null);
   const prevPhaseRef = useRef<string | null>(null);
   const prevPlayerCountRef = useRef<number>(0);
   const prevPodiumStepRef = useRef<number>(0);
   const prevUrgentSecRef = useRef<number | null>(null);
   const powerUpAudioTimerRef = useRef<number | null>(null);
+  const ambientFxRef = useRef(ambientFxEnabled);
+  ambientFxRef.current = ambientFxEnabled;
 
   // Connect & listen to Socket.IO
   useEffect(() => {
@@ -153,8 +156,22 @@ export function TvView() {
         window.clearTimeout(powerUpAudioTimerRef.current);
       }
       soundEngine.stopMusic();
+      clearAllEffects();
+      clearFestiveConfetti();
     };
   }, []);
+
+  // Propagate Sfeer-effecten toggle to CSS root attribute and release active overlay canvases
+  useEffect(() => {
+    document.documentElement.dataset.ambientFx = ambientFxEnabled ? 'on' : 'off';
+    if (!ambientFxEnabled) {
+      clearAllEffects();
+      clearFestiveConfetti();
+    }
+    return () => {
+      delete document.documentElement.dataset.ambientFx;
+    };
+  }, [ambientFxEnabled]);
 
   // Sync server theme & color mode into ThemeProvider and SoundEngine
   useEffect(() => {
@@ -172,32 +189,27 @@ export function TvView() {
     return () => window.clearTimeout(t);
   }, [toast]);
 
-  // Integer-second clock (updates 1x/sec instead of 80ms root re-render storm)
+  // Only track the final 5..1 urgent seconds at TvView root (zero root re-renders for the rest of the question)
   useEffect(() => {
-    if (!state || state.phase !== 'QUESTION_ACTIVE') {
-      setRemainingSec((prev) => (prev === 0 ? prev : 0));
+    if (!state || state.phase !== 'QUESTION_ACTIVE' || state.isPaused) {
+      setUrgentSec((prev) => (prev === null ? prev : null));
       return;
     }
 
     const update = () => {
-      let ms = 0;
-      if (state.isPaused && typeof state.pausedRemainingMs === 'number') {
-        ms = Math.max(0, state.pausedRemainingMs);
-      } else if (typeof state.questionEndsAt === 'number') {
-        ms = Math.max(0, state.questionEndsAt - Date.now());
-      }
-      const nextSec = Math.ceil(ms / 1000);
-      setRemainingSec((prev) => (prev === nextSec ? prev : nextSec));
+      const ms =
+        typeof state.questionEndsAt === 'number'
+          ? Math.max(0, state.questionEndsAt - Date.now())
+          : 0;
+      const sec = Math.ceil(ms / 1000);
+      const nextUrgent = sec > 0 && sec <= 5 ? sec : null;
+      setUrgentSec((prev) => (prev === nextUrgent ? prev : nextUrgent));
     };
 
     update();
-    if (state.isPaused) {
-      return;
-    }
-
-    const id = window.setInterval(update, 150);
+    const id = window.setInterval(update, 250);
     return () => window.clearInterval(id);
-  }, [state?.phase, state?.isPaused, state?.pausedRemainingMs, state?.questionEndsAt]);
+  }, [state?.phase, state?.isPaused, state?.questionEndsAt]);
 
   // Sync mute state when server broadcasts audioMuted changes
   useEffect(() => {
@@ -206,50 +218,63 @@ export function TvView() {
     }
   }, [state?.audioMuted]);
 
-  const isUrgent =
-    state?.phase === 'QUESTION_ACTIVE' &&
-    !state.isPaused &&
-    remainingSec > 0 &&
-    remainingSec <= 5;
+  const isUrgent = urgentSec !== null;
 
   // Fire PixelFX countdown urgency sparks on each final 5..1 second tick
   useEffect(() => {
-    if (!isUrgent) {
+    if (!isUrgent || urgentSec === null) {
       prevUrgentSecRef.current = null;
       return;
     }
-    if (prevUrgentSecRef.current === remainingSec) return;
-    prevUrgentSecRef.current = remainingSec;
+    if (prevUrgentSecRef.current === urgentSec) return;
+    prevUrgentSecRef.current = urgentSec;
 
     if (ambientFxEnabled && isPixelFxThemeVariant(themeId)) {
       emitPixelFx({
         type: 'countdown_urgent',
         surface: 'tv',
-        intensity: remainingSec <= 2 ? 1.3 : 1,
+        intensity: urgentSec <= 2 ? 1.3 : 1,
       });
     }
-  }, [isUrgent, remainingSec, ambientFxEnabled, themeId]);
+  }, [isUrgent, urgentSec, ambientFxEnabled, themeId]);
 
-  // Sync soundEngine music, urgency, theme & automatic phase SFX + lobby join VFX
+  const activeTheme = state?.activeTheme ?? themeId;
+  const customAudioKey = state?.settings.customAudio
+    ? JSON.stringify(state.settings.customAudio)
+    : '';
+
+  // Sync soundEngine music, urgency & theme only when audio-relevant state changes
   useEffect(() => {
     if (!state) return;
-
-    const activeTheme = state.activeTheme ?? themeId;
     soundEngine.setTheme(activeTheme);
     soundEngine.setVolume(state.audioVolume);
     soundEngine.setMuted(muted);
 
     soundEngine.syncPhase(state.phase, state.settings.customAudio, {
-      remainingSec: state.phase === 'QUESTION_ACTIVE' ? remainingSec : null,
+      remainingSec: state.phase === 'QUESTION_ACTIVE' ? (urgentSec ?? 10) : null,
       isPaused: state.isPaused,
       themeId: activeTheme,
     });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    state?.phase,
+    state?.isPaused,
+    state?.audioVolume,
+    customAudioKey,
+    isUrgent,
+    muted,
+    activeTheme,
+  ]);
 
-    // Lobby player join audio + PixelFX/Sakuga cue
+  // Automatic phase SFX + lobby join VFX
+  const playerCount = state?.players.length ?? 0;
+  useEffect(() => {
+    if (!state) return;
+
     const prevPhase = prevPhaseRef.current;
-    if (state.phase === 'LOBBY' && state.players.length > prevPlayerCountRef.current) {
+    if (state.phase === 'LOBBY' && playerCount > prevPlayerCountRef.current) {
       soundEngine.playJoinPop();
-      if (ambientFxEnabled) {
+      if (ambientFxRef.current) {
         if (isPixelFxThemeVariant(activeTheme)) {
           emitPixelFx({ type: 'join', surface: 'tv' });
         }
@@ -258,7 +283,7 @@ export function TvView() {
         });
       }
     }
-    prevPlayerCountRef.current = state.players.length;
+    prevPlayerCountRef.current = playerCount;
 
     if (prevPhase !== state.phase) {
       if (powerUpAudioTimerRef.current !== null) {
@@ -297,7 +322,8 @@ export function TvView() {
 
     prevPhaseRef.current = state.phase;
     prevPodiumStepRef.current = state.podiumStep;
-  }, [state, remainingSec, muted, themeId, ambientFxEnabled]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [state?.phase, state?.podiumStep, playerCount, activeTheme, state?.appleColorMode]);
 
   // Auto-hide corner controls after 3.5s of inactivity outside LOBBY when drawer is closed
   useEffect(() => {
@@ -336,15 +362,15 @@ export function TvView() {
     const ok = soundEngine.unlock();
     setAudioUnlocked(ok);
     if (state) {
-      const activeTheme = state.activeTheme ?? themeId;
-      soundEngine.setTheme(activeTheme);
+      const nextTheme = state.activeTheme ?? themeId;
+      soundEngine.setTheme(nextTheme);
       soundEngine.syncPhase(state.phase, state.settings.customAudio, {
-        remainingSec: state.phase === 'QUESTION_ACTIVE' ? remainingSec : null,
+        remainingSec: state.phase === 'QUESTION_ACTIVE' ? (urgentSec ?? 10) : null,
         isPaused: state.isPaused,
-        themeId: activeTheme,
+        themeId: nextTheme,
       });
     }
-  }, [state, remainingSec, themeId]);
+  }, [state, urgentSec, themeId]);
 
   const toggleMute = useCallback(() => {
     soundEngine.unlock();
@@ -481,6 +507,7 @@ export function TvView() {
     : 'border-[var(--border-subtle)] bg-theme-card/88 text-theme-secondary shadow-lg backdrop-blur-xl hover:text-theme-primary';
 
   return (
+    <MotionConfig reducedMotion={ambientFxEnabled ? 'never' : 'always'}>
     <div
       onClick={() => {
         if (!audioUnlocked) handleUnlockAudio();
@@ -498,7 +525,11 @@ export function TvView() {
       />
 
       {/* Theme-Adaptive Top Stage Trim / Lights */}
-      <FairyLightsHeader urgent={isUrgent} rerollActive={isRerollActive} />
+      <FairyLightsHeader
+        urgent={isUrgent}
+        rerollActive={isRerollActive}
+        enabled={ambientFxEnabled}
+      />
 
       {/* Connection warning if offline */}
       {!connected && (
@@ -679,6 +710,7 @@ export function TvView() {
                 <RerollOverlay
                   rerollState={state.rerollState}
                   currentSlotRerollCount={state.currentSlotRerollCount}
+                  ambientFxEnabled={ambientFxEnabled}
                 />
               </motion.div>
             )}
@@ -728,7 +760,7 @@ export function TvView() {
                 exit={{ opacity: 0 }}
                 className="min-h-full h-full"
               >
-                <TvReveal state={state} />
+                <TvReveal state={state} ambientFxEnabled={ambientFxEnabled} />
               </motion.div>
             )}
 
@@ -740,7 +772,10 @@ export function TvView() {
                 exit={{ opacity: 0 }}
                 className="min-h-full h-full"
               >
-                <AnimatedLeaderboard players={state.players} />
+                <AnimatedLeaderboard
+                  players={state.players}
+                  ambientFxEnabled={ambientFxEnabled}
+                />
               </motion.div>
             )}
 
@@ -754,7 +789,10 @@ export function TvView() {
                 exit={{ opacity: 0 }}
                 className="min-h-full h-full"
               >
-                <FinaleCeremony state={state} />
+                <FinaleCeremony
+                  state={state}
+                  ambientFxEnabled={ambientFxEnabled}
+                />
               </motion.div>
             )}
           </AnimatePresence>
@@ -972,6 +1010,7 @@ export function TvView() {
         )}
       </AnimatePresence>
     </div>
+    </MotionConfig>
   );
 }
 

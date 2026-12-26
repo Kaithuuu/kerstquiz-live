@@ -84,6 +84,9 @@ export class Ghosts {
     this.box = opts.box ?? null;
     this.ps = new Particles({ ground: this.ground, sparks: opts.sparks, haze: opts.haze });
     this.specs = [];
+    this.fps = opts.fps ?? 30;
+    this.slots = Math.max(1, Math.round(period * this.fps));
+    this._frames = new Array(this.slots);
   }
   add(born, k, x, y, vx, vy, life, col = WHITE, size = 1, flag = 0) {
     const n = this.specs.length, D = this.D;
@@ -94,6 +97,7 @@ export class Ghosts {
       if (f < 5) seed = f + 5 * Math.floor(rand(n, 43) * 19);
     }
     this.specs.push({ born: ((born % D) + D) % D, k, x, y, vx, vy, life, col: col ? hex(col) : 0, size, flag, seed });
+    this._frames.fill(undefined);
   }
   get count() {
     return this.specs.length;
@@ -121,17 +125,25 @@ export class Ghosts {
     return q;
   }
   at(t) {
-    const D = this.D, list = [];
-    for (const s of this.specs) {
-      // its age now, and in each earlier period it may still be alive from (smoke from fire lives longer)
-      const span = s.k === P.FIRE && s.flag & PF.SMOKES ? s.life + 2.4 : s.life;
-      for (let age = (((t - s.born) % D) + D) % D; age < span; age += D) {
-        const q = this.state(s, age);
-        if (q) list.push(q);
+    const D = this.D;
+    const wrapped = ((t % D) + D) % D;
+    const slot = Math.floor((wrapped / D) * this.slots) % this.slots;
+    let list = this._frames[slot];
+    if (!list) {
+      const slotT = (slot / this.slots) * D;
+      list = [];
+      for (const s of this.specs) {
+        // its age now, and in each earlier period it may still be alive from (smoke from fire lives longer)
+        const span = s.k === P.FIRE && s.flag & PF.SMOKES ? s.life + 2.4 : s.life;
+        for (let age = (((slotT - s.born) % D) + D) % D; age < span; age += D) {
+          const q = this.state(s, age);
+          if (q) list.push(q);
+        }
       }
+      this._frames[slot] = list;
     }
     this.ps.list = list;
-    this.ps.t = t;
+    this.ps.t = wrapped;
     return this.ps;
   }
 }

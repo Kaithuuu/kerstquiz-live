@@ -140,6 +140,14 @@ export function triggerFestiveConfetti(
   }
 }
 
+export function clearFestiveConfetti(): void {
+  try {
+    confetti.reset();
+  } catch {
+    // Ignore in restricted environments
+  }
+}
+
 export function ConfettiBurst({
   triggerKey,
   mode = 'award',
@@ -153,7 +161,11 @@ export function ConfettiBurst({
 }) {
   useEffect(() => {
     if (!triggerKey) return;
-    return triggerFestiveConfetti(mode, themeId, appleColorMode);
+    const cancel = triggerFestiveConfetti(mode, themeId, appleColorMode);
+    return () => {
+      cancel?.();
+      clearFestiveConfetti();
+    };
   }, [triggerKey, mode, themeId, appleColorMode]);
 
   return null;

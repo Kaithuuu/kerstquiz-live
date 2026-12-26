@@ -18,7 +18,6 @@ export function BlurFade({
   delay = 0,
   yOffset = 10,
   inView = false,
-  blur = '6px',
 }: BlurFadeProps): JSX.Element {
   const ref = useRef<HTMLDivElement>(null);
   const reducedMotion = useReducedMotionConfig();
@@ -32,12 +31,8 @@ export function BlurFade({
   return (
     <motion.div
       ref={ref}
-      initial={{ y: yOffset, opacity: 0, filter: `blur(${blur})` }}
-      animate={
-        isVisible
-          ? { y: 0, opacity: 1, filter: 'blur(0px)' }
-          : { y: yOffset, opacity: 0, filter: `blur(${blur})` }
-      }
+      initial={{ y: yOffset, opacity: 0 }}
+      animate={isVisible ? { y: 0, opacity: 1 } : { y: yOffset, opacity: 0 }}
       transition={{
         delay: 0.03 + delay,
         duration,

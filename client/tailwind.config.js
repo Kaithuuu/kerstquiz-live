@@ -99,6 +99,10 @@ export default {
             'offset-distance': '100%',
           },
         },
+        'border-beam-spin': {
+          from: { transform: 'translate(-50%, -50%) rotate(0deg)' },
+          to: { transform: 'translate(-50%, -50%) rotate(360deg)' },
+        },
         'shimmer-slide': {
           to: {
             transform: 'translate(calc(100cqw - 100%), 0)',
@@ -136,11 +140,14 @@ export default {
         },
         'sparkle-pop': {
           '0%, 100%': { opacity: '0', transform: 'scale(0) rotate(0deg)' },
-          '50%': { opacity: '1', transform: 'scale(1) rotate(90deg)' },
+          '38%': { opacity: '1', transform: 'scale(var(--sparkle-scale, 1)) rotate(75deg)' },
+          '76%': { opacity: '0', transform: 'scale(0) rotate(150deg)' },
         },
       },
       animation: {
         'border-beam': 'border-beam calc(var(--duration, 12) * 1s) infinite linear',
+        'border-beam-spin':
+          'border-beam-spin calc(var(--duration, 12) * 1s) linear infinite',
         'shimmer-slide':
           'shimmer-slide var(--speed, 3s) ease-in-out infinite alternate',
         'spin-around': 'spin-around calc(var(--speed, 3s) * 2) infinite linear',
@@ -149,7 +156,7 @@ export default {
           'marquee-vertical var(--duration, 36s) linear infinite',
         'pulse-soft': 'pulse-soft 3.2s ease-in-out infinite',
         'grid-scroll': 'grid-scroll 15s linear infinite',
-        'sparkle-pop': 'sparkle-pop 1.8s ease-in-out infinite',
+        'sparkle-pop': 'sparkle-pop 2.4s ease-in-out infinite',
       },
     },
   },

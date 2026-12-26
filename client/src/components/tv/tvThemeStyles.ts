@@ -24,13 +24,13 @@ export function getTvCardClass(
   if (themeId === 'apple_studio') {
     if (isLightMode) {
       return emphasis === 'subtle'
-        ? 'rounded-2xl border border-black/[0.08] bg-white/70 shadow-[0_6px_22px_rgba(15,23,42,0.06)] backdrop-blur-2xl'
+        ? 'rounded-2xl border border-black/[0.08] bg-white/85 shadow-[0_6px_22px_rgba(15,23,42,0.06)] backdrop-blur-md'
         : emphasis === 'hero'
         ? 'rounded-[2rem] apple-liquid-glass border-white/90 shadow-[0_20px_54px_rgba(15,23,42,0.10),0_1px_2px_rgba(15,23,42,0.06)]'
         : 'rounded-3xl apple-liquid-glass';
     }
     return emphasis === 'subtle'
-      ? 'rounded-2xl border border-white/[0.12] bg-theme-card/72 shadow-[0_10px_28px_rgba(0,0,0,0.45)] backdrop-blur-2xl'
+      ? 'rounded-2xl border border-white/[0.12] bg-theme-card/85 shadow-[0_10px_28px_rgba(0,0,0,0.45)] backdrop-blur-md'
       : emphasis === 'hero'
       ? 'rounded-[2rem] apple-liquid-glass border-white/20 shadow-[0_24px_60px_rgba(0,0,0,0.62)]'
       : 'rounded-3xl apple-liquid-glass';
@@ -38,15 +38,15 @@ export function getTvCardClass(
 
   if (themeId === 'pub_arcade') {
     return emphasis === 'subtle'
-      ? 'rounded-xl border border-theme-reroll/30 bg-theme-card/85 shadow-[0_6px_20px_rgba(3,6,16,0.55)] backdrop-blur-md'
+      ? 'rounded-xl border border-theme-reroll/30 bg-theme-card/90 shadow-[0_6px_20px_rgba(3,6,16,0.55)]'
       : emphasis === 'hero'
-      ? 'rounded-2xl theme-arcade-bevel shadow-arcade backdrop-blur-xl'
-      : 'rounded-xl theme-arcade-bevel backdrop-blur-lg';
+      ? 'rounded-2xl theme-arcade-bevel shadow-arcade'
+      : 'rounded-xl theme-arcade-bevel';
   }
 
   if (themeId === 'pub_chalkboard') {
     return emphasis === 'subtle'
-      ? 'rounded-2xl border border-dashed border-[var(--border-strong)] bg-theme-card/80 backdrop-blur-sm'
+      ? 'rounded-2xl border border-dashed border-[var(--border-strong)] bg-theme-card/88'
       : emphasis === 'hero'
       ? 'rounded-2xl theme-chalkboard-surface ring-1 ring-theme-accent/25'
       : 'rounded-2xl theme-chalkboard-surface';
@@ -54,18 +54,18 @@ export function getTvCardClass(
 
   if (themeId === 'pub_tavern') {
     return emphasis === 'subtle'
-      ? 'rounded-2xl border border-theme-accent/25 bg-theme-card/82 shadow-lg backdrop-blur-md'
+      ? 'rounded-2xl border border-theme-accent/25 bg-theme-card/90 shadow-lg'
       : emphasis === 'hero'
-      ? 'rounded-3xl theme-tavern-wood ring-1 ring-theme-accent/30 shadow-2xl backdrop-blur-xl'
-      : 'rounded-2xl theme-tavern-wood backdrop-blur-lg';
+      ? 'rounded-3xl theme-tavern-wood ring-1 ring-theme-accent/30 shadow-2xl'
+      : 'rounded-2xl theme-tavern-wood';
   }
 
   // christmas: illuminated storybook velvet & antique gold
   return emphasis === 'subtle'
-    ? 'rounded-2xl border border-theme-accent/25 bg-theme-card/78 shadow-lg backdrop-blur-md'
+    ? 'rounded-2xl border border-theme-accent/25 bg-theme-card/88 shadow-lg'
     : emphasis === 'hero'
-    ? 'rounded-3xl theme-storybook-card ring-1 ring-theme-accent/35 shadow-2xl backdrop-blur-xl'
-    : 'rounded-3xl theme-storybook-card backdrop-blur-xl';
+    ? 'rounded-3xl theme-storybook-card ring-1 ring-theme-accent/35 shadow-2xl'
+    : 'rounded-3xl theme-storybook-card';
 }
 
 /**

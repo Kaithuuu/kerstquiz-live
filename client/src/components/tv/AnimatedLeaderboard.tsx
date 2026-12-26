@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { memo, useEffect, useMemo } from 'react';
 import { motion, useReducedMotionConfig } from 'framer-motion';
 import { Flame, Rocket } from 'lucide-react';
 import type { Player } from '@shared/types';
@@ -27,13 +27,15 @@ interface AnimatedLeaderboardProps {
   title?: string;
   subtitle?: string;
   compact?: boolean;
+  ambientFxEnabled?: boolean;
 }
 
-export function AnimatedLeaderboard({
+export const AnimatedLeaderboard = memo(function AnimatedLeaderboard({
   players,
   title = '📊 Tussenstand',
   subtitle,
   compact = false,
+  ambientFxEnabled = true,
 }: AnimatedLeaderboardProps) {
   const prefersReducedMotion = useReducedMotionConfig();
   const { themeId, appleColorMode, theme, isLightMode } = useTheme();
@@ -43,25 +45,27 @@ export function AnimatedLeaderboard({
   const sparkleColors = getThemeSparkleColors(themeId, isLightMode);
   const rowCardClass = getTvCardClass(themeId, isLightMode, 'subtle');
 
-  const sorted = [...players].sort((a, b) => {
-    if (a.rank !== b.rank) return a.rank - b.rank;
-    return b.score - a.score;
-  });
+  const { sorted, maxClimb, maxStreak } = useMemo(() => {
+    const nextSorted = [...players].sort((a, b) => {
+      if (a.rank !== b.rank) return a.rank - b.rank;
+      return b.score - a.score;
+    });
 
-  // Determine biggest positive rank climber & highest hot streak
-  let maxClimb = 0;
-  let maxStreak = 0;
-  for (const p of sorted) {
-    if (p.previousRank !== null) {
-      const climb = p.previousRank - p.rank;
-      if (climb > maxClimb) maxClimb = climb;
+    let climbMax = 0;
+    let streakMax = 0;
+    for (const p of nextSorted) {
+      if (p.previousRank !== null) {
+        const climb = p.previousRank - p.rank;
+        if (climb > climbMax) climbMax = climb;
+      }
+      if (p.streak > streakMax) streakMax = p.streak;
     }
-    if (p.streak > maxStreak) maxStreak = p.streak;
-  }
+    return { sorted: nextSorted, maxClimb: climbMax, maxStreak: streakMax };
+  }, [players]);
 
   // Fire streak VFX when any player on the leaderboard is on a 3+ hot streak
   useEffect(() => {
-    if (maxStreak < 3) return;
+    if (!ambientFxEnabled || maxStreak < 3) return;
     if (isPixelFxThemeVariant(themeId)) {
       emitPixelFx({
         type: 'streak',
@@ -70,7 +74,7 @@ export function AnimatedLeaderboard({
       });
     }
     triggerSakuga('streak', 'center', themeId, appleColorMode);
-  }, [maxStreak, themeId, appleColorMode]);
+  }, [ambientFxEnabled, maxStreak, themeId, appleColorMode]);
 
   return (
     <div className="mx-auto flex min-h-full w-full max-w-5xl flex-col justify-center gap-4 overflow-y-auto px-6 py-3">
@@ -96,7 +100,7 @@ export function AnimatedLeaderboard({
           compact ? 'max-h-[340px]' : 'max-h-[520px]'
         }`}
       >
-        {sorted.map((player) => {
+        {sorted.map((player, idx) => {
           const rankDelta =
             player.previousRank !== null ? player.previousRank - player.rank : 0;
           const isBiggestClimber = maxClimb > 0 && rankDelta === maxClimb;
@@ -237,6 +241,23 @@ export function AnimatedLeaderboard({
             );
           }
 
+          if (idx >= 10) {
+            return (
+              <div
+                key={player.id}
+                className={`${rowCardClass} ${
+                  isTop3
+                    ? isLightMode
+                      ? 'border-black/[0.14] bg-white/85'
+                      : 'border-[var(--border-strong)]'
+                    : ''
+                }`}
+              >
+                {rowInner}
+              </div>
+            );
+          }
+
           return (
             <motion.div
               key={player.id}
@@ -258,4 +279,4 @@ export function AnimatedLeaderboard({
       </div>
     </div>
   );
-}
+});

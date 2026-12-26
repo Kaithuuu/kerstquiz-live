@@ -1315,18 +1315,67 @@ export function buildStorybookWinterPlate(
 // 6. Van Gogh Starry Winter Impasto Plate (`09_postimp` for FINALE_* phases)
 // ---------------------------------------------------------------------------
 
+export interface ImpastoStrokeBatcher {
+  readonly total: number;
+  readonly done: boolean;
+  nextSlice(maxCount: number): Array<[number, number]>;
+}
+
+export interface IncrementalImpastoBuilder {
+  readonly plate: StarryImpastoPlate;
+  readonly done: boolean;
+  step(maxStrokes?: number): boolean;
+}
+
 /**
- * Generates the Van Gogh Starry Winter Impasto plate strictly in our warm
- * spruce-teal / antique-gold / parchment / holly / sage-mist palette.
- * Uses directional vortex flow fields + multi-hue regional swatches + outlined
- * thick brush strokes (modeled directly on `09_postimp.js` & `PAINT.strokes`).
+ * Generates deterministic shuffled stroke grid samples for Van Gogh Starry Impasto
+ * and yields them in bounded slices so callers can paint without blocking a frame.
  */
-export function buildStarryImpastoPlate(
+export function createStarryImpastoStrokeBatcher(
   w: number,
   h: number,
   quality: RenderQuality,
   seed = 1889,
-): StarryImpastoPlate {
+): ImpastoStrokeBatcher {
+  const rng = mulberry32(seed + 7919);
+  const cell = quality === 'tv' ? 13 : quality === 'mobile' ? 16 : 10;
+  const samples: Array<[number, number]> = [];
+  for (let y = -cell * 0.5; y < h + cell; y += cell) {
+    for (let x = -cell * 0.5; x < w + cell; x += cell) {
+      samples.push([x + (rng() - 0.5) * cell * 0.9, y + (rng() - 0.5) * cell * 0.9]);
+    }
+  }
+  for (let i = samples.length - 1; i > 0; i--) {
+    const j = Math.floor(rng() * (i + 1));
+    const tmp = samples[i];
+    samples[i] = samples[j];
+    samples[j] = tmp;
+  }
+  let cursor = 0;
+  return {
+    total: samples.length,
+    get done() {
+      return cursor >= samples.length;
+    },
+    nextSlice(maxCount: number) {
+      const end = Math.min(samples.length, cursor + Math.max(1, maxCount));
+      const slice = samples.slice(cursor, end);
+      cursor = end;
+      return slice;
+    },
+  };
+}
+
+/**
+ * Incremental builder for the Van Gogh Starry Winter Impasto plate (`09_postimp`).
+ * Call `step(220)` across rAF frames to eliminate 260-580ms main-thread stalls on Pi/laptop.
+ */
+export function createStarryImpastoIncrementalBuilder(
+  w: number,
+  h: number,
+  quality: RenderQuality,
+  seed = 1889,
+): IncrementalImpastoBuilder {
   const canvas = createOffscreenCanvas(w, h);
   const g = canvas.getContext('2d');
   const vortices: ImpastoVortex[] = [
@@ -1343,51 +1392,23 @@ export function buildStarryImpastoPlate(
     { x: w * 0.13, y: h * 0.43, r: Math.min(w, h) * 0.032, phase: 4.1 },
     { x: w * 0.87, y: h * 0.42, r: Math.min(w, h) * 0.034, phase: 5.2 },
   ];
+  const plate: StarryImpastoPlate = { canvas, stars, vortices };
 
-  if (!g) return { canvas, stars, vortices };
+  if (!g) {
+    return { plate, done: true, step: () => true };
+  }
 
   const rng = mulberry32(seed);
   const horizonY = h * 0.75;
-
-  // Regional swatches (`09_postimp`: multi-hue richness, zero blue-purple!)
-  const skySw = [
-    '#0B211B',
-    '#13342A',
-    '#1A4638',
-    '#235746',
-    '#2F6B58',
-    '#0E2921',
-    '#3E7A65',
-  ].map(hexToRgb);
-  const swirlSw = [
-    '#7EA697',
-    '#5A917C',
-    '#C9B178',
-    '#D9A436',
-    '#3F7360',
-    '#B5CEC3',
-  ].map(hexToRgb);
-  const haloSw = [
-    '#FFF6E5',
-    '#FCE397',
-    '#F5C451',
-    '#E89D3C',
-    '#D9A436',
-  ].map(hexToRgb);
-  const hillSw = [
-    '#C9DDD4',
-    '#9ABBAE',
-    '#EBF3EE',
-    '#5B8475',
-    '#285244',
-    '#E5D4B3',
-  ].map(hexToRgb);
-  const pineSw = ['#081813', '#0D261F', '#153B2F', '#224F3F', '#322216'].map(
-    hexToRgb,
-  );
+  const skySw = ['#0B211B', '#13342A', '#1A4638', '#235746', '#2F6B58', '#0E2921', '#3E7A65'].map(hexToRgb);
+  const swirlSw = ['#7EA697', '#5A917C', '#C9B178', '#D9A436', '#3F7360', '#B5CEC3'].map(hexToRgb);
+  const haloSw = ['#FFF6E5', '#FCE397', '#F5C451', '#E89D3C', '#D9A436'].map(hexToRgb);
+  const hillSw = ['#C9DDD4', '#9ABBAE', '#EBF3EE', '#5B8475', '#285244', '#E5D4B3'].map(hexToRgb);
+  const pineSw = ['#081813', '#0D261F', '#153B2F', '#224F3F', '#322216'].map(hexToRgb);
   const darkOutline = hexToRgb('#091914');
+  const parchmentRgb = hexToRgb(STORYBOOK_PALETTE.parchment);
 
-  // 1) Soft underpainting base so zero bare gaps appear between thick strokes
+  // 1) Underpainting base + golden star halos
   const underGrad = g.createLinearGradient(0, 0, 0, h);
   underGrad.addColorStop(0, STORYBOOK_PALETTE.spruceAbyss);
   underGrad.addColorStop(0.55, STORYBOOK_PALETTE.spruceMid);
@@ -1396,7 +1417,6 @@ export function buildStarryImpastoPlate(
   g.fillStyle = underGrad;
   g.fillRect(0, 0, w, h);
 
-  // Underpainted golden star halos
   for (const st of stars) {
     const hg = g.createRadialGradient(st.x, st.y, 2, st.x, st.y, st.r * 2.5);
     hg.addColorStop(0, 'rgba(255, 246, 229, 0.85)');
@@ -1408,15 +1428,12 @@ export function buildStarryImpastoPlate(
     g.fill();
   }
 
-  // Helper: winter hill contour height
   const hillY = (x: number): number =>
     horizonY +
     Math.sin((x / w) * Math.PI * 2.3 + 0.5) * h * 0.055 -
     Math.cos((x / w) * Math.PI * 1.2) * h * 0.03;
 
-  // Helper: flame-like Van Gogh cypress / spruce spire on the left & right flanks
   const isFlamePine = (x: number, y: number): boolean => {
-    // Left towering cypress-spruce spire
     const lx = w * 0.095 + Math.sin(y * 0.025) * w * 0.012;
     const lyTop = h * 0.26;
     if (y > lyTop && y < h) {
@@ -1424,7 +1441,6 @@ export function buildStarryImpastoPlate(
       const halfW = w * (0.012 + Math.pow(q, 0.72) * 0.058);
       if (Math.abs(x - lx) < halfW) return true;
     }
-    // Right secondary spire
     const rx = w * 0.91 + Math.cos(y * 0.022) * w * 0.01;
     const ryTop = h * 0.38;
     if (y > ryTop && y < h) {
@@ -1435,25 +1451,15 @@ export function buildStarryImpastoPlate(
     return false;
   };
 
-  // Directional stroke flow field
-  const flowAngle = (x: number, y: number): { angle: number; region: string; nearStar: number; swirlStrength: number } => {
+  const flowAngle = (x: number, y: number) => {
     if (isFlamePine(x, y)) {
-      return {
-        angle: -Math.PI * 0.5 + 0.3 * Math.sin(y * 0.035 + x * 0.01),
-        region: 'pine',
-        nearStar: 0,
-        swirlStrength: 0,
-      };
+      return { angle: -Math.PI * 0.5 + 0.3 * Math.sin(y * 0.035 + x * 0.01), region: 'pine', nearStar: 0 };
     }
     const hy = hillY(x);
     if (y >= hy) {
-      const slope =
-        Math.cos((x / w) * Math.PI * 2.3 + 0.5) * 0.28 +
-        0.12 * noise2D(x * 0.008, y * 0.008);
-      return { angle: slope, region: 'hill', nearStar: 0, swirlStrength: 0 };
+      const slope = Math.cos((x / w) * Math.PI * 2.3 + 0.5) * 0.28 + 0.12 * noise2D(x * 0.008, y * 0.008);
+      return { angle: slope, region: 'hill', nearStar: 0 };
     }
-
-    // Check proximity to golden star halos first (concentric circular strokes!)
     let bestStarDist = Infinity;
     let bestStar: ImpastoStar | null = null;
     for (const st of stars) {
@@ -1464,16 +1470,12 @@ export function buildStarryImpastoPlate(
       }
     }
     if (bestStar && bestStarDist < 1.0) {
-      const tangent = Math.atan2(y - bestStar.y, x - bestStar.x) + Math.PI * 0.5;
       return {
-        angle: tangent,
+        angle: Math.atan2(y - bestStar.y, x - bestStar.x) + Math.PI * 0.5,
         region: 'starHalo',
         nearStar: 1 - bestStarDist,
-        swirlStrength: 0,
       };
     }
-
-    // Sky vortex swirl tangent flow (`09_postimp`)
     let bestVDist = Infinity;
     let bestV: ImpastoVortex | null = null;
     for (const v of vortices) {
@@ -1486,142 +1488,139 @@ export function buildStarryImpastoPlate(
     if (bestV && bestVDist < 1.55) {
       const tangent =
         Math.atan2(y - bestV.y, x - bestV.x) +
-        (Math.PI * 0.5) * bestV.dir +
+        Math.PI * 0.5 * bestV.dir +
         0.18 * (1 - bestVDist / 1.55) * bestV.dir;
       const band = Math.sin(bestVDist * Math.PI * 3.2) * 0.5 + 0.5;
-      return {
-        angle: tangent,
-        region: band > 0.58 ? 'swirl' : 'sky',
-        nearStar: 0,
-        swirlStrength: clamp(1 - bestVDist / 1.55, 0, 1),
-      };
+      return { angle: tangent, region: band > 0.58 ? 'swirl' : 'sky', nearStar: 0 };
     }
-
-    // Flowing wind ribbon across sky between vortices
     const windAngle =
       0.24 * Math.sin(x * 0.0055 + y * 0.004) +
       0.42 * fbm2D(x * 0.0035, y * 0.0035, 3);
     const ribbon = Math.sin(y * 0.022 + Math.sin(x * 0.005) * 2.4) * 0.5 + 0.5;
-    return {
-      angle: windAngle,
-      region: ribbon > 0.72 ? 'swirl' : 'sky',
-      nearStar: 0,
-      swirlStrength: 0.25,
-    };
+    return { angle: windAngle, region: ribbon > 0.72 ? 'swirl' : 'sky', nearStar: 0 };
   };
 
-  // 2) Paint layered directional impasto brush strokes
   const cell = quality === 'tv' ? 13 : quality === 'mobile' ? 16 : 10;
   const strokeLen = cell * 2.35;
   const strokeW = cell * 0.56;
+  const batcher = createStarryImpastoStrokeBatcher(w, h, quality, seed);
+  let finished = false;
 
-  g.save();
-  g.lineCap = 'round';
-
-  // Build deterministic jittered grid and shuffle draw order so strokes interlock organically
-  const samples: Array<[number, number]> = [];
-  for (let y = -cell * 0.5; y < h + cell; y += cell) {
-    for (let x = -cell * 0.5; x < w + cell; x += cell) {
-      samples.push([x + (rng() - 0.5) * cell * 0.9, y + (rng() - 0.5) * cell * 0.9]);
-    }
-  }
-  for (let i = samples.length - 1; i > 0; i--) {
-    const j = Math.floor(rng() * (i + 1));
-    const tmp = samples[i];
-    samples[i] = samples[j];
-    samples[j] = tmp;
-  }
-
-  for (let i = 0; i < samples.length; i++) {
-    const [px, py] = samples[i];
-    const info = flowAngle(px, py);
-    const pool =
-      info.region === 'starHalo'
-        ? haloSw
-        : info.region === 'swirl'
-          ? swirlSw
-          : info.region === 'hill'
-            ? hillSw
-            : info.region === 'pine'
-              ? pineSw
-              : skySw;
-
-    let col: RGB = pool[Math.floor(rng() * pool.length)];
-    // Deepen upper sky slightly & warm lower horizon
-    if (info.region === 'sky' && py < h * 0.25) {
-      col = mixRgb(col, darkOutline, 0.25);
-    } else if (info.region === 'starHalo') {
-      col = mixRgb(col, hexToRgb(STORYBOOK_PALETTE.parchment), info.nearStar * 0.45);
-    }
-    col = jitterRgb(col, rng, 14);
-
-    const len = strokeLen * (0.68 + rng() * 0.62) * (info.region === 'starHalo' ? 0.72 : 1);
-    const wd = strokeW * (0.72 + rng() * 0.52);
-    const ca = Math.cos(info.angle);
-    const sa = Math.sin(info.angle);
-    const bend = (rng() - 0.5) * 0.24 * len;
-    const x0 = px - ca * len * 0.5;
-    const y0 = py - sa * len * 0.5;
-    const x1 = px + ca * len * 0.5;
-    const y1 = py + sa * len * 0.5;
-    const mx = px - sa * bend;
-    const my = py + ca * bend;
-
-    // Dark expressive outline (`09_postimp` signature)
-    g.strokeStyle = rgbCss(mixRgb(col, darkOutline, 0.52), 0.75);
-    g.lineWidth = wd + 2.2;
-    g.beginPath();
-    g.moveTo(x0, y0);
-    g.quadraticCurveTo(mx, my, x1, y1);
-    g.stroke();
-
-    // Thick pigment body
-    g.strokeStyle = rgbCss(col, 0.94);
-    g.lineWidth = wd;
-    g.beginPath();
-    g.moveTo(x0, y0);
-    g.quadraticCurveTo(mx, my, x1, y1);
-    g.stroke();
-
-    // Subtle impasto bristle highlight ridge on bright swirls & star halos
-    if (info.region === 'starHalo' || (info.region === 'swirl' && rng() < 0.45)) {
-      const hiCol = mixRgb(col, hexToRgb(STORYBOOK_PALETTE.parchment), 0.42);
-      g.strokeStyle = rgbCss(hiCol, 0.55);
-      g.lineWidth = Math.max(1.2, wd * 0.3);
+  const paintWindows = () => {
+    const winCount = quality === 'mobile' ? 10 : 18;
+    for (let i = 0; i < winCount; i++) {
+      const u = 0.22 + (i / winCount) * 0.56 + (rng() - 0.5) * 0.025;
+      const wx = u * w;
+      const wy = hillY(wx) + h * (0.04 + rng() * 0.085);
+      const ws = Math.max(4, Math.min(w, h) * 0.0085);
+      const rg = g.createRadialGradient(wx, wy, 1, wx, wy, ws * 3.6);
+      rg.addColorStop(0, 'rgba(255, 244, 201, 0.65)');
+      rg.addColorStop(0.5, 'rgba(232, 157, 60, 0.24)');
+      rg.addColorStop(1, 'rgba(232, 157, 60, 0)');
+      g.fillStyle = rg;
       g.beginPath();
-      g.moveTo(x0 - sa * wd * 0.2, y0 + ca * wd * 0.2);
-      g.quadraticCurveTo(mx - sa * wd * 0.2, my + ca * wd * 0.2, x1 - sa * wd * 0.2, y1 + ca * wd * 0.2);
-      g.stroke();
+      g.arc(wx, wy, ws * 3.6, 0, TAU);
+      g.fill();
+
+      g.fillStyle = i % 4 === 0 ? STORYBOOK_PALETTE.hollyBright : STORYBOOK_PALETTE.goldHi;
+      g.fillRect(wx - ws * 0.5, wy - ws * 0.65, ws, ws * 1.3);
+      g.strokeStyle = STORYBOOK_PALETTE.inkDark;
+      g.lineWidth = 1.4;
+      g.strokeRect(wx - ws * 0.5, wy - ws * 0.65, ws, ws * 1.3);
     }
-  }
+  };
 
-  // 3) Glowing impasto village windows nestled along the lower horizon
-  const winCount = quality === 'mobile' ? 10 : 18;
-  for (let i = 0; i < winCount; i++) {
-    const u = 0.22 + (i / winCount) * 0.56 + (rng() - 0.5) * 0.025;
-    const wx = u * w;
-    const wy = hillY(wx) + h * (0.04 + rng() * 0.085);
-    const ws = Math.max(4, Math.min(w, h) * 0.0085);
-    // Warm hearth spill
-    const rg = g.createRadialGradient(wx, wy, 1, wx, wy, ws * 3.6);
-    rg.addColorStop(0, 'rgba(255, 244, 201, 0.65)');
-    rg.addColorStop(0.5, 'rgba(232, 157, 60, 0.24)');
-    rg.addColorStop(1, 'rgba(232, 157, 60, 0)');
-    g.fillStyle = rg;
-    g.beginPath();
-    g.arc(wx, wy, ws * 3.6, 0, TAU);
-    g.fill();
+  return {
+    plate,
+    get done() {
+      return finished;
+    },
+    step(maxStrokes = 220) {
+      if (finished) return true;
+      g.save();
+      g.lineCap = 'round';
+      const slice = batcher.nextSlice(maxStrokes);
+      for (let i = 0; i < slice.length; i++) {
+        const [px, py] = slice[i];
+        const info = flowAngle(px, py);
+        const pool =
+          info.region === 'starHalo'
+            ? haloSw
+            : info.region === 'swirl'
+              ? swirlSw
+              : info.region === 'hill'
+                ? hillSw
+                : info.region === 'pine'
+                  ? pineSw
+                  : skySw;
 
-    // Thick dab of amber-gold paint
-    g.fillStyle = i % 4 === 0 ? STORYBOOK_PALETTE.hollyBright : STORYBOOK_PALETTE.goldHi;
-    g.fillRect(wx - ws * 0.5, wy - ws * 0.65, ws, ws * 1.3);
-    g.strokeStyle = STORYBOOK_PALETTE.inkDark;
-    g.lineWidth = 1.4;
-    g.strokeRect(wx - ws * 0.5, wy - ws * 0.65, ws, ws * 1.3);
-  }
+        let col: RGB = pool[Math.floor(rng() * pool.length)];
+        if (info.region === 'sky' && py < h * 0.25) {
+          col = mixRgb(col, darkOutline, 0.25);
+        } else if (info.region === 'starHalo') {
+          col = mixRgb(col, parchmentRgb, info.nearStar * 0.45);
+        }
+        col = jitterRgb(col, rng, 14);
 
-  g.restore();
-  return { canvas, stars, vortices };
+        const len = strokeLen * (0.68 + rng() * 0.62) * (info.region === 'starHalo' ? 0.72 : 1);
+        const wd = strokeW * (0.72 + rng() * 0.52);
+        const ca = Math.cos(info.angle);
+        const sa = Math.sin(info.angle);
+        const bend = (rng() - 0.5) * 0.24 * len;
+        const x0 = px - ca * len * 0.5;
+        const y0 = py - sa * len * 0.5;
+        const x1 = px + ca * len * 0.5;
+        const y1 = py + sa * len * 0.5;
+        const mx = px - sa * bend;
+        const my = py + ca * bend;
+
+        g.strokeStyle = rgbCss(mixRgb(col, darkOutline, 0.52), 0.75);
+        g.lineWidth = wd + 2.2;
+        g.beginPath();
+        g.moveTo(x0, y0);
+        g.quadraticCurveTo(mx, my, x1, y1);
+        g.stroke();
+
+        g.strokeStyle = rgbCss(col, 0.94);
+        g.lineWidth = wd;
+        g.beginPath();
+        g.moveTo(x0, y0);
+        g.quadraticCurveTo(mx, my, x1, y1);
+        g.stroke();
+
+        if (info.region === 'starHalo' || (info.region === 'swirl' && rng() < 0.45)) {
+          const hiCol = mixRgb(col, parchmentRgb, 0.42);
+          g.strokeStyle = rgbCss(hiCol, 0.55);
+          g.lineWidth = Math.max(1.2, wd * 0.3);
+          g.beginPath();
+          g.moveTo(x0 - sa * wd * 0.2, y0 + ca * wd * 0.2);
+          g.quadraticCurveTo(mx - sa * wd * 0.2, my + ca * wd * 0.2, x1 - sa * wd * 0.2, y1 + ca * wd * 0.2);
+          g.stroke();
+        }
+      }
+      if (batcher.done) {
+        paintWindows();
+        finished = true;
+      }
+      g.restore();
+      return finished;
+    },
+  };
+}
+
+/**
+ * Generates the Van Gogh Starry Winter Impasto plate strictly in our warm
+ * spruce-teal / antique-gold / parchment / holly / sage-mist palette.
+ */
+export function buildStarryImpastoPlate(
+  w: number,
+  h: number,
+  quality: RenderQuality,
+  seed = 1889,
+): StarryImpastoPlate {
+  const builder = createStarryImpastoIncrementalBuilder(w, h, quality, seed);
+  builder.step(Number.MAX_SAFE_INTEGER);
+  return builder.plate;
 }
 
 // ---------------------------------------------------------------------------
@@ -1633,6 +1632,15 @@ interface GlowSprites {
   smoke: HTMLCanvasElement;
   starCore: HTMLCanvasElement;
   embers: [HTMLCanvasElement, HTMLCanvasElement, HTMLCanvasElement];
+  snowDab: HTMLCanvasElement;
+  snowCrystal: HTMLCanvasElement;
+  snowPetalParchment: HTMLCanvasElement;
+  snowPetalSage: HTMLCanvasElement;
+  lightBeam: HTMLCanvasElement;
+  hearthUnderglow: HTMLCanvasElement;
+  vignettePlate: HTMLCanvasElement;
+  celebrationHaloPlate: HTMLCanvasElement;
+  finaleScrimPlate: HTMLCanvasElement;
 }
 
 let cachedGlowSprites: GlowSprites | null = null;
@@ -1653,6 +1661,169 @@ function makeRadialGlowSprite(
   return c;
 }
 
+function makeSnowDabSprite(): HTMLCanvasElement {
+  const sz = 28;
+  const c = createOffscreenCanvas(sz, sz);
+  const g = c.getContext('2d');
+  if (g) {
+    const r = 10;
+    g.translate(sz * 0.5, sz * 0.5);
+    g.fillStyle = STORYBOOK_PALETTE.snowMoon;
+    g.beginPath();
+    g.moveTo(-r, 0);
+    g.quadraticCurveTo(-r * 0.35, -r * 0.85, r * 0.45, -r * 0.55);
+    g.quadraticCurveTo(r * 1.05, 0, r * 0.3, r * 0.78);
+    g.quadraticCurveTo(-r * 0.65, r * 0.7, -r, 0);
+    g.closePath();
+    g.fill();
+    g.strokeStyle = STORYBOOK_PALETTE.sageMist;
+    g.lineWidth = 1.2;
+    g.stroke();
+  }
+  return c;
+}
+
+function makeSnowCrystalSprite(): HTMLCanvasElement {
+  const sz = 28;
+  const c = createOffscreenCanvas(sz, sz);
+  const g = c.getContext('2d');
+  if (g) {
+    const r = 10;
+    g.translate(sz * 0.5, sz * 0.5);
+    g.lineCap = 'round';
+    g.strokeStyle = STORYBOOK_PALETTE.parchment;
+    g.lineWidth = 1.9;
+    g.beginPath();
+    for (let arm = 0; arm < 3; arm++) {
+      const a = (arm * Math.PI) / 3;
+      const dx = Math.cos(a) * r * 1.05;
+      const dy = Math.sin(a) * r * 1.05;
+      g.moveTo(-dx, -dy);
+      g.lineTo(dx, dy);
+    }
+    g.stroke();
+    g.fillStyle = STORYBOOK_PALETTE.goldSpecular;
+    g.beginPath();
+    g.arc(0, 0, r * 0.24, 0, TAU);
+    g.fill();
+  }
+  return c;
+}
+
+function makeSnowPetalSprite(fill: string): HTMLCanvasElement {
+  const sz = 28;
+  const c = createOffscreenCanvas(sz, sz);
+  const g = c.getContext('2d');
+  if (g) {
+    const r = 10;
+    g.translate(sz * 0.5, sz * 0.5);
+    g.fillStyle = fill;
+    g.beginPath();
+    g.moveTo(-r * 1.1, 0);
+    g.quadraticCurveTo(0, -r * 0.62, r * 1.1, 0);
+    g.quadraticCurveTo(0, r * 0.52, -r * 1.1, 0);
+    g.closePath();
+    g.fill();
+  }
+  return c;
+}
+
+function makeLightBeamSprite(): HTMLCanvasElement {
+  const c = createOffscreenCanvas(64, 256);
+  const g = c.getContext('2d');
+  if (g) {
+    const grad = g.createLinearGradient(0, 0, 0, 256);
+    grad.addColorStop(0, 'rgba(255, 246, 229, 1)');
+    grad.addColorStop(0.5, 'rgba(245, 196, 81, 0.5)');
+    grad.addColorStop(1, 'rgba(201, 221, 212, 0)');
+    g.fillStyle = grad;
+    g.beginPath();
+    g.moveTo(20, 0);
+    g.lineTo(44, 0);
+    g.lineTo(64, 256);
+    g.lineTo(0, 256);
+    g.closePath();
+    g.fill();
+  }
+  return c;
+}
+
+function makeHearthUnderglowSprite(): HTMLCanvasElement {
+  const c = createOffscreenCanvas(4, 128);
+  const g = c.getContext('2d');
+  if (g) {
+    const grad = g.createLinearGradient(0, 128, 0, 0);
+    grad.addColorStop(0, 'rgba(200, 100, 36, 0.34)');
+    grad.addColorStop(0.5, 'rgba(232, 157, 60, 0.14)');
+    grad.addColorStop(1, 'rgba(232, 157, 60, 0)');
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 4, 128);
+  }
+  return c;
+}
+
+function makeAtmospherePlates(): {
+  vignettePlate: HTMLCanvasElement;
+  celebrationHaloPlate: HTMLCanvasElement;
+  finaleScrimPlate: HTMLCanvasElement;
+} {
+  const pw = 256;
+  const ph = 144;
+  const cx = pw * 0.5;
+  const cy = ph * 0.48;
+  const maxR = Math.hypot(pw, ph) * 0.62;
+
+  const vignettePlate = createOffscreenCanvas(pw, ph);
+  const vgCtx = vignettePlate.getContext('2d');
+  if (vgCtx) {
+    const vg = vgCtx.createRadialGradient(cx, cy, maxR * 0.34, cx, cy, maxR);
+    vg.addColorStop(0, 'rgba(8, 24, 19, 0)');
+    vg.addColorStop(0.68, 'rgba(8, 24, 19, 0.22)');
+    vg.addColorStop(1, 'rgba(5, 16, 12, 0.68)');
+    vgCtx.fillStyle = vg;
+    vgCtx.fillRect(0, 0, pw, ph);
+  }
+
+  const celebrationHaloPlate = createOffscreenCanvas(pw, ph);
+  const chCtx = celebrationHaloPlate.getContext('2d');
+  if (chCtx) {
+    const hg = chCtx.createRadialGradient(cx, cy * 0.9, maxR * 0.05, cx, cy, maxR * 0.95);
+    hg.addColorStop(0, 'rgba(255, 244, 201, 0.18)');
+    hg.addColorStop(0.45, 'rgba(245, 196, 81, 0.14)');
+    hg.addColorStop(1, 'rgba(232, 157, 60, 0)');
+    chCtx.fillStyle = hg;
+    chCtx.fillRect(0, 0, pw, ph);
+  }
+
+  const finaleScrimPlate = createOffscreenCanvas(pw, ph);
+  const fsCtx = finaleScrimPlate.getContext('2d');
+  if (fsCtx) {
+    const topBandH = ph * 0.46;
+    const topGrad = fsCtx.createLinearGradient(0, 0, 0, topBandH);
+    topGrad.addColorStop(0, 'rgba(6, 19, 15, 0.62)');
+    topGrad.addColorStop(0.55, 'rgba(7, 21, 16, 0.34)');
+    topGrad.addColorStop(1, 'rgba(7, 21, 16, 0)');
+    fsCtx.fillStyle = topGrad;
+    fsCtx.fillRect(0, 0, pw, topBandH);
+
+    fsCtx.save();
+    fsCtx.translate(cx, ph * 0.4);
+    fsCtx.scale(1.18, 0.85);
+    const scrimR = Math.min(pw, ph) * 0.58;
+    const cg = fsCtx.createRadialGradient(0, 0, scrimR * 0.08, 0, 0, scrimR);
+    cg.addColorStop(0, 'rgba(6, 20, 15, 0.56)');
+    cg.addColorStop(0.58, 'rgba(8, 24, 19, 0.34)');
+    cg.addColorStop(1, 'rgba(8, 24, 19, 0)');
+    fsCtx.fillStyle = cg;
+    fsCtx.beginPath();
+    fsCtx.arc(0, 0, scrimR, 0, TAU);
+    fsCtx.fill();
+    fsCtx.restore();
+  }
+
+  return { vignettePlate, celebrationHaloPlate, finaleScrimPlate };
+}
+
 function getGlowSprites(): GlowSprites {
   if (!cachedGlowSprites) {
     const emberStops = (coreRgb: string): ReadonlyArray<[number, string]> => [
@@ -1660,6 +1831,7 @@ function getGlowSprites(): GlowSprites {
       [0.45, 'rgba(219, 59, 70, 0.45)'],
       [1, 'rgba(200, 100, 36, 0)'],
     ];
+    const atmo = makeAtmospherePlates();
     cachedGlowSprites = {
       lantern: makeRadialGlowSprite(64, [
         [0, 'rgba(248, 199, 110, 1)'],
@@ -1681,6 +1853,13 @@ function getGlowSprites(): GlowSprites {
         makeRadialGlowSprite(48, emberStops('245, 196, 81')),
         makeRadialGlowSprite(48, emberStops('232, 157, 60')),
       ],
+      snowDab: makeSnowDabSprite(),
+      snowCrystal: makeSnowCrystalSprite(),
+      snowPetalParchment: makeSnowPetalSprite(STORYBOOK_PALETTE.parchment),
+      snowPetalSage: makeSnowPetalSprite(STORYBOOK_PALETTE.sageMist),
+      lightBeam: makeLightBeamSprite(),
+      hearthUnderglow: makeHearthUnderglowSprite(),
+      ...atmo,
     };
   }
   return cachedGlowSprites;
@@ -1839,38 +2018,71 @@ export function drawDiagonalLightBeams(
   intensity = 1,
 ): void {
   if (intensity <= 0.02) return;
+  const { lightBeam } = getGlowSprites();
 
   ctx.save();
   ctx.globalCompositeOperation = 'screen';
   const beamCount = 3;
+  const beamH = h * 0.92;
+  const slantRatio = -(w * 0.24) / Math.max(1, beamH);
   for (let i = 0; i < beamCount; i++) {
     const drift = Math.sin(t * 0.22 + i * 2.1) * w * 0.045;
     const topX = w * (0.24 + i * 0.28) + drift;
-    const slant = w * 0.24;
     const halfW = w * (0.045 + (i % 2) * 0.025);
-    const pulse = (0.55 + 0.45 * Math.sin(t * 0.55 + i * 1.9)) * 0.068 * intensity;
+    const pulse = (0.55 + 0.45 * Math.sin(t * 0.55 + i * 1.9)) * 0.082 * intensity;
 
-    const grad = ctx.createLinearGradient(topX, 0, topX - slant, h * 0.88);
-    grad.addColorStop(0, `rgba(255, 246, 229, ${(pulse * 1.2).toFixed(3)})`);
-    grad.addColorStop(0.5, `rgba(245, 196, 81, ${(pulse * 0.6).toFixed(3)})`);
-    grad.addColorStop(1, 'rgba(201, 221, 212, 0)');
-
-    ctx.fillStyle = grad;
-    ctx.beginPath();
-    ctx.moveTo(topX - halfW * 0.7, 0);
-    ctx.lineTo(topX + halfW * 0.7, 0);
-    ctx.lineTo(topX - slant + halfW * 1.65, h * 0.92);
-    ctx.lineTo(topX - slant - halfW * 1.65, h * 0.92);
-    ctx.closePath();
-    ctx.fill();
+    ctx.save();
+    ctx.globalAlpha = clamp(pulse, 0, 1);
+    ctx.transform(1, 0, slantRatio, 1, topX, 0);
+    ctx.drawImage(lightBeam, -halfW * 1.65, 0, halfW * 3.3, beamH);
+    ctx.restore();
   }
   ctx.restore();
 }
 
+export interface SnowflakeSpec {
+  depth: number;
+  bxNorm: number;
+  phaseY: number;
+  rot0: number;
+  rotSpeed: number;
+  flipSpeed: number;
+  variant: 0 | 1 | 2;
+  isParchment: boolean;
+}
+
+const snowflakeSpecCache = new Map<string, readonly SnowflakeSpec[]>();
+
+export function getSnowflakeSpecs(count: number, seed: number): readonly SnowflakeSpec[] {
+  const key = `${count}:${seed}`;
+  let specs = snowflakeSpecCache.get(key);
+  if (specs) return specs;
+  const rng = mulberry32(seed);
+  const list: SnowflakeSpec[] = new Array(count);
+  for (let i = 0; i < count; i++) {
+    list[i] = {
+      depth: 0.35 + rng() * 0.85,
+      bxNorm: rng(),
+      phaseY: rng(),
+      rot0: rng() * TAU,
+      rotSpeed: (rng() - 0.5) * 1.6,
+      flipSpeed: 1.8 + rng() * 1.6,
+      variant: (i % 3) as 0 | 1 | 2,
+      isParchment: i % 5 === 0,
+    };
+  }
+  if (snowflakeSpecCache.size >= 12) {
+    const firstKey = snowflakeSpecCache.keys().next().value;
+    if (firstKey !== undefined) snowflakeSpecCache.delete(firstKey);
+  }
+  snowflakeSpecCache.set(key, list);
+  return list;
+}
+
 /**
  * Multi-depth painterly snowflakes drifting along smooth wind curves.
- * Uses hand-painted irregular snow dabs, tapered 6-arm storybook crystals,
- * and tumbling parchment-tinted snow petals (NOT generic circle snow!).
+ * Uses pre-baked hand-painted irregular snow dabs, tapered 6-arm storybook crystals,
+ * and tumbling parchment-tinted snow petals (zero per-frame PRNG/path allocation).
  */
 export function drawPaintedSnowflakes(
   ctx: CanvasRenderingContext2D,
@@ -1884,91 +2096,90 @@ export function drawPaintedSnowflakes(
 ): void {
   if (count <= 0 || opacity <= 0.02) return;
 
-  const rng = mulberry32(seed);
+  const specs = getSnowflakeSpecs(count, seed);
+  const { snowDab, snowCrystal, snowPetalParchment, snowPetalSage } = getGlowSprites();
+  const sizeScale = clamp(Math.min(w, h) / 760, 0.55, 1.15);
+  const hScale = h / 720;
+  const wrapW = w + 90;
   ctx.save();
-  ctx.lineCap = 'round';
 
-  for (let i = 0; i < count; i++) {
-    const depth = 0.35 + rng() * 0.85; // parallax layer: far tiny -> near bold
-    const bx = rng() * (w + 140) - 70;
-    const phaseY = rng();
-    const speedY = lerp(16, 44, depth) * (h / 720);
+  for (let i = 0; i < specs.length; i++) {
+    const sp = specs[i];
+    const depth = sp.depth;
+    const bx = sp.bxNorm * (w + 140) - 70;
+    const speedY = lerp(16, 44, depth) * hScale;
     const life = (h + 80) / Math.max(8, speedY);
-    const q = ((t / life + phaseY) % 1 + 1) % 1;
+    const q = ((t / life + sp.phaseY) % 1 + 1) % 1;
     const y = lerp(-36, h + 36, q);
 
     const windDrift =
       t * 14 * depth * windStrength +
       Math.sin(t * (0.75 + depth * 0.45) + i * 1.9) * (20 + 24 * depth) +
       noise2D(i * 0.7, t * 0.25) * 18 * depth;
-    const x = (((bx + windDrift) % (w + 90)) + (w + 90)) % (w + 90) - 45;
+    const x = (((bx + windDrift) % wrapW) + wrapW) % wrapW - 45;
 
-    const rot = rng() * TAU + t * (rng() - 0.5) * 1.6;
-    const flip = Math.cos(t * (1.8 + rng() * 1.6) + i);
-    const size = lerp(2.2, 6.4, depth) * clamp(Math.min(w, h) / 760, 0.55, 1.15);
+    const rot = sp.rot0 + t * sp.rotSpeed;
+    const flip = Math.cos(t * sp.flipSpeed + i);
+    const size = lerp(2.2, 6.4, depth) * sizeScale;
     const edgeFade = Math.min(1, q * 8) * Math.min(1, (1 - q) * 8);
     const alpha = lerp(0.28, 0.78, depth) * edgeFade * opacity;
-    const variant = i % 3;
-
     if (alpha <= 0.02) continue;
+
+    // Sprites are baked at radius 10 inside a 28x28 canvas
+    const drawHalf = size * 1.4;
+    let sprite: HTMLCanvasElement;
+    let scaleY = 1;
+    if (sp.variant === 0) {
+      sprite = snowDab;
+      scaleY = 0.55 + Math.abs(flip) * 0.45;
+    } else if (sp.variant === 1 && depth > 0.55) {
+      sprite = snowCrystal;
+    } else {
+      sprite = sp.isParchment ? snowPetalParchment : snowPetalSage;
+      scaleY = Math.max(0.25, Math.abs(flip));
+    }
 
     ctx.save();
     ctx.translate(x, y);
     ctx.rotate(rot);
+    if (scaleY !== 1) ctx.scale(1, scaleY);
     ctx.globalAlpha = alpha;
-
-    if (variant === 0) {
-      // Painterly gouache snow dab (soft organic petal + warm sage rim)
-      ctx.scale(1, 0.55 + Math.abs(flip) * 0.45);
-      ctx.fillStyle = STORYBOOK_PALETTE.snowMoon;
-      ctx.beginPath();
-      ctx.moveTo(-size, 0);
-      ctx.quadraticCurveTo(-size * 0.35, -size * 0.85, size * 0.45, -size * 0.55);
-      ctx.quadraticCurveTo(size * 1.05, 0, size * 0.3, size * 0.78);
-      ctx.quadraticCurveTo(-size * 0.65, size * 0.7, -size, 0);
-      ctx.closePath();
-      ctx.fill();
-      ctx.strokeStyle = STORYBOOK_PALETTE.sageMist;
-      ctx.lineWidth = 0.75;
-      ctx.stroke();
-    } else if (variant === 1 && depth > 0.55) {
-      // Hand-painted 6-arm storybook winter crystal star
-      ctx.strokeStyle = STORYBOOK_PALETTE.parchment;
-      ctx.lineWidth = Math.max(0.8, size * 0.19);
-      ctx.beginPath();
-      for (let arm = 0; arm < 3; arm++) {
-        const a = (arm * Math.PI) / 3;
-        const dx = Math.cos(a) * size * 1.05;
-        const dy = Math.sin(a) * size * 1.05;
-        ctx.moveTo(-dx, -dy);
-        ctx.lineTo(dx, dy);
-      }
-      ctx.stroke();
-      ctx.fillStyle = STORYBOOK_PALETTE.goldSpecular;
-      ctx.beginPath();
-      ctx.arc(0, 0, size * 0.24, 0, TAU);
-      ctx.fill();
-    } else {
-      // Tumbling elongated snow-petal brush stroke
-      ctx.scale(1, Math.max(0.25, Math.abs(flip)));
-      ctx.fillStyle = i % 5 === 0 ? STORYBOOK_PALETTE.parchment : STORYBOOK_PALETTE.sageMist;
-      ctx.beginPath();
-      ctx.moveTo(-size * 1.1, 0);
-      ctx.quadraticCurveTo(0, -size * 0.62, size * 1.1, 0);
-      ctx.quadraticCurveTo(0, size * 0.52, -size * 1.1, 0);
-      ctx.closePath();
-      ctx.fill();
-    }
-
+    ctx.drawImage(sprite, -drawHalf, -drawHalf, drawHalf * 2, drawHalf * 2);
     ctx.restore();
   }
 
   ctx.restore();
 }
 
+export interface CornerRect {
+  x: number;
+  y: number;
+  w: number;
+  h: number;
+}
+
+/**
+ * Returns the 4 corner bounding rects enclosing the Gothic-Klimt filigree flourishes,
+ * avoiding full-frame clear/gradient/mask overdraw during gold-leaf sweeps.
+ */
+export function getFiligreeCornerRects(w: number, h: number): CornerRect[] {
+  const minDim = Math.min(w, h);
+  const pad = Math.max(8, Math.round(minDim * 0.022));
+  const span = Math.round(clamp(minDim * 0.22, 32, 185));
+  const boxW = Math.min(Math.floor(w * 0.48), pad + span + 14);
+  const boxH = Math.min(Math.floor(h * 0.48), pad + span + 14);
+  return [
+    { x: 0, y: 0, w: boxW, h: boxH },
+    { x: w - boxW, y: 0, w: boxW, h: boxH },
+    { x: 0, y: h - boxH, w: boxW, h: boxH },
+    { x: w - boxW, y: h - boxH, w: boxW, h: boxH },
+  ];
+}
+
 /**
  * Traveling diagonal specular gleam masked exclusively onto the gold-leaf filigree
  * (modeled directly on `05_gothic.js` `goldSweep` with uniform sweep velocity).
+ * Confines offscreen masking & additive blitting strictly to the 4 corner filigree boxes.
  */
 export function drawGoldLeafSweep(
   ctx: CanvasRenderingContext2D,
@@ -1995,9 +2206,6 @@ export function drawGoldLeafSweep(
     const xc = lerp(-w * 0.28, w * 1.32, p);
     const halfBand = Math.max(80, w * 0.16);
 
-    sg.globalCompositeOperation = 'source-over';
-    sg.clearRect(0, 0, w, h);
-
     const grad = sg.createLinearGradient(
       xc - halfBand,
       h * 0.5 - halfBand * kSlant,
@@ -2010,18 +2218,28 @@ export function drawGoldLeafSweep(
     grad.addColorStop(0.72, 'rgba(255, 236, 170, 0.34)');
     grad.addColorStop(1, 'rgba(255, 240, 190, 0)');
 
-    sg.fillStyle = grad;
-    sg.fillRect(0, 0, w, h);
-
-    // Mask specular gleam strictly to the gold-leaf filigree pixels
-    sg.globalCompositeOperation = 'destination-in';
-    sg.drawImage(filigreeCanvas, 0, 0, w, h);
-    sg.globalCompositeOperation = 'source-over';
-
+    const corners = getFiligreeCornerRects(w, h);
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     ctx.globalAlpha = clamp(0.82 * intensity, 0, 1);
-    ctx.drawImage(scratchCanvas, 0, 0);
+
+    for (let ci = 0; ci < corners.length; ci++) {
+      const r = corners[ci];
+      // Skip corners completely outside the diagonal sweep band
+      const uMin = r.x + kSlant * (r.y - h * 0.5);
+      const uMax = r.x + r.w + kSlant * (r.y + r.h - h * 0.5);
+      if (xc + halfBand < uMin - 4 || xc - halfBand > uMax + 4) continue;
+
+      sg.globalCompositeOperation = 'source-over';
+      sg.clearRect(r.x, r.y, r.w, r.h);
+      sg.fillStyle = grad;
+      sg.fillRect(r.x, r.y, r.w, r.h);
+      sg.globalCompositeOperation = 'destination-in';
+      sg.drawImage(filigreeCanvas, r.x, r.y, r.w, r.h, r.x, r.y, r.w, r.h);
+      sg.globalCompositeOperation = 'source-over';
+
+      ctx.drawImage(scratchCanvas, r.x, r.y, r.w, r.h, r.x, r.y, r.w, r.h);
+    }
     ctx.restore();
 
     // Spark four-point star glints as the diagonal wave crosses each corner jewel
@@ -2055,6 +2273,41 @@ export function drawGoldLeafSweep(
 
 export type GoldMoteMode = 'ambient' | 'celebration' | 'storm';
 
+export interface GoldMoteSpec {
+  bxNorm: number;
+  byNorm: number;
+  baseSize: number;
+  ph: number;
+  speed: number;
+  orbitFrac: number;
+}
+
+const goldMoteSpecCache = new Map<string, readonly GoldMoteSpec[]>();
+
+export function getGoldMoteSpecs(count: number, mode: GoldMoteMode): readonly GoldMoteSpec[] {
+  const key = `${count}:${mode}`;
+  let specs = goldMoteSpecCache.get(key);
+  if (specs) return specs;
+  const rng = mulberry32(mode === 'storm' ? 911 : mode === 'celebration' ? 507 : 313);
+  const list: GoldMoteSpec[] = new Array(count);
+  for (let i = 0; i < count; i++) {
+    list[i] = {
+      bxNorm: rng(),
+      byNorm: rng(),
+      baseSize: 2.4 + rng() * (mode === 'storm' ? 5.6 : 4.0),
+      ph: rng() * TAU,
+      speed: mode === 'storm' ? 38 + rng() * 44 : mode === 'celebration' ? 28 + rng() * 32 : 14 + rng() * 18,
+      orbitFrac: rng(),
+    };
+  }
+  if (goldMoteSpecCache.size >= 12) {
+    const firstKey = goldMoteSpecCache.keys().next().value;
+    if (firstKey !== undefined) goldMoteSpecCache.delete(firstKey);
+  }
+  goldMoteSpecCache.set(key, list);
+  return list;
+}
+
 /**
  * Drifting gold-leaf flakes & twinkling four-point gold dust (`18_klimt`).
  */
@@ -2070,24 +2323,23 @@ export function drawGoldLeafMotes(
 ): void {
   if (count <= 0 || intensity <= 0.02) return;
 
-  const rng = mulberry32(mode === 'storm' ? 911 : mode === 'celebration' ? 507 : 313);
+  const specs = getGoldMoteSpecs(count, mode);
   ctx.save();
 
-  for (let i = 0; i < count; i++) {
-    const bx = rng() * w;
-    const by = rng() * h;
-    const baseSize = 2.4 + rng() * (mode === 'storm' ? 5.6 : 4.0);
-    const ph = rng() * TAU;
-    const speed = mode === 'storm' ? 38 + rng() * 44 : mode === 'celebration' ? 28 + rng() * 32 : 14 + rng() * 18;
-    const orbitFrac = rng();
+  for (let i = 0; i < specs.length; i++) {
+    const m = specs[i];
+    const bx = m.bxNorm * w;
+    const by = m.byNorm * h;
+    const baseSize = m.baseSize;
+    const ph = m.ph;
 
     let x = bx + Math.sin(t * 0.85 + ph) * (mode === 'storm' ? 42 : 20);
-    let y = (((by - t * speed) % (h + 40)) + (h + 40)) % (h + 40) - 20;
+    let y = (((by - t * m.speed) % (h + 40)) + (h + 40)) % (h + 40) - 20;
 
     // In Van Gogh finale storm mode, orbit gently around the nearest vortex!
     if (mode === 'storm' && vortices && vortices.length > 0) {
       const v = vortices[i % vortices.length];
-      const orbitR = v.r * (0.28 + orbitFrac * 1.15);
+      const orbitR = v.r * (0.28 + m.orbitFrac * 1.15);
       const orbitA = ph + t * (0.35 + (i % 5) * 0.09) * v.dir;
       x = lerp(x, v.x + Math.cos(orbitA) * orbitR, 0.55);
       y = lerp(y, v.y + Math.sin(orbitA) * orbitR * 0.78, 0.55);
@@ -2133,6 +2385,38 @@ export function drawGoldLeafMotes(
   ctx.restore();
 }
 
+export interface HearthEmberSpec {
+  bxNorm: number;
+  ph: number;
+  speed: number;
+  swaySpeed: number;
+  baseR: number;
+}
+
+const hearthEmberSpecCache = new Map<number, readonly HearthEmberSpec[]>();
+
+export function getHearthEmberSpecs(count: number): readonly HearthEmberSpec[] {
+  let specs = hearthEmberSpecCache.get(count);
+  if (specs) return specs;
+  const rng = mulberry32(887);
+  const list: HearthEmberSpec[] = new Array(count);
+  for (let i = 0; i < count; i++) {
+    list[i] = {
+      bxNorm: rng(),
+      ph: rng(),
+      speed: 78 + rng() * 110,
+      swaySpeed: 2.6 + rng() * 2,
+      baseR: 1.6 + rng() * 3.1,
+    };
+  }
+  if (hearthEmberSpecCache.size >= 8) {
+    const firstKey = hearthEmberSpecCache.keys().next().value;
+    if (firstKey !== undefined) hearthEmberSpecCache.delete(firstKey);
+  }
+  hearthEmberSpecCache.set(count, list);
+  return list;
+}
+
 /**
  * Warm rising hearth embers for `QUESTION_ACTIVE` urgent final 5 seconds.
  */
@@ -2145,33 +2429,28 @@ export function drawRisingHearthEmbers(
   intensity: number,
 ): void {
   if (count <= 0 || intensity <= 0.02) return;
-  const { embers } = getGlowSprites();
+  const { embers, hearthUnderglow } = getGlowSprites();
+  const specs = getHearthEmberSpecs(count);
 
-  const rng = mulberry32(887);
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
 
-  // Subtle warm hearth underglow along bottom edge
+  // Subtle warm hearth underglow along bottom edge (pre-baked sprite, 0 gradient allocs)
   const glowH = h * 0.32;
-  const under = ctx.createLinearGradient(0, h, 0, h - glowH);
-  under.addColorStop(0, `rgba(200, 100, 36, ${(0.34 * intensity).toFixed(3)})`);
-  under.addColorStop(0.5, `rgba(232, 157, 60, ${(0.14 * intensity).toFixed(3)})`);
-  under.addColorStop(1, 'rgba(232, 157, 60, 0)');
-  ctx.fillStyle = under;
-  ctx.fillRect(0, h - glowH, w, glowH);
+  ctx.globalAlpha = clamp(intensity, 0, 1);
+  ctx.drawImage(hearthUnderglow, 0, h - glowH, w, glowH);
 
-  for (let i = 0; i < count; i++) {
-    const bx = rng() * w;
-    const ph = rng();
-    const speed = 78 + rng() * 110;
-    const life = (h * 0.78) / speed;
-    const q = ((t / life + ph) % 1 + 1) % 1;
+  for (let i = 0; i < specs.length; i++) {
+    const em = specs[i];
+    const bx = em.bxNorm * w;
+    const life = (h * 0.78) / em.speed;
+    const q = ((t / life + em.ph) % 1 + 1) % 1;
     const y = lerp(h + 18, h * 0.18, q);
     const x =
       bx +
-      Math.sin(t * (2.6 + rng() * 2) + i * 2.3) * (18 + 34 * q) +
+      Math.sin(t * em.swaySpeed + i * 2.3) * (18 + 34 * q) +
       noise2D(i * 1.1, t * 0.9) * 24;
-    const r = (1.6 + rng() * 3.1) * (1 - q * 0.45);
+    const r = em.baseR * (1 - q * 0.45);
     const alpha = Math.sin(q * Math.PI) * intensity * (0.65 + 0.35 * Math.sin(t * 14 + i));
     if (alpha <= 0.03) continue;
 
@@ -2254,11 +2533,8 @@ export function drawImpastoLiveOverlay(
 }
 
 /**
- * Phase-reactive contrast framing:
- * - Soft dark spruce vignette + center readability veil for `QUESTION_ACTIVE`
- * - Warm golden illuminated celebration halo wash for `QUESTION_REVEAL` / `LEADERBOARD`
- * - Deep velvet spruce top-center stage scrim for `FINALE_*` so white/gold headings pop
- *   while Van Gogh impasto swirls remain lush around the frame
+ * Phase-reactive contrast framing using pre-baked low-res atmosphere plates
+ * (zero per-frame radial/linear gradient allocations; identical smooth shading).
  */
 export function drawPhaseAtmosphere(
   ctx: CanvasRenderingContext2D,
@@ -2269,46 +2545,22 @@ export function drawPhaseAtmosphere(
   celebrationHalo: number,
   finaleScrim = 0,
 ): void {
-  const cx = w * 0.5;
-  const cy = h * 0.48;
-  const maxR = Math.hypot(w, h) * 0.62;
+  const { vignettePlate, celebrationHaloPlate, finaleScrimPlate } = getGlowSprites();
 
   // Center readability softening during active quiz questions & finale
   if (dimAmount > 0.01) {
     ctx.save();
-    ctx.fillStyle = `rgba(8, 24, 19, ${(dimAmount * 0.5).toFixed(3)})`;
+    ctx.fillStyle = '#081813';
+    ctx.globalAlpha = clamp(dimAmount * 0.5, 0, 1);
     ctx.fillRect(0, 0, w, h);
     ctx.restore();
   }
 
   // Dedicated spruce-night center & top-stage readability scrim during FINALE_*
-  // Preserves vibrant Van Gogh impasto & star halos along outer flanks while giving
-  // crisp high-contrast backing behind floating white/gold finale typography.
   if (finaleScrim > 0.01) {
     ctx.save();
-
-    // Soft top-edge header veil behind "Grote Kerstfinale" / Awards headings
-    const topBandH = h * 0.46;
-    const topGrad = ctx.createLinearGradient(0, 0, 0, topBandH);
-    topGrad.addColorStop(0, `rgba(6, 19, 15, ${(0.62 * finaleScrim).toFixed(3)})`);
-    topGrad.addColorStop(0.55, `rgba(7, 21, 16, ${(0.34 * finaleScrim).toFixed(3)})`);
-    topGrad.addColorStop(1, 'rgba(7, 21, 16, 0)');
-    ctx.fillStyle = topGrad;
-    ctx.fillRect(0, 0, w, topBandH);
-
-    // Elliptical spruce canopy scrim over center stage (leaves flanking swirls luminous)
-    ctx.translate(cx, h * 0.4);
-    ctx.scale(1.18, 0.85);
-    const scrimR = Math.min(w, h) * 0.58;
-    const cg = ctx.createRadialGradient(0, 0, scrimR * 0.08, 0, 0, scrimR);
-    cg.addColorStop(0, `rgba(6, 20, 15, ${(0.56 * finaleScrim).toFixed(3)})`);
-    cg.addColorStop(0.58, `rgba(8, 24, 19, ${(0.34 * finaleScrim).toFixed(3)})`);
-    cg.addColorStop(1, 'rgba(8, 24, 19, 0)');
-    ctx.fillStyle = cg;
-    ctx.beginPath();
-    ctx.arc(0, 0, scrimR, 0, TAU);
-    ctx.fill();
-
+    ctx.globalAlpha = clamp(finaleScrim, 0, 1);
+    ctx.drawImage(finaleScrimPlate, 0, 0, w, h);
     ctx.restore();
   }
 
@@ -2316,24 +2568,16 @@ export function drawPhaseAtmosphere(
   if (celebrationHalo > 0.01) {
     ctx.save();
     ctx.globalCompositeOperation = 'screen';
-    const hg = ctx.createRadialGradient(cx, cy * 0.9, maxR * 0.05, cx, cy, maxR * 0.95);
-    hg.addColorStop(0, `rgba(255, 244, 201, ${(0.18 * celebrationHalo).toFixed(3)})`);
-    hg.addColorStop(0.45, `rgba(245, 196, 81, ${(0.14 * celebrationHalo).toFixed(3)})`);
-    hg.addColorStop(1, 'rgba(232, 157, 60, 0)');
-    ctx.fillStyle = hg;
-    ctx.fillRect(0, 0, w, h);
+    ctx.globalAlpha = clamp(celebrationHalo, 0, 1);
+    ctx.drawImage(celebrationHaloPlate, 0, 0, w, h);
     ctx.restore();
   }
 
   // Outer storybook dark-spruce vignette
   if (vignetteStrength > 0.01) {
     ctx.save();
-    const vg = ctx.createRadialGradient(cx, cy, maxR * 0.34, cx, cy, maxR);
-    vg.addColorStop(0, 'rgba(8, 24, 19, 0)');
-    vg.addColorStop(0.68, `rgba(8, 24, 19, ${(0.22 * vignetteStrength).toFixed(3)})`);
-    vg.addColorStop(1, `rgba(5, 16, 12, ${(0.68 * vignetteStrength).toFixed(3)})`);
-    ctx.fillStyle = vg;
-    ctx.fillRect(0, 0, w, h);
+    ctx.globalAlpha = clamp(vignetteStrength, 0, 1);
+    ctx.drawImage(vignettePlate, 0, 0, w, h);
     ctx.restore();
   }
 }

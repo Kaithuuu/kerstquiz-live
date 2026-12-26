@@ -296,6 +296,8 @@ export function HuashuTransitionOverlay({
     rafId = window.requestAnimationFrame(frame);
     return () => {
       window.cancelAnimationFrame(rafId);
+      canvas.width = 0;
+      canvas.height = 0;
     };
   }, [activeTransition, enabled]);
 

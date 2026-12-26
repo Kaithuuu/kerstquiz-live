@@ -71,6 +71,7 @@ function setup(o) {
     }
   }
   const v = { C, arcs, g };
+  if (cache.size >= 16) cache.delete(cache.keys().next().value);
   cache.set(key, v);
   return v;
 }

@@ -32,7 +32,7 @@ export function RetroGrid({
     >
       <div className="absolute inset-0 [transform:rotateX(var(--grid-angle))]">
         <div
-          className="animate-grid-scroll [height:300vh] [inset:0%_0px] [margin-left:-50%] [transform-origin:100%_0_0] [width:600vw]"
+          className="animate-grid-scroll [height:200vh] [inset:0%_0px] [margin-left:-70%] [transform-origin:50%_0_0] [width:240vw]"
           style={{
             backgroundRepeat: 'repeat',
             backgroundSize: `${cellSize}px ${cellSize}px`,

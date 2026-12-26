@@ -1,9 +1,10 @@
-import type { CSSProperties } from 'react';
+import { memo, type CSSProperties } from 'react';
 import { useOptionalTheme } from '../../theme';
 
 interface FairyLightsHeaderProps {
   urgent?: boolean;
   rerollActive?: boolean;
+  enabled?: boolean;
   className?: string;
 }
 
@@ -34,12 +35,14 @@ const REROLL_PALETTE = [
   { color: '#22D3EE', glow: 'rgba(34, 211, 238, 0.90)' },
 ];
 
-export function FairyLightsHeader({
+export const FairyLightsHeader = memo(function FairyLightsHeader({
   urgent = false,
   rerollActive = false,
+  enabled = true,
   className = '',
 }: FairyLightsHeaderProps) {
   const themeCtx = useOptionalTheme();
+  if (!enabled) return null;
   const themeId = themeCtx?.themeId ?? 'christmas';
   const isLightMode = themeCtx?.isLightMode ?? false;
 
@@ -301,4 +304,4 @@ export function FairyLightsHeader({
       </div>
     </div>
   );
-}
+});

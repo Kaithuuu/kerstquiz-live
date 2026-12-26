@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { memo, useEffect, useRef, useState } from 'react';
 import {
   Check,
   ChevronDown,
@@ -11,7 +11,6 @@ import {
 } from 'lucide-react';
 import type {
   AppleColorMode,
-  HostGameState,
   QuizThemeId,
 } from '@shared/types';
 import { socket } from '../../socket';
@@ -26,7 +25,9 @@ import { HuashuPreviewCanvas } from '../../vfx/huashu';
 import { PixelFxShowcase } from '../../vfx/pixelfx';
 
 interface ThemeSelectorBannerProps {
-  hostState: HostGameState;
+  isLobby: boolean;
+  activeTheme: QuizThemeId;
+  appleColorMode: AppleColorMode;
   onNotify?: (message: string, level?: 'info' | 'success' | 'error') => void;
 }
 
@@ -293,8 +294,10 @@ function ThemeLiveThumbnail({
   return <AppleStudioPreviewTile mode={appleColorMode} />;
 }
 
-export function ThemeSelectorBanner({
-  hostState,
+export const ThemeSelectorBanner = memo(function ThemeSelectorBanner({
+  isLobby,
+  activeTheme: serverActiveTheme,
+  appleColorMode: serverAppleColorMode,
   onNotify,
 }: ThemeSelectorBannerProps) {
   const {
@@ -305,7 +308,6 @@ export function ThemeSelectorBanner({
     syncFromServerState,
   } = useTheme();
 
-  const isLobby = hostState.phase === 'LOBBY';
   const [expanded, setExpanded] = useState<boolean>(isLobby);
   const [pendingKey, setPendingKey] = useState<string | null>(null);
   const prevIsLobbyRef = useRef<boolean>(isLobby);
@@ -328,8 +330,8 @@ export function ThemeSelectorBanner({
     nextAppleMode: AppleColorMode = activeAppleMode
   ) => {
     const requestKey = `${nextTheme}:${nextAppleMode}`;
-    const prevTheme = hostState.activeTheme;
-    const prevAppleMode = hostState.appleColorMode;
+    const prevTheme = serverActiveTheme;
+    const prevAppleMode = serverAppleColorMode;
 
     // Immediate optimistic local feedback so Host Studio accent & card selection react with 0ms delay
     setThemeLocal(nextTheme, nextAppleMode);
@@ -723,6 +725,6 @@ export function ThemeSelectorBanner({
       )}
     </section>
   );
-}
+});
 
 export default ThemeSelectorBanner;

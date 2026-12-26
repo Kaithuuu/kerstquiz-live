@@ -38,6 +38,43 @@ function beamBoost(x, y) {
   return clamp(e, 0.22, 1.0);
 }
 
+const moteSpecCache = new Map();
+function getMoteSpecs(S, count) {
+  const key = `${S}:${count}`;
+  let specs = moteSpecCache.get(key);
+  if (specs) return specs;
+  specs = new Array(count);
+  for (let i = 0; i < count; i++) {
+    const R = (k) => rand(S, i + 50, k);
+    const perimeter = R(1) < 0.74;
+    let bx, by;
+    if (perimeter) {
+      const side = R(2) < 0.5 ? -1 : 1;
+      bx = side * (72 + R(3) * 78);
+      by = -160 + R(4) * 150;
+    } else {
+      bx = (R(3) * 2 - 1) * 138;
+      by = -160 + R(4) * 58;
+    }
+    specs[i] = {
+      bx,
+      by,
+      n1: 1 + Math.floor(R(5) * 2),
+      n2: 1 + Math.floor(R(6) * 2),
+      ampX: 5 + R(7) * 9,
+      ampY: 4 + R(8) * 7,
+      ph1: R(9) * TAU,
+      ph2: R(10) * TAU,
+      bMul: 1 + (i % 2),
+      bPh: R(11) * TAU,
+      isChalkFlake: R(12) < 0.32,
+    };
+  }
+  if (moteSpecCache.size >= 16) moteSpecCache.delete(moteSpecCache.keys().next().value);
+  moteSpecCache.set(key, specs);
+  return specs;
+}
+
 export function draw(p, t, o) {
   const C = fit(o.palette, 7);
   const S = o.seed;
@@ -57,40 +94,24 @@ export function draw(p, t, o) {
   }
 
   // Lazy drifting chalk-dust motes on seamless periodic Lissajous orbits
-  const count = Math.round(48 * dens);
-  for (let i = 0; i < count; i++) {
-    const R = (k) => rand(S, i + 50, k);
-    // Bias motes strongly toward left/right margins & upper rafters so center question stays crystal-clear
-    const perimeter = R(1) < 0.74;
-    let bx, by;
-    if (perimeter) {
-      const side = R(2) < 0.5 ? -1 : 1;
-      bx = side * (72 + R(3) * 78);
-      by = -160 + R(4) * 150;
-    } else {
-      bx = (R(3) * 2 - 1) * 138;
-      by = -160 + R(4) * 58;
-    }
-
-    const n1 = 1 + Math.floor(R(5) * 2);
-    const n2 = 1 + Math.floor(R(6) * 2);
-    const ampX = 5 + R(7) * 9;
-    const ampY = 4 + R(8) * 7;
-    const x = bx + Math.sin(ph * n1 + R(9) * TAU) * ampX;
-    const y = by + Math.cos(ph * n2 + R(10) * TAU) * ampY;
+  const specs = getMoteSpecs(S, Math.round(48 * dens));
+  const midFlake = mix(C[4], C[5], 0.5);
+  for (let i = 0; i < specs.length; i++) {
+    const m = specs[i];
+    const x = m.bx + Math.sin(ph * m.n1 + m.ph1) * m.ampX;
+    const y = m.by + Math.cos(ph * m.n2 + m.ph2) * m.ampY;
     if (x < -154 || x > 154 || y < -166 || y > 2) continue;
 
     const lit = beamBoost(x, y);
-    const breath = 0.42 + 0.58 * Math.sin(ph * (1 + (i % 2)) + R(11) * TAU);
+    const breath = 0.42 + 0.58 * Math.sin(ph * m.bMul + m.bPh);
     const vis = lit * (0.3 + 0.65 * breath);
     if (vis < 0.16) continue;
 
-    const isChalkFlake = R(12) < 0.32;
     const col = vis > 0.78 ? WHITE : vis > 0.54 ? C[5] : vis > 0.36 ? C[4] : C[3];
 
-    if (isChalkFlake && vis > 0.52) {
+    if (m.isChalkFlake && vis > 0.52) {
       p.px(x, y, col);
-      p.dot(x + 1, y, mix(C[4], C[5], 0.5), vis * 0.62);
+      p.dot(x + 1, y, midFlake, vis * 0.62);
       if (vis > 0.82) {
         p.dot(x - 1, y, C[4], 0.5);
         p.dot(x + 1, y, C[4], 0.5);

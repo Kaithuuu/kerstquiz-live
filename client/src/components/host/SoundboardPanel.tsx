@@ -1,4 +1,4 @@
-import { useId, useMemo, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import {
   AudioLines,
   CheckCircle2,
@@ -65,7 +65,16 @@ export function SoundboardPanel({
   >(null);
   const [savingAudio, setSavingAudio] = useState(false);
   const [lastTriggeredSfx, setLastTriggeredSfx] = useState<string | null>(null);
+  const lastSfxTimerRef = useRef<number | null>(null);
   const volumeSliderId = useId();
+
+  useEffect(() => {
+    return () => {
+      if (lastSfxTimerRef.current !== null) {
+        window.clearTimeout(lastSfxTimerRef.current);
+      }
+    };
+  }, []);
 
   const activeThemeId = hostState.activeTheme ?? themeId;
   const customAudioMap: CustomAudioMap = useMemo(
@@ -331,7 +340,11 @@ export function SoundboardPanel({
                 onClick={() => {
                   setLastTriggeredSfx(btn.id);
                   sendAudioCommand({ type: 'sfx', sfxId: btn.id });
-                  window.setTimeout(() => {
+                  if (lastSfxTimerRef.current !== null) {
+                    window.clearTimeout(lastSfxTimerRef.current);
+                  }
+                  lastSfxTimerRef.current = window.setTimeout(() => {
+                    lastSfxTimerRef.current = null;
                     setLastTriggeredSfx((prev) => (prev === btn.id ? null : prev));
                   }, 900);
                 }}

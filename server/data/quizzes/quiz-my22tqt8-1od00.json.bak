@@ -1,0 +1,1938 @@
+{
+  "id": "quiz-my22tqt8-1od00",
+  "title": "FamilieQuiz-2026",
+  "description": "Geïmporteerd via Excel/PDF Import Wizard",
+  "createdAt": "2026-12-24T21:31:28.892Z",
+  "updatedAt": "2026-12-24T22:16:27.127Z",
+  "settings": {
+    "defaultRerolls": 5,
+    "leaderboardInterval": 5,
+    "speedBonusEnabled": true,
+    "wordCloudBonusPoints": 250,
+    "powerUpsEnabled": true,
+    "powerUpDraftMode": "draft_3",
+    "theme": "christmas"
+  },
+  "rounds": [
+    {
+      "id": "round-1",
+      "title": "Ronde 1: De Aftrap ",
+      "questions": [
+        {
+          "id": "imp-c0099c78",
+          "type": "word_cloud",
+          "prompt": "Welk één woord omschrijft ons samengestelde gezin het allerbest?",
+          "category": " IJsbreker",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Slokken",
+          "timeLimitSec": 30,
+          "basePoints": 250,
+          "explanation": "Opwarmertje! Iedereen krijgt 250 punten. Proost op Agnes & Francis!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: GIF van een gezellige, licht chaotische familiediner-scène (bijv. Modern Family)]"
+          }
+        },
+        {
+          "id": "imp-73befabe",
+          "type": "player_ranking",
+          "prompt": "Gokken maar! Wie eindigen er vanavond in de Top 3 van deze quiz?",
+          "category": " Voorspelling",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Slokken",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "explanation": "Zet je ego maar vast op scherp — straks kijken we wie zichzelf overschat heeft.",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Meme GIF \"Let the games begin\" of een glazen bol]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-b56d44c8",
+          "type": "true_false",
+          "prompt": "Paarden kunnen lichamelijk gezien niet overgeven.",
+          "category": " Paarden & Natuur",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Slokken",
+          "timeLimitSec": 20,
+          "basePoints": 1000,
+          "explanation": "Waar! Door een supersterke sluitspier bij de maag kunnen Coco, Sam en Prins fysiek niet braken.",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Foto van een verbaasd kijkend paard close-up]"
+          },
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ]
+        },
+        {
+          "id": "imp-7b0841cd",
+          "type": "multiple_choice",
+          "prompt": "In welk jaar werd Sparta Rotterdam (oudste profclub van NL) opgericht?",
+          "category": "⚽ Voetbal & Sparta",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Slokken",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Op 1 april 1888! Ajax (1900) en Feyenoord (1908) kwamen pas jaren later kijken. Dion & Agnes scoren!",
+          "media": {
+            "imageUrl": "https://flagcdn.com/w640/nl.png"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "1888"
+            },
+            {
+              "id": "b",
+              "text": "1899"
+            },
+            {
+              "id": "c",
+              "text": "1900"
+            },
+            {
+              "id": "d",
+              "text": "1908"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "imp-8ecc32b6",
+          "type": "slider",
+          "prompt": "In welk jaar werd de allereerste sms ooit verstuurd (tekst: \"Merry Christmas\")?",
+          "category": " Tech & Kerst",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Slokken",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Op 3 december 1992 stuurde ingenieur Neil Papworth \"Merry Christmas\" via het Vodafone-netwerk.",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Foto van een oeroude baksteen-mobiel of Nokia 3310]"
+          },
+          "sliderConfig": {
+            "min": 1980,
+            "max": 2005,
+            "step": 1,
+            "correctValue": 1992,
+            "tolerance": 2
+          }
+        },
+        {
+          "id": "imp-d542b750",
+          "type": "player_vote",
+          "prompt": "Wie is binnen 20 minuten na thuiskomen al zijn telefoon of sleutels kwijt?",
+          "category": " Familie-Roast",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Slokken",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "De meerderheid beslist! De \"winnaar\" neemt maar een extra slok om het geheugen te smeren.",
+          "media": {
+            "imageUrl": "[BEELD-TIP: John Travolta Confused meme GIF (Pulp Fiction)]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-7a181061",
+          "type": "multi_select",
+          "prompt": "Wat is de meest gesproken taal ter wereld?",
+          "category": " Familie-Check",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Slokken",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Coco en Sam (van Jack) en Prins (van Francis). Wie \"Frikandel\" aanklikte mag direct de stal uitmesten!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Eigen foto van Coco, Sam en/of Prins op stal of voor de koets!]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Frans"
+            },
+            {
+              "id": "b",
+              "text": "Spaans"
+            },
+            {
+              "id": "c",
+              "text": "Mandarijn Chinees"
+            },
+            {
+              "id": "d",
+              "text": "Engels"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "imp-a0966879",
+          "type": "open_text",
+          "prompt": "Welk beroemd restaurant-keurmerk met sterren is ooit bedacht door een bandenfabrikant?",
+          "category": "️ Horeca & Banden",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Slokken",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Michelin bedacht de gids in 1900 zodat automobilisten verder gingen rijden en sneller nieuwe banden nodig hadden!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Foto van een chique gerecht óf het Michelin-mannetje (Bibendum) als hint/blur]"
+          },
+          "acceptedAnswers": [
+            "Michelin",
+            "Michelingids",
+            "Michelinster",
+            "Michelin ster",
+            "Michelin-ster"
+          ]
+        },
+        {
+          "id": "imp-573484a9",
+          "type": "multiple_choice",
+          "prompt": "Welk wereldberoemd nummer heeft officieel helemaal géén refrein?",
+          "category": " Muziek",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Slokken",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Bohemian Rhapsody (1975) bestaat uit 6 losse secties (ballad, opera, hardrock) zonder herhalend refrein.",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Wayne's World headbang-GIF in de auto op Bohemian Rhapsody]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "We Will Rock You"
+            },
+            {
+              "id": "b",
+              "text": "Don't Stop Me Now"
+            },
+            {
+              "id": "c",
+              "text": "Another One Bites the Dust"
+            },
+            {
+              "id": "d",
+              "text": "Bohemian Rhapsody"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ]
+        },
+        {
+          "id": "imp-1a5a7cd7",
+          "type": "player_vote",
+          "prompt": "Wie stuurt de familie zonder blikken of blozen een Tikkie voor € 0,85?",
+          "category": " Familie-Roast",
+          "roundTitle": "Ronde 1: De Aftrap & Eerste Slokken",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "Financieel scherp of gewoon gierig? Tijd om iemand aan te wijzen!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Mr. Krabs \"Money!\" GIF uit SpongeBob]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "round-2",
+      "title": "Ronde 2: Gezonde Chaos ",
+      "questions": [
+        {
+          "id": "imp-6bdedba7",
+          "type": "multiple_choice",
+          "prompt": "Welk bedrijf produceert wereldwijd per jaar de MEESTE rubberen banden?",
+          "category": "隣 LEGO & Banden",
+          "roundTitle": "Ronde 2: Gezonde Chaos & Verkeerde Afslagen",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "LEGO maakt ruim 300 miljoen mini-bandjes per jaar en staat daarmee in het Guinness Book of Records! Maarten knikt trots.",
+          "media": {
+            "imageUrl": "/uploads/1798148409215-pirelli-f1-2022-tyrerange2.avif"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Michelin"
+            },
+            {
+              "id": "b",
+              "text": "LEGO"
+            },
+            {
+              "id": "c",
+              "text": "Bridgestone"
+            },
+            {
+              "id": "d",
+              "text": "Goodyear"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "imp-16fc0807",
+          "type": "slider",
+          "prompt": "In welk jaar won Manchester United voor het laatst de Premier League? (Sterkte Jasper!)",
+          "category": "⚽ Man United Roast",
+          "roundTitle": "Ronde 2: Gezonde Chaos & Verkeerde Afslagen",
+          "timeLimitSec": 45,
+          "basePoints": 1000,
+          "explanation": "2013, het laatste seizoen van Sir Alex Ferguson. Sindsdien is het vooral huilen met de pet op op Old Trafford.",
+          "media": {
+            "imageUrl": "https://flagcdn.com/w640/gb-eng.png"
+          },
+          "sliderConfig": {
+            "min": 2000,
+            "max": 2026,
+            "step": 1,
+            "correctValue": 2013,
+            "tolerance": 1
+          }
+        },
+        {
+          "id": "imp-b1fd0eb5",
+          "type": "true_false",
+          "prompt": "Een pasgeboren baby heeft meer botten in zijn lichaam dan een volwassene.",
+          "category": " Menselijk Lichaam",
+          "roundTitle": "Ronde 2: Gezonde Chaos & Verkeerde Afslagen",
+          "timeLimitSec": 40,
+          "basePoints": 1000,
+          "explanation": "Waar! Een baby wordt geboren met ca. 270–300 botten; veel daarvan groeien later samen tot 206 botten. Julie weet raad!",
+          "media": {
+            "imageUrl": "/uploads/1798148521138-15a5b8d4164e77f6a639b07b635b5397.jpg"
+          },
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ]
+        },
+        {
+          "id": "imp-7142c74f",
+          "type": "ranking",
+          "prompt": "Zet deze uitvindingen van oudst (boven) naar nieuwst (onder).",
+          "category": " Uitvindingen",
+          "roundTitle": "Ronde 2: Gezonde Chaos & Verkeerde Afslagen",
+          "timeLimitSec": 50,
+          "basePoints": 1000,
+          "explanation": "Plot-twist: De faxmachine (1843) is ouder dan de gloeilamp (1879), ritssluiting (1893) en magnetron (1945)!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Mind-blown meme GIF]"
+          },
+          "rankingItems": [
+            {
+              "id": "rank-1",
+              "text": "Gloeilamp"
+            },
+            {
+              "id": "rank-2",
+              "text": "Magnetron"
+            },
+            {
+              "id": "rank-3",
+              "text": "Faxmachine"
+            },
+            {
+              "id": "rank-4",
+              "text": "Ritssluiting"
+            }
+          ],
+          "correctOptionIds": [
+            "rank-3",
+            "rank-1",
+            "rank-4",
+            "rank-2"
+          ]
+        },
+        {
+          "id": "imp-42beacc1",
+          "type": "player_vote",
+          "prompt": "Wie trapt als eerste in een compleet nep AI-filmpje op Facebook of TikTok?",
+          "category": " Familie-Roast",
+          "roundTitle": "Ronde 2: Gezonde Chaos & Verkeerde Afslagen",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "BOOMER ALERT! En daarna natuurlijk wel meteen doorsturen in de familie-app met \"Kijk nou toch!!\"",
+          "media": {
+            "imageUrl": "/uploads/1798148666861-pope-wearing-balenciaga-jacket-viral-ai-.jpeg"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-ecbd06d0",
+          "type": "multiple_choice",
+          "prompt": "Terugkomer van vorig jaar! Van welk land is deze unieke, niet-rechthoekige nationale vlag?",
+          "category": " Vlaggen (Blur!)",
+          "roundTitle": "Ronde 2: Gezonde Chaos & Verkeerde Afslagen",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Nepal is het enige land ter wereld met een vlag die bestaat uit twee driehoeken (wimpels) in plaats van een rechthoek.",
+          "media": {
+            "imageUrl": "https://flagcdn.com/w640/np.png",
+            "blurReveal": true
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Bhutan"
+            },
+            {
+              "id": "b",
+              "text": "Sri Lanka"
+            },
+            {
+              "id": "c",
+              "text": "Nepal"
+            },
+            {
+              "id": "d",
+              "text": "Mongolië"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "imp-2699d97c",
+          "type": "multiple_choice",
+          "prompt": "Welke keten schafte \"binnen 30 min bezorgd of gratis\" af omdat bezorgers te roekeloos reden?",
+          "category": " Bezorgen & Eten",
+          "roundTitle": "Ronde 2: Gezonde Chaos & Verkeerde Afslagen",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Domino's schafte de actie in 1993 af na miljoenenclaims door haastende bezorgers. Herkenbaar, Dion?",
+          "media": {
+            "imageUrl": "[BEELD-TIP: GIF van een bezorgscooter op volle snelheid door de bocht]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Domino's Pizza"
+            },
+            {
+              "id": "b",
+              "text": "New York Pizza"
+            },
+            {
+              "id": "c",
+              "text": "Pizza Hut"
+            },
+            {
+              "id": "d",
+              "text": "Papa John's"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "imp-74ccccf1",
+          "type": "multi_select",
+          "prompt": "Welke TWEE van deze vruchten zijn botanisch gezien officieel een bes?",
+          "category": " Natuur & Eten",
+          "roundTitle": "Ronde 2: Gezonde Chaos & Verkeerde Afslagen",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "Bananen en tomaten zijn officiële bessen! Aardbeien en frambozen zijn schijnvruchten/verzamelvruchten. Raar maar waar.",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Visual Decoy — close-up foto van een schaal verse aardbeien en frambozen]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Banaan"
+            },
+            {
+              "id": "b",
+              "text": "Aardbei"
+            },
+            {
+              "id": "c",
+              "text": "Tomaat"
+            },
+            {
+              "id": "d",
+              "text": "Framboos"
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "c"
+          ]
+        },
+        {
+          "id": "imp-b8d02476",
+          "type": "open_text",
+          "prompt": "Hoe heet het bekendste \"stresshormoon\" dat je lichaam aanmaakt bij spanning?",
+          "category": "律 Gezondheid & Stress",
+          "roundTitle": "Ronde 2: Gezonde Chaos & Verkeerde Afslagen",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Cortisol! Tip voor de hele tafel: als je cortisol te hoog is door deze quiz, boek even een sessie bij Agnes.",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Zen-foto van iemand die mediteert terwijl op de achtergrond chaos heerst]"
+          },
+          "acceptedAnswers": [
+            "Cortisol",
+            "Kortisol"
+          ]
+        },
+        {
+          "id": "imp-8e5b2ef8",
+          "type": "multiple_choice",
+          "prompt": "Waar stond de letter \"A\" in het Nederlandse truckmerk DAF in 1928 oorspronkelijk voor?",
+          "category": " Transport & NL",
+          "roundTitle": "Ronde 2: Gezonde Chaos & Verkeerde Afslagen",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Van Doorne's Aanhangwagen Fabriek! Pas in 1932 veranderde de A naar Automobiel. Lekker strikvraagje voor Francis & Jack!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Foto van een dikke moderne DAF XF/XG vrachtwagen op de snelweg]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Automobiel"
+            },
+            {
+              "id": "b",
+              "text": "Aanhangwagen"
+            },
+            {
+              "id": "c",
+              "text": "Aandrijving"
+            },
+            {
+              "id": "d",
+              "text": "Asfalt"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "imp-6bb534d5",
+          "type": "player_ranking",
+          "prompt": "Puur hypothetisch: Wie overleven een zombie-apocalyps het LANGST? (Top 3)",
+          "category": " Familie-Roast",
+          "roundTitle": "Ronde 2: Gezonde Chaos & Verkeerde Afslagen",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "explanation": "De Top 3 houdt het vol. Wie niet genoemd wordt struikelt waarschijnlijk na 4 minuten over zijn eigen veters.",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Zombie-apocalyps meme GIF (The Walking Dead of Shaun of the Dead)]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "round-3",
+      "title": "Ronde 3: Halftime",
+      "questions": [
+        {
+          "id": "imp-881b66e3",
+          "type": "word_cloud",
+          "prompt": "Halverwege! Welke hilarische (onschuldige) straf verdient de nummer LAATST van vanavond? ",
+          "category": " Halftime Straf",
+          "roundTitle": "Ronde 3: Halftime, Halve Waarheden & Hoge Snelheid",
+          "timeLimitSec": 35,
+          "basePoints": 250,
+          "explanation": "De leukste suggestie op het scherm wordt de officiële straf voor de verliezer. Kies wijs — je kan het zelf worden!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Grappige \"Evil Laugh\" GIF (Dr. Evil of Elmo in het vuur)]"
+          }
+        },
+        {
+          "id": "imp-e32d3840",
+          "type": "multiple_choice",
+          "prompt": "Hoeveel pk (paardenkracht) kan een echt paard maximaal leveren in een korte sprint?",
+          "category": " Paardenkracht",
+          "roundTitle": "Ronde 3: Halftime, Halve Waarheden & Hoge Snelheid",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Tot wel 15 pk! 1 pk is wat een trekpaard een hele werkdag gemiddeld volhoudt, niet zijn topsprint.",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Foto van een galopperend paard vol in actie]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "1 pk"
+            },
+            {
+              "id": "b",
+              "text": "3 pk"
+            },
+            {
+              "id": "c",
+              "text": "15 pk"
+            },
+            {
+              "id": "d",
+              "text": "40 pk"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "imp-94ab892e",
+          "type": "multiple_choice",
+          "prompt": "Voor welke oud-Ajacied betaalde Man United in 2022 € 95 mln (beroemd om 1 nutteloze pirouette)?",
+          "category": "⚽ Man United Roast",
+          "roundTitle": "Ronde 3: Halftime, Halve Waarheden & Hoge Snelheid",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Antony! € 95 miljoen voor een 360°-draai zonder tegenstander in de buurt. Jasper, neem nog een slok!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: GIF van Antony die zijn beroemde zinloze spin/pirouette doet bij Man United]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Lisandro Martínez"
+            },
+            {
+              "id": "b",
+              "text": "Antony"
+            },
+            {
+              "id": "c",
+              "text": "Donny van de Beek"
+            },
+            {
+              "id": "d",
+              "text": "André Onana"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "imp-e02362b3",
+          "type": "true_false",
+          "prompt": "Cleopatra leefde dichter bij de uitvinding van de iPhone dan bij de bouw van de Piramides van Gizeh.",
+          "category": " Geschiedenis",
+          "roundTitle": "Ronde 3: Halftime, Halve Waarheden & Hoge Snelheid",
+          "timeLimitSec": 20,
+          "basePoints": 1000,
+          "explanation": "Waar! Piramides: ca. 2560 v.Chr. Cleopatra: ca. 30 v.Chr. (~2530 jaar later). iPhone: 2007 (~2037 jaar na Cleopatra)!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Visual Decoy — foto van de Piramides van Gizeh in de woestijn]"
+          },
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ]
+        },
+        {
+          "id": "imp-ae772eb9",
+          "type": "pin_image",
+          "prompt": "Pin zo precies mogelijk waar Manchester (thuisbasis van Jasper's favoriete crisisclub) ligt!",
+          "category": " Pin de Kaart",
+          "roundTitle": "Ronde 3: Halftime, Halve Waarheden & Hoge Snelheid",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "Manchester ligt in Noordwest-Engeland. (Host-tip: check de exacte X/Y-pin even op jouw kaart-SVG voor start!)",
+          "media": {
+            "imageUrl": "/uploads/1798149384247-county-map-england-white-background-coun.webp"
+          },
+          "pinConfig": {
+            "targetX": 0.481,
+            "targetY": 0.377,
+            "radius": 0.06
+          }
+        },
+        {
+          "id": "imp-a2d8cda3",
+          "type": "player_vote",
+          "prompt": "Wie staat het allerlangst voor de spiegel voordat we ergens heen gaan?",
+          "category": " Familie-Roast",
+          "roundTitle": "Ronde 3: Halftime, Halve Waarheden & Hoge Snelheid",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "De badkamer bezet houden is ook een topsport. Wie pakt deze titel?",
+          "media": {
+            "imageUrl": "/uploads/1798149555065-citaten-over-spiegel.jpg"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-12fb3bac",
+          "type": "multiple_choice",
+          "prompt": "Hoeveel hoofdchakra's kent de traditionele Indiase holistische leer?",
+          "category": "律 Holistische Balans",
+          "roundTitle": "Ronde 3: Halftime, Halve Waarheden & Hoge Snelheid",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "7 hoofdchakra's, van het wortelchakra tot het kruinchakra. Agnes haar moment om te shinen!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Kleurrijke illustratie van een mediterend silhouet (zonder de chakra's telbaar te maken!)]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "5"
+            },
+            {
+              "id": "b",
+              "text": "7"
+            },
+            {
+              "id": "c",
+              "text": "9"
+            },
+            {
+              "id": "d",
+              "text": "12"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "imp-54e2502b",
+          "type": "slider",
+          "prompt": "Hoeveel liter bloed pompt een gezond menselijk hart gemiddeld per DAG rond?",
+          "category": " Zorg & Hart",
+          "roundTitle": "Ronde 3: Halftime, Halve Waarheden & Hoge Snelheid",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Ongeveer 5 liter per minuut × 1440 minuten = ca. 7.200 liter per dag (zo'n 40 volle badkuipen)!",
+          "media": {
+            "imageUrl": "/uploads/1798149640439-shutterstock_649269142.jpg"
+          },
+          "sliderConfig": {
+            "min": 1000,
+            "max": 15000,
+            "step": 200,
+            "correctValue": 7200,
+            "tolerance": 1800,
+            "unit": "liter"
+          }
+        },
+        {
+          "id": "imp-b6ad06aa",
+          "type": "ranking",
+          "prompt": "Zet deze wereldmerken op oprichtingsjaar van oudst (boven) naar nieuwst (onder).",
+          "category": "️ Oude Merken",
+          "roundTitle": "Ronde 3: Halftime, Halve Waarheden & Hoge Snelheid",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "explanation": "Nintendo (1889, begon met speelkaarten!) → LEGO (1932) → IKEA (1943) → Netflix (1997).",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Collage van retro logo's of een verbaasde Mario-GIF]"
+          },
+          "rankingItems": [
+            {
+              "id": "rank-1",
+              "text": "LEGO"
+            },
+            {
+              "id": "rank-2",
+              "text": "Netflix"
+            },
+            {
+              "id": "rank-3",
+              "text": "Nintendo"
+            },
+            {
+              "id": "rank-4",
+              "text": "IKEA"
+            }
+          ],
+          "correctOptionIds": [
+            "rank-3",
+            "rank-1",
+            "rank-4",
+            "rank-2"
+          ]
+        },
+        {
+          "id": "imp-215c27f1",
+          "type": "multiple_choice",
+          "prompt": "Welk bordspel werd in 1903 bedacht om te waarschuwen TEGEN kapitalisme en hebzucht?",
+          "category": " Economie & Spel",
+          "roundTitle": "Ronde 3: Halftime, Halve Waarheden & Hoge Snelheid",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Elizabeth Magie bedacht \"The Landlord's Game\" om te tonen hoe monopolies gezinnen ruïneren. Ironisch genoeg werd het een mega-hit!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: GIF van iemand die boos een Monopoly-bord van tafel gooit]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Monopoly"
+            },
+            {
+              "id": "b",
+              "text": "Risk"
+            },
+            {
+              "id": "c",
+              "text": "Catan"
+            },
+            {
+              "id": "d",
+              "text": "Levensweg"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "imp-5e23eb0c",
+          "type": "player_vote",
+          "prompt": "Wie geeft het meest ongevraagd route- en rijadvies vanaf de bijrijdersstoel?",
+          "category": " Familie-Roast",
+          "roundTitle": "Ronde 3: Halftime, Halve Waarheden & Hoge Snelheid",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "\"Remmen! Links! Nee, die andere links!\" — Tijd om de grootste bijrijder-planner aan te wijzen.",
+          "media": {
+            "imageUrl": "[BEELD-TIP: GIF van een paniekerige bijrijder die op een denkbeeldig rempedaal trapt]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "round-4",
+      "title": "Ronde 4: Turbo",
+      "questions": [
+        {
+          "id": "imp-0d327dd8",
+          "type": "multiple_choice",
+          "prompt": "Welk land heeft de oudste nog steeds gebruikte nationale vlag ter wereld (al sinds 1219)?",
+          "category": " Vlaggen (Blur!)",
+          "roundTitle": "Ronde 4: Turbo, Transfers & Totaal Onverwacht",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "De Deense Dannebrog wordt al sinds 1219 gebruikt (en is ook meteen het thuisland van LEGO!).",
+          "media": {
+            "imageUrl": "/uploads/1798149758289-images.jpg",
+            "blurReveal": true
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Denemarken"
+            },
+            {
+              "id": "b",
+              "text": "Zwitserland"
+            },
+            {
+              "id": "c",
+              "text": "Engeland"
+            },
+            {
+              "id": "d",
+              "text": "Nederland"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "imp-3fec2b7c",
+          "type": "multi_select",
+          "prompt": "Welke TWEE landen hebben als enige een perfect vierkante nationale vlag?",
+          "category": " Vlaggen-Valstrik",
+          "roundTitle": "Ronde 4: Turbo, Transfers & Totaal Onverwacht",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "Alleen Zwitserland en Vaticaanstad hebben een 1:1 vierkante vlag. Nepal heeft twee driehoeken.",
+          "media": {
+            "imageUrl": "https://flagcdn.com/w640/ch.png"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Zwitserland"
+            },
+            {
+              "id": "b",
+              "text": "Vaticaanstad"
+            },
+            {
+              "id": "c",
+              "text": "Nepal"
+            },
+            {
+              "id": "d",
+              "text": "Oostenrijk"
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b"
+          ]
+        },
+        {
+          "id": "imp-3993c195",
+          "type": "multiple_choice",
+          "prompt": "Welk merk vond in 1959 de driepuntsgordel uit en gaf het patent gratis weg aan iedereen?",
+          "category": " Auto & Veiligheid",
+          "roundTitle": "Ronde 4: Turbo, Transfers & Totaal Onverwacht",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Volvo-ingenieur Nils Bohlin ontwierp hem in 1959; Volvo vond levens redden belangrijker dan geld verdienen aan het patent!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Retro foto van een klassieke auto met autogordel of crash-test dummy GIF]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Mercedes-Benz"
+            },
+            {
+              "id": "b",
+              "text": "Volkswagen"
+            },
+            {
+              "id": "c",
+              "text": "Volvo"
+            },
+            {
+              "id": "d",
+              "text": "Ford"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "imp-5f8afedf",
+          "type": "open_text",
+          "prompt": "Welke bloedgroep (letter + plus/min) is de universele donor voor rode bloedcellen?",
+          "category": " Verpleegkunde",
+          "roundTitle": "Ronde 4: Turbo, Transfers & Totaal Onverwacht",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "O-negatief! In acute noodgevallen kan bijna iedereen rode bloedcellen van O-negatief ontvangen. Punten voor Julie!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Foto van bloedzakjes of een medische cartoon over bloedgroepen]"
+          },
+          "acceptedAnswers": [
+            "O-",
+            "O-negatief",
+            "O negatief",
+            "0-",
+            "0-negatief",
+            "0 negatief"
+          ]
+        },
+        {
+          "id": "imp-8540f677",
+          "type": "player_vote",
+          "prompt": "Wie heeft over 5 jaar de meeste verschillende baantjes op zijn of haar cv staan?",
+          "category": " Familie-Roast",
+          "roundTitle": "Ronde 4: Turbo, Transfers & Totaal Onverwacht",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "Geen druk, Dion, we noemen helemaal geen namen... (maar 5 bezorgbaantjes is alvast een sterke voorsprong!).",
+          "media": {
+            "imageUrl": "[BEELD-TIP: GIF van een extreem lange kassabon (CVS receipt meme)]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-c3976ce0",
+          "type": "multiple_choice",
+          "prompt": "Welk dier is wereldwijd elk jaar verantwoordelijk voor de meeste menselijke doden?",
+          "category": "烈 Natuur & Gevaar",
+          "roundTitle": "Ronde 4: Turbo, Transfers & Totaal Onverwacht",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "De mug veroorzaakt via ziektes als malaria ruim 700.000 doden per jaar, de mens \"maar\" 600.000. Haaien gemiddeld minder dan 10!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Visual Decoy — dramatische foto van een grote witte haai met open bek (Jaws)]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Witte haai"
+            },
+            {
+              "id": "b",
+              "text": "Nijlpaard"
+            },
+            {
+              "id": "c",
+              "text": "De Mens"
+            },
+            {
+              "id": "d",
+              "text": "De mug"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ]
+        },
+        {
+          "id": "imp-1d763862",
+          "type": "slider",
+          "prompt": "Hoeveel DAGEN duurde de langste file ooit ter wereld (China, 2010, ca. 100 km)?",
+          "category": " Transport & Files",
+          "roundTitle": "Ronde 4: Turbo, Transfers & Totaal Onverwacht",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Maar liefst 12 dagen! Chauffeurs kookten langs de snelweg en speelden kaart op het asfalt. Nachtmerrie voor Francis!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Foto van een gigantische 50-baans file op een Chinese snelweg]"
+          },
+          "sliderConfig": {
+            "min": 1,
+            "max": 30,
+            "step": 1,
+            "correctValue": 12,
+            "tolerance": 2,
+            "unit": "dagen"
+          }
+        },
+        {
+          "id": "imp-1729cd1e",
+          "type": "true_false",
+          "prompt": "Op Venus duurt één dag (rondje om eigen as) langer dan 2 jaar (rondje om de zon).",
+          "category": "敖 Wetenschap",
+          "roundTitle": "Ronde 4: Turbo, Transfers & Totaal Onverwacht",
+          "timeLimitSec": 20,
+          "basePoints": 1000,
+          "explanation": "Waar! Venus draait zó traag om haar as (243 aardse dagen) dat ze sneller om de zon vliegt (225 aardse dagen).",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Foto van planeet Venus in de ruimte]"
+          },
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "false"
+          ]
+        },
+        {
+          "id": "imp-4fefb130",
+          "type": "ranking",
+          "prompt": "Zet deze clubs op oprichtingsjaar van oudst (boven) naar nieuwst (onder).",
+          "category": "⚽ Voetbal-Historie",
+          "roundTitle": "Ronde 4: Turbo, Transfers & Totaal Onverwacht",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "explanation": "Man United/Newton Heath (1878) → Sparta (1888) → Ajax (1900) → Feyenoord (1908). Toch nog één keer bovenaan, Jasper!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Sfeerfoto van een oud zwart-wit voetbalstadion]"
+          },
+          "rankingItems": [
+            {
+              "id": "rank-4",
+              "text": "Man United (als Newton Heath)"
+            },
+            {
+              "id": "rank-2",
+              "text": "Sparta Rotterdam"
+            },
+            {
+              "id": "rank-1",
+              "text": "Ajax"
+            },
+            {
+              "id": "rank-3",
+              "text": "Feyenoord"
+            }
+          ],
+          "correctOptionIds": [
+            "rank-4",
+            "rank-2",
+            "rank-1",
+            "rank-3"
+          ]
+        },
+        {
+          "id": "imp-39c04a90",
+          "type": "multiple_choice",
+          "prompt": "Wat was in 1947 de allereerste echte computer \"bug\" ter wereld?",
+          "category": " Tech-Historie",
+          "roundTitle": "Ronde 4: Turbo, Transfers & Totaal Onverwacht",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "explanation": "Ingenieurs bij Harvard vonden een echte mot vastgeklemd in een relais en plakten hem met tape in het logboek!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Historische foto van de echte mot vastgeplakt in het Harvard-logboek uit 1947]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Een spelfout in de code"
+            },
+            {
+              "id": "b",
+              "text": "Een echte mot in een schakelaar"
+            },
+            {
+              "id": "c",
+              "text": "Een doorgebrande zekering"
+            },
+            {
+              "id": "d",
+              "text": "Een vastgelopen ponskaart"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ]
+        },
+        {
+          "id": "imp-d58a3e48",
+          "type": "player_ranking",
+          "prompt": "Top 3: Wie staat als LAATSTE nog op de dansvloer als de lichten al aan gaan?",
+          "category": " Familie-Roast",
+          "roundTitle": "Ronde 4: Turbo, Transfers & Totaal Onverwacht",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "explanation": "Wie weigert naar huis te gaan zolang de bar nog open is? (En wie valt om 23:30 al in slaap op de bank?)",
+          "media": {
+            "imageUrl": "[BEELD-TIP: GIF van iemand die in zijn eentje helemaal losgaat op een lege dansvloer]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        }
+      ]
+    },
+    {
+      "id": "round-5",
+      "title": "Ronde 5: De Grote Finale",
+      "questions": [
+        {
+          "id": "imp-1bebd921",
+          "type": "multiple_choice",
+          "prompt": "Met hoeveel spelers (incl. keeper) mag een voetbalteam minimaal op het veld staan voor staking?",
+          "category": "⚽ Voetbalregels",
+          "roundTitle": "Ronde 5: De Grote Finale",
+          "timeLimitSec": 25,
+          "basePoints": 1200,
+          "explanation": "7 spelers! Krijgt een team een 5e rode kaart (dus nog maar 6 man over), dan moet de scheidsrechter direct staken.",
+          "media": {
+            "imageUrl": "[BEELD-TIP: GIF van een scheidsrechter die dramatisch een rode kaart trekt]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "5 spelers"
+            },
+            {
+              "id": "b",
+              "text": "6 spelers"
+            },
+            {
+              "id": "c",
+              "text": "7 spelers"
+            },
+            {
+              "id": "d",
+              "text": "8 spelers"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "imp-c74d543b",
+          "type": "slider",
+          "prompt": "Hoeveel procent van alle mensen op aarde woont op het noordelijk halfrond?",
+          "category": " Wereldbevolking",
+          "roundTitle": "Ronde 5: De Grote Finale",
+          "timeLimitSec": 25,
+          "basePoints": 1200,
+          "explanation": "Ongeveer 87% tot 90% van de wereldbevolking woont ten noorden van de evenaar — daar ligt verreweg het meeste land!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Wereldbol met een duidelijke lijn op de evenaar]"
+          },
+          "sliderConfig": {
+            "min": 40,
+            "max": 100,
+            "step": 1,
+            "correctValue": 88,
+            "tolerance": 5,
+            "unit": "%"
+          }
+        },
+        {
+          "id": "imp-33bc514e",
+          "type": "true_false",
+          "prompt": "Man United gaf sinds 2013 al ruim € 1,5 miljard uit aan transfers zonder één Premier League-titel.",
+          "category": "⚽ Man United Roast",
+          "roundTitle": "Ronde 5: De Grote Finale",
+          "timeLimitSec": 20,
+          "basePoints": 1200,
+          "explanation": "Pijnlijk maar waar! Ruim € 1,8+ miljard aan aankopen en nog steeds 0 landstitels sinds 2013. Kop op Jasper!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: GIF van een Man United fan (of Alex Ferguson) die hoofdschuddend op de tribune zit]"
+          },
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ]
+        },
+        {
+          "id": "imp-6025fa8e",
+          "type": "player_vote",
+          "prompt": "Wie is de SLECHTSTE persoon in het gezin om een geheim aan te vertellen?",
+          "category": " Familie-Roast",
+          "roundTitle": "Ronde 5: De Grote Finale",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "explanation": "\"Ik zeg echt tegen niemand iets...\" — 4 minuten later weet de halve buurt het al.",
+          "media": {
+            "imageUrl": "[BEELD-TIP: \"Spill the tea\" Kermit de Kikker GIF]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        },
+        {
+          "id": "imp-72eb26cc",
+          "type": "multiple_choice",
+          "prompt": "Hoeveel harten heeft een octopus?",
+          "category": " Natuur & Biologie",
+          "roundTitle": "Ronde 5: De Grote Finale",
+          "timeLimitSec": 25,
+          "basePoints": 1200,
+          "explanation": "3 harten (twee voor de kieuwen, één voor het lichaam), 9 hersenen én blauw bloed. Pure aliens in de oceaan!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Visual Decoy — close-up van een octopus met 8 tentakels (zodat mensen 8 gokken!)]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "1"
+            },
+            {
+              "id": "b",
+              "text": "2"
+            },
+            {
+              "id": "c",
+              "text": "3"
+            },
+            {
+              "id": "d",
+              "text": "8"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ]
+        },
+        {
+          "id": "imp-2583ad61",
+          "type": "open_text",
+          "prompt": "Hoe heet het verschijnsel waarbij een verpakking minder inhoud krijgt voor dezelfde prijs?",
+          "category": " Economie & Winkel",
+          "roundTitle": "Ronde 5: De Grote Finale",
+          "timeLimitSec": 25,
+          "basePoints": 1200,
+          "explanation": "Krimpflatie! Zoals chipszakken waar steeds meer lucht en steeds minder chips in zitten. Docent Kai keurt hem goed!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Meme over een halflege zak Lay's chips met \"70% lucht\"]"
+          },
+          "acceptedAnswers": [
+            "Krimpflatie",
+            "Shrinkflation"
+          ]
+        },
+        {
+          "id": "imp-c881165b",
+          "type": "multi_select",
+          "prompt": "Welke DRIE stellingen kloppen over ons geweldige gezin?",
+          "category": "‍‍‍ Gezins-Expert",
+          "roundTitle": "Ronde 5: De Grote Finale",
+          "timeLimitSec": 30,
+          "basePoints": 1200,
+          "explanation": "A, B en D kloppen helemaal! (En nee Jasper, zelfs in een familie-vraag wint Man United de Champions League niet.)",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Leuke gezellige foto van het hele gezin of een meme met 5 jongens + 1 zus]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Agnes & Dion juichen voor Sparta"
+            },
+            {
+              "id": "b",
+              "text": "Julie is de enige meid met 5 broers"
+            },
+            {
+              "id": "c",
+              "text": "Man United won vorig jaar de Champions League"
+            },
+            {
+              "id": "d",
+              "text": "Jack & Francis delen de liefde voor paarden"
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b",
+            "d"
+          ]
+        },
+        {
+          "id": "imp-311ccfc5",
+          "type": "multiple_choice",
+          "prompt": "Welk drankje is word in de wereld maar in 2 landen officieel niet verkocht?",
+          "category": "磻 Horeca & Historie",
+          "roundTitle": "Ronde 5: De Grote Finale",
+          "timeLimitSec": 25,
+          "basePoints": 1200,
+          "explanation": "Alleen Noord korea en Cuba zijn hier door meerdere redenen nooit betrokken geweest in officiele handel",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Vintage reclameposter van een oude apotheek uit 1890]"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Coca-Cola"
+            },
+            {
+              "id": "b",
+              "text": "7Up"
+            },
+            {
+              "id": "c",
+              "text": "Fanta"
+            },
+            {
+              "id": "d",
+              "text": "Red Bull"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ]
+        },
+        {
+          "id": "imp-64e0fadf",
+          "type": "ranking",
+          "prompt": "Zet deze grote wereldgebeurtenissen van oudst (boven) naar nieuwst (onder).",
+          "category": " Finale-Tijdlijn",
+          "roundTitle": "Ronde 5: De Grote Finale",
+          "timeLimitSec": 35,
+          "basePoints": 1500,
+          "explanation": "Gebroeders Wright (1903) → Titanic (1912) → Maanlanding (1969) → Val Berlijnse Muur (1989). Dikke 1500 punten!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Foto van de maanlanding of historische krantenkoppen]"
+          },
+          "rankingItems": [
+            {
+              "id": "rank-1",
+              "text": "Titanic zinkt"
+            },
+            {
+              "id": "rank-2",
+              "text": "Val van de Berlijnse Muur"
+            },
+            {
+              "id": "rank-3",
+              "text": "Eerste vlucht gebr. Wright"
+            },
+            {
+              "id": "rank-4",
+              "text": "Eerste maanlanding"
+            }
+          ],
+          "correctOptionIds": [
+            "rank-3",
+            "rank-1",
+            "rank-4",
+            "rank-2"
+          ]
+        },
+        {
+          "id": "imp-53a82283",
+          "type": "multiple_choice",
+          "prompt": "Welke kleur staat op slechts 2 à 3 landenvlaggen omdat de verf vroeger peperduur was?",
+          "category": " Finale-Krakertje",
+          "roundTitle": "Ronde 5: De Grote Finale",
+          "timeLimitSec": 25,
+          "basePoints": 1500,
+          "explanation": "Paars! Vroeger had je duizenden zeeslakken nodig voor een gram paarse kleurstof. Alleen Dominica en Nicaragua hebben het prominent.",
+          "media": {
+            "imageUrl": "https://flagcdn.com/w640/nl.png"
+          },
+          "options": [
+            {
+              "id": "a",
+              "text": "Oranje"
+            },
+            {
+              "id": "b",
+              "text": "Roze"
+            },
+            {
+              "id": "c",
+              "text": "Bruin"
+            },
+            {
+              "id": "d",
+              "text": "Paars"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ]
+        },
+        {
+          "id": "imp-3a367baa",
+          "type": "player_ranking",
+          "prompt": "De allerlaatste vraag! Wie is volgens jou de echte MVP van het gezin dit jaar? (Top 3)",
+          "category": " De Kroon",
+          "roundTitle": "Ronde 5: De Grote Finale",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "explanation": "Eindigen op een hoge noot! Proost op een geweldig jaar samen — tijd voor de eindstand en de straf!",
+          "media": {
+            "imageUrl": "[BEELD-TIP: Confetti & champagne GIF (\"We Are The Champions\")]"
+          },
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          }
+        }
+      ]
+    }
+  ],
+  "rerollPool": {
+    "隣 LEGO & Taal": [
+      {
+        "id": "imp-7b603faa",
+        "type": "multiple_choice",
+        "prompt": "Waarvan is de merknaam LEGO oorspronkelijk een afkorting (uit het Deens)?",
+        "category": "隣 LEGO & Taal",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Deens voor \"Leg Godt\" (\"Speel goed\"), bedacht door oprichter Ole Kirk Christiansen in 1934.",
+        "media": {
+          "imageUrl": "https://flagcdn.com/w640/dk.png"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Let's Go"
+          },
+          {
+            "id": "b",
+            "text": "Leg Godt (Speel goed)"
+          },
+          {
+            "id": "c",
+            "text": "Lille Blok (Klein blokje)"
+          },
+          {
+            "id": "d",
+            "text": "Lækkert Godt"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      }
+    ],
+    "⚽ Voetbal-Pijn": [
+      {
+        "id": "imp-02836a14",
+        "type": "multiple_choice",
+        "prompt": "Welk land verloor als enige 3 keer een WK-finale zonder ooit wereldkampioen te worden?",
+        "category": "⚽ Voetbal-Pijn",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Nederland (1974, 1978 en 2010). Doet nog steeds een beetje pijn!",
+        "media": {
+          "imageUrl": "https://flagcdn.com/w640/nl.png"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Hongarije"
+          },
+          {
+            "id": "b",
+            "text": "Kroatië"
+          },
+          {
+            "id": "c",
+            "text": "Nederland"
+          },
+          {
+            "id": "d",
+            "text": "Zweden"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      }
+    ],
+    " Kerst & Wereld": [
+      {
+        "id": "imp-5c9ab610",
+        "type": "true_false",
+        "prompt": "In Japan eten miljoenen families op Kerstavond traditioneel een emmer kip bij KFC.",
+        "category": " Kerst & Wereld",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Waar! Sinds een slimme reclamecampagne in 1974 bestellen Japanners weken vooraf een kerst-emmer bij KFC.",
+        "media": {
+          "imageUrl": "https://flagcdn.com/w640/jp.png"
+        },
+        "options": [
+          {
+            "id": "true",
+            "text": "Waar"
+          },
+          {
+            "id": "false",
+            "text": "Niet waar"
+          }
+        ],
+        "correctOptionIds": [
+          "true"
+        ]
+      }
+    ],
+    " Eten & Wereld": [
+      {
+        "id": "imp-8fa589f6",
+        "type": "multiple_choice",
+        "prompt": "Van welke chocoladereep bestaan in Japan ruim 200 smaken (zoals wasabi en sojasaus)?",
+        "category": " Eten & Wereld",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "KitKat! In het Japans klinkt \"Kitto Katsu\" als \"je gaat zeker winnen\", dus geven ze het cadeau voor geluk.",
+        "media": {
+          "imageUrl": "https://flagcdn.com/w640/jp.png"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Snickers"
+          },
+          {
+            "id": "b",
+            "text": "KitKat"
+          },
+          {
+            "id": "c",
+            "text": "Mars"
+          },
+          {
+            "id": "d",
+            "text": "Twix"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      }
+    ],
+    "驪 Natuur & Dieren": [
+      {
+        "id": "imp-d9568874",
+        "type": "multiple_choice",
+        "prompt": "Wat is het enige zoogdier ter wereld dat echt actief kan vliegen (niet alleen zweven)?",
+        "category": "驪 Natuur & Dieren",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "De vleermuis! Vliegende eekhoorns kunnen alleen zweven tussen bomen.",
+        "media": {
+          "imageUrl": "[BEELD-TIP: Visual Decoy — schattige foto van een zwevende vliegende eekhoorn]"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Vliegende eekhoorn"
+          },
+          {
+            "id": "b",
+            "text": "Suikereekhoorn"
+          },
+          {
+            "id": "c",
+            "text": "De vleermuis"
+          },
+          {
+            "id": "d",
+            "text": "De pinguïn"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      }
+    ],
+    " Auto & APK": [
+      {
+        "id": "imp-7e0f518a",
+        "type": "open_text",
+        "prompt": "Waar staat de Nederlandse auto-afkorting APK officieel voor?",
+        "category": " Auto & APK",
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": "Algemene Periodieke Keuring! Jasper droomt deze drie woorden inmiddels.",
+        "media": {
+          "imageUrl": "[BEELD-TIP: Foto van een auto op een brug in de garage]"
+        },
+        "acceptedAnswers": [
+          "Algemene Periodieke Keuring"
+        ]
+      }
+    ],
+    " Economie & NL": [
+      {
+        "id": "imp-bf277a55",
+        "type": "multiple_choice",
+        "prompt": "Welke bloem veroorzaakte in 1637 de beroemdste financiële zeepbel in Nederland?",
+        "category": " Economie & NL",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Tijdens de Tulpenmanie kostte één zeldzame tulpenbol evenveel als een heel Amsterdams grachtenpand!",
+        "media": {
+          "imageUrl": "[BEELD-TIP: Schilderij van een Nederlandse tulp uit de Gouden Eeuw]"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "De roos"
+          },
+          {
+            "id": "b",
+            "text": "De tulp"
+          },
+          {
+            "id": "c",
+            "text": "De narcis"
+          },
+          {
+            "id": "d",
+            "text": "De lelie"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      }
+    ],
+    " Kerst & Europa": [
+      {
+        "id": "imp-e0042af0",
+        "type": "multiple_choice",
+        "prompt": "Welk land is de grootste exporteur van echte kerstbomen in Europa?",
+        "category": " Kerst & Europa",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Denemarken exporteert zo'n 10 miljoen Nordmann-sparren per jaar door heel Europa!",
+        "media": {
+          "imageUrl": "https://flagcdn.com/w640/dk.png"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Duitsland"
+          },
+          {
+            "id": "b",
+            "text": "Noorwegen"
+          },
+          {
+            "id": "c",
+            "text": "Denemarken"
+          },
+          {
+            "id": "d",
+            "text": "Zweden"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ]
+      }
+    ],
+    " Paarden-Check": [
+      {
+        "id": "imp-53eea729",
+        "type": "true_false",
+        "prompt": "Paarden kunnen staand slapen dankzij een speciaal pees- en gewrichtssysteem in hun benen.",
+        "category": " Paarden-Check",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Waar! Zo kunnen ze direct vluchten bij gevaar. Voor hun diepe REM-slaap gaan ze wel even liggen.",
+        "media": {
+          "imageUrl": "[BEELD-TIP: Foto van een slaperig paard in de wei]"
+        },
+        "options": [
+          {
+            "id": "true",
+            "text": "Waar"
+          },
+          {
+            "id": "false",
+            "text": "Niet waar"
+          }
+        ],
+        "correctOptionIds": [
+          "true"
+        ]
+      }
+    ],
+    " Zorg & Lichaam": [
+      {
+        "id": "imp-1b10ffa8",
+        "type": "multiple_choice",
+        "prompt": "Wat is het grootste orgaan van het menselijk lichaam?",
+        "category": " Zorg & Lichaam",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "De huid! Bij een volwassene is die zo'n 1,5 tot 2 vierkante meter groot en weegt hij enkele kilo's.",
+        "media": {
+          "imageUrl": "[BEELD-TIP: Grappige cartoon over anatomie / menselijk lichaam]"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "De lever"
+          },
+          {
+            "id": "b",
+            "text": "De longen"
+          },
+          {
+            "id": "c",
+            "text": "De darmen"
+          },
+          {
+            "id": "d",
+            "text": "De huid"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ]
+      }
+    ],
+    " Transport & EU": [
+      {
+        "id": "imp-8ac46f26",
+        "type": "slider",
+        "prompt": "Hoeveel CENTIMETER breed mag een standaard vrachtwagen (geen koelwagen) maximaal zijn in de EU?",
+        "category": " Transport & EU",
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": "255 cm (2,55 meter)! Koelwagens met dikke geïsoleerde wanden mogen net iets breder: 260 cm.",
+        "media": {
+          "imageUrl": "[BEELD-TIP: Foto van een vrachtwagen die krap door een smal straatje past]"
+        },
+        "sliderConfig": {
+          "min": 200,
+          "max": 350,
+          "step": 5,
+          "correctValue": 255,
+          "tolerance": 15,
+          "unit": "cm"
+        }
+      }
+    ],
+    "⚽ Man United Bonus": [
+      {
+        "id": "imp-77e15e41",
+        "type": "multiple_choice",
+        "prompt": "Hoe heet het stadion van Man United, wegens het lekkende dak ook wel \"Theatre of Streams\" genoemd?",
+        "category": "⚽ Man United Bonus",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "Old Trafford (\"Theatre of Dreams\") — al was er na fikse regenbuien letterlijk een waterval op de tribune!",
+        "media": {
+          "imageUrl": "https://flagcdn.com/w640/gb-eng.png"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Anfield"
+          },
+          {
+            "id": "b",
+            "text": "Old Trafford"
+          },
+          {
+            "id": "c",
+            "text": "Stamford Bridge"
+          },
+          {
+            "id": "d",
+            "text": "Etihad Stadium"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ]
+      }
+    ],
+    " Kerstmuziek": [
+      {
+        "id": "imp-a54dbf38",
+        "type": "multi_select",
+        "prompt": "Welke DRIE nummers zijn echte kerstklassiekers uit de jaren '80 of '90?",
+        "category": " Kerstmuziek",
+        "timeLimitSec": 25,
+        "basePoints": 1000,
+        "explanation": "Last Christmas (1984), Driving Home for Christmas (1986) en Mariah Carey (1994). Nirvana is iets minder kerstig.",
+        "media": {
+          "imageUrl": "[BEELD-TIP: GIF van Mariah Carey die ontdooit in december]"
+        },
+        "options": [
+          {
+            "id": "a",
+            "text": "Last Christmas"
+          },
+          {
+            "id": "b",
+            "text": "All I Want for Christmas Is You"
+          },
+          {
+            "id": "c",
+            "text": "Smells Like Teen Spirit"
+          },
+          {
+            "id": "d",
+            "text": "Driving Home for Christmas"
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "b",
+          "d"
+        ]
+      }
+    ],
+    " Familie-Roast": [
+      {
+        "id": "imp-bbff3f8b",
+        "type": "player_vote",
+        "prompt": "Wie maakt van een simpel verhaal van 30 seconden altijd een kwartier durende podcast?",
+        "category": " Familie-Roast",
+        "timeLimitSec": 30,
+        "basePoints": 1000,
+        "explanation": "Met drie zijsporen, twee flashbacks en de vraag: \"Wacht, waar was ik ook alweer?\"",
+        "media": {
+          "imageUrl": "[BEELD-TIP: GIF van iemand die op zijn horloge tikt / \"Wrap it up\" meme]"
+        },
+        "playerVoteConfig": {
+          "scoringMode": "consensus",
+          "allowSelfVote": false
+        }
+      }
+    ],
+    " Logistiek & NL": [
+      {
+        "id": "imp-06e28396",
+        "type": "open_text",
+        "prompt": "Wat is de grootste zeehaven van Europa (en het hart van Nederlands transport)?",
+        "category": " Logistiek & NL",
+        "timeLimitSec": 20,
+        "basePoints": 1000,
+        "explanation": "De Haven van Rotterdam! Met voorsprong de grootste zeehaven van Europa.",
+        "media": {
+          "imageUrl": "[BEELD-TIP: Luchtfoto van containerschepen in de Rotterdamse haven]"
+        },
+        "acceptedAnswers": [
+          "Rotterdam",
+          "Haven van Rotterdam",
+          "Port of Rotterdam"
+        ]
+      }
+    ]
+  }
+}

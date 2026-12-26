@@ -8,6 +8,7 @@ import {
   createEvergreenSprites,
   createOffscreenCanvas,
   createPaperGrainTile,
+  createStarryImpastoIncrementalBuilder,
   drawChimneySmoke,
   drawDiagonalLightBeams,
   drawGoldLeafMotes,
@@ -19,6 +20,7 @@ import {
   drawSwayingPines,
   drawVillageCandlelight,
   type GoldFiligreePlate,
+  type IncrementalImpastoBuilder,
   type RenderQuality,
   type StarryImpastoPlate,
   type StorybookWinterPlate,
@@ -140,6 +142,7 @@ interface CachedSceneAssets {
   filigreePlate: GoldFiligreePlate;
   sweepScratch: HTMLCanvasElement;
   impastoPlate: StarryImpastoPlate | null;
+  impastoBuilder: IncrementalImpastoBuilder | null;
 }
 
 function computeBackingSize(
@@ -211,11 +214,36 @@ export function HuashuChristmasCanvas({
   const renderStillRef = useRef<(() => void) | null>(null);
 
   useEffect(() => {
-    if (!enabled) return;
+    if (!enabled) {
+      if (tilesRef.current) {
+        tilesRef.current.paper.width = 0;
+        tilesRef.current.paper.height = 0;
+        tilesRef.current.gold.width = 0;
+        tilesRef.current.gold.height = 0;
+        tilesRef.current = null;
+      }
+      return;
+    }
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
+    const ctx = canvas.getContext('2d', { alpha: false });
     if (!ctx) return;
+
+    const releaseCanvas = (c: HTMLCanvasElement | null | undefined) => {
+      if (!c) return;
+      c.width = 0;
+      c.height = 0;
+    };
+
+    const disposeAssets = (target: CachedSceneAssets | null) => {
+      if (!target) return;
+      releaseCanvas(target.winterPlate.canvas);
+      releaseCanvas(target.filigreePlate.canvas);
+      releaseCanvas(target.sweepScratch);
+      releaseCanvas(target.impastoPlate?.canvas);
+      releaseCanvas(target.impastoBuilder?.plate.canvas);
+      for (const sp of target.evergreenSprites) releaseCanvas(sp);
+    };
 
     const quality: RenderQuality = surface === 'mobile' ? 'mobile' : 'tv';
     if (!tilesRef.current) {
@@ -226,19 +254,6 @@ export function HuashuChristmasCanvas({
     }
 
     let cancelled = false;
-    let idleHandle = 0;
-    let idleIsTimeout = false;
-    const cancelIdlePrebuild = () => {
-      if (!idleHandle) return;
-      const win = window as Window & { cancelIdleCallback?: (id: number) => void };
-      if (idleIsTimeout || !win.cancelIdleCallback) {
-        window.clearTimeout(idleHandle);
-      } else {
-        win.cancelIdleCallback(idleHandle);
-      }
-      idleHandle = 0;
-    };
-
     let assets: CachedSceneAssets | null = null;
     const mood: PhaseMood = { ...getTargetMood(phaseRef.current, urgentRef.current) };
 
@@ -259,7 +274,7 @@ export function HuashuChristmasCanvas({
 
       const isFinaleNow = getTargetMood(phaseRef.current, urgentRef.current).finaleMix > 0.5;
       const impastoPlate =
-        surface !== 'mobile' && isFinaleNow
+        surface !== 'mobile' && isFinaleNow && reducedMotion
           ? buildStarryImpastoPlate(w, h, quality, 1889)
           : null;
 
@@ -274,19 +289,28 @@ export function HuashuChristmasCanvas({
         filigreePlate,
         sweepScratch,
         impastoPlate,
+        impastoBuilder: null,
       };
     };
 
-    const ensureImpastoPlate = (scene: CachedSceneAssets): StarryImpastoPlate => {
-      if (!scene.impastoPlate) {
-        scene.impastoPlate = buildStarryImpastoPlate(
-          scene.w,
-          scene.h,
-          scene.quality,
-          1889,
-        );
+    // Progressively paint Van Gogh impasto strokes (220/frame, ~4ms/slice) once in
+    // LEADERBOARD or FINALE_* so entering the Finale never triggers a 260-580ms stall.
+    const stepImpastoBuild = (scene: CachedSceneAssets, synchronous: boolean): StarryImpastoPlate | null => {
+      if (scene.impastoPlate) return scene.impastoPlate;
+      if (surface === 'mobile') return null;
+      if (synchronous) {
+        scene.impastoPlate = buildStarryImpastoPlate(scene.w, scene.h, scene.quality, 1889);
+        return scene.impastoPlate;
       }
-      return scene.impastoPlate;
+      if (!scene.impastoBuilder) {
+        scene.impastoBuilder = createStarryImpastoIncrementalBuilder(scene.w, scene.h, scene.quality, 1889);
+      }
+      if (scene.impastoBuilder.step(220)) {
+        scene.impastoPlate = scene.impastoBuilder.plate;
+        scene.impastoBuilder = null;
+        return scene.impastoPlate;
+      }
+      return null;
     };
 
     const renderFrame = (t: number, curMood: PhaseMood, isStatic: boolean) => {
@@ -295,7 +319,7 @@ export function HuashuChristmasCanvas({
         assets;
 
       ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'high';
+      ctx.imageSmoothingQuality = 'medium';
 
       // Base deep spruce fill (never transparent flash)
       ctx.fillStyle = STORYBOOK_PALETTE.spruceAbyss;
@@ -360,22 +384,33 @@ export function HuashuChristmasCanvas({
       }
 
       // 2) Van Gogh Starry Winter Impasto layer for FINALE_* phases (`09_postimp`)
+      const activePhaseUpper = (phaseRef.current ?? '').toUpperCase();
+      if (
+        !isStatic &&
+        surface !== 'mobile' &&
+        !assets.impastoPlate &&
+        (activePhaseUpper === 'LEADERBOARD' || curMood.finaleMix > 0.01)
+      ) {
+        stepImpastoBuild(assets, false);
+      }
       if (curMood.finaleMix > 0.01 && surface !== 'mobile') {
-        const impasto = ensureImpastoPlate(assets);
-        ctx.save();
-        ctx.globalAlpha = clamp(curMood.finaleMix, 0, 1);
-        ctx.drawImage(impasto.canvas, 0, 0);
-        ctx.restore();
+        const impasto = isStatic ? stepImpastoBuild(assets, true) : assets.impastoPlate;
+        if (impasto) {
+          ctx.save();
+          ctx.globalAlpha = clamp(curMood.finaleMix, 0, 1);
+          ctx.drawImage(impasto.canvas, 0, 0);
+          ctx.restore();
 
-        drawImpastoLiveOverlay(
-          ctx,
-          w,
-          h,
-          t,
-          impasto.stars,
-          impasto.vortices,
-          curMood.finaleMix,
-        );
+          drawImpastoLiveOverlay(
+            ctx,
+            w,
+            h,
+            t,
+            impasto.stars,
+            impasto.vortices,
+            curMood.finaleMix,
+          );
+        }
       }
 
       ctx.restore();
@@ -453,34 +488,7 @@ export function HuashuChristmasCanvas({
       );
     };
 
-    const scheduleFinalePrebuild = (targetAssets: CachedSceneAssets) => {
-      cancelIdlePrebuild();
-      if (surface === 'mobile' || targetAssets.impastoPlate) return;
-      const run = () => {
-        idleHandle = 0;
-        if (!cancelled && assets === targetAssets && !targetAssets.impastoPlate) {
-          targetAssets.impastoPlate = buildStarryImpastoPlate(
-            targetAssets.w,
-            targetAssets.h,
-            targetAssets.quality,
-            1889,
-          );
-        }
-      };
-      const win = window as Window & {
-        requestIdleCallback?: (cb: () => void, opts?: { timeout: number }) => number;
-      };
-      if (win.requestIdleCallback) {
-        idleIsTimeout = false;
-        idleHandle = win.requestIdleCallback(run, { timeout: 2000 });
-      } else {
-        idleIsTimeout = true;
-        idleHandle = window.setTimeout(run, 300);
-      }
-    };
-
     assets = buildAssets();
-    scheduleFinalePrebuild(assets);
 
     // Static still-frame mode for `prefers-reduced-motion: reduce`
     const renderStaticStill = () => {
@@ -494,8 +502,8 @@ export function HuashuChristmasCanvas({
     const handleResize = () => {
       window.clearTimeout(resizeTimer);
       resizeTimer = window.setTimeout(() => {
+        disposeAssets(assets);
         assets = buildAssets();
-        scheduleFinalePrebuild(assets);
         if (reducedMotion) {
           renderStaticStill();
         }
@@ -507,10 +515,12 @@ export function HuashuChristmasCanvas({
       renderStaticStill();
       return () => {
         cancelled = true;
-        cancelIdlePrebuild();
         renderStillRef.current = null;
         window.clearTimeout(resizeTimer);
         window.removeEventListener('resize', handleResize);
+        disposeAssets(assets);
+        assets = null;
+        releaseCanvas(canvas);
       };
     }
 
@@ -522,9 +532,9 @@ export function HuashuChristmasCanvas({
     let elapsed = 0;
 
     const tick = (now: number) => {
-      if (document.hidden) {
+      rafId = 0;
+      if (document.hidden || cancelled) {
         lastNow = now;
-        rafId = window.requestAnimationFrame(tick);
         return;
       }
 
@@ -569,15 +579,34 @@ export function HuashuChristmasCanvas({
       rafId = window.requestAnimationFrame(tick);
     };
 
-    rafId = window.requestAnimationFrame(tick);
+    const handleVisibility = () => {
+      if (document.hidden) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else if (!cancelled && !rafId) {
+        lastNow = performance.now();
+        lastRenderNow = lastNow - minFrameMs;
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
+    if (!document.hidden) {
+      rafId = window.requestAnimationFrame(tick);
+    }
 
     return () => {
       cancelled = true;
-      cancelIdlePrebuild();
       renderStillRef.current = null;
-      window.cancelAnimationFrame(rafId);
+      if (rafId) window.cancelAnimationFrame(rafId);
       window.clearTimeout(resizeTimer);
       window.removeEventListener('resize', handleResize);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      disposeAssets(assets);
+      assets = null;
+      releaseCanvas(canvas);
     };
   }, [enabled, surface, reducedMotion]);
 

@@ -165,7 +165,7 @@ export function ThemeProvider({
     return () => controller.abort();
   }, [applyPreference]);
 
-  // Keep theme automatically synced from Socket.IO game:state & host:state broadcasts
+  // Keep theme automatically synced from the route's primary Socket.IO state channel
   useEffect(() => {
     const handleState = (state: PublicGameState | HostGameState) => {
       if (!state) return;
@@ -179,14 +179,13 @@ export function ThemeProvider({
       }
     };
 
-    socket.on('game:state', handleState);
-    socket.on('host:state', handleState);
+    const eventName = hostStudio ? 'host:state' : 'game:state';
+    socket.on(eventName, handleState);
 
     return () => {
-      socket.off('game:state', handleState);
-      socket.off('host:state', handleState);
+      socket.off(eventName, handleState);
     };
-  }, [applyPreference]);
+  }, [applyPreference, hostStudio]);
 
   // Reset manual override if route-level prop changes
   useEffect(() => {

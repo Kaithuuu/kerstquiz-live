@@ -40,8 +40,16 @@ export function looped(t, D, count, seed, make, draw) {
 /** Hugo's flicker, 0.74 to 1: a slow breath and a fast crackle. N(rate, seed) at the current time. */
 export const flicker = (N, s = 0) => 0.74 + 0.16 * N(7.3, 1 + s) + 0.1 * N(19, 2 + s);
 
+const hotFirstCache = new WeakMap();
 /** A fire ramp hot-first (H[0] white .. H[8] smouldering) from a palette dark to bright, any length. */
-export const hotFirst = (F) => [...F].reverse();
+export const hotFirst = (F) => {
+  let hit = hotFirstCache.get(F);
+  if (!hit) {
+    hit = [...F].reverse();
+    hotFirstCache.set(F, hit);
+  }
+  return hit;
+};
 
 /** Tongue layers [width share, height share, step of the hot-first ramp]: red rim, orange, yellow, white heart. */
 export const LAYERS = [[1, 1, 6], [0.76, 0.86, 4], [0.54, 0.68, 2], [0.3, 0.42, 0]];
@@ -250,6 +258,117 @@ export function simDraw(p, ps, H, layer) {
 }
 
 const SMOKE1 = hex("#5b5566");
+const burnCache = new Map();
+
+function getBurnPlan(T, o) {
+  const { H, D, S } = o;
+  const HC = o.height;
+  const W = o.spread ?? 6;
+  const smokeRate = o.smoke ?? 12;
+  const puffRate = o.puffs ?? 8;
+  const lickRate = o.licks ?? 4;
+  const emberRate = o.embers ?? 8;
+  const smokeSize = o.smokeSize ?? 3;
+  const sl = o.smokeLife ?? [1.6, 2.6];
+  const tKey = T.map((row) => row.join(",")).join(";");
+  const key = `${S}|${D}|${HC}|${W}|${smokeRate}|${puffRate}|${lickRate}|${emberRate}|${smokeSize}|${sl[0]}:${sl[1]}|${tKey}|${H.join(",")}`;
+  let plan = burnCache.get(key);
+  if (plan) return plan;
+
+  const SMOKE = mix(SMOKE1, H[6], 0.25);
+  const EMB = [H[1], H[2], H[4], H[6]];
+  const GLOW = mix(mix(H[3], H[4], 0.5), WHITE, 0.25);
+  const R = rng(S, 77);
+  const count = (rate) => Math.round(rate * D);
+  const TT = T.map(([dx, dy, h, w, back], i) => ({
+    dx: dx + R.range(-0.3, 0.3),
+    y: dy,
+    h: 2 + HC * h * R.range(0.92, 1.08),
+    w: w * R.range(0.92, 1.08),
+    back,
+    env: h,
+    n: (S * 7 + i) * 13,
+  }));
+
+  const smokeCount = count(smokeRate);
+  const smokeSpecs = new Array(smokeCount);
+  for (let i = 0; i < smokeCount; i++) {
+    const r = rng(S + 300, i);
+    const born = r.next() * D;
+    smokeSpecs[i] = {
+      born,
+      x: r.range(-W, W) * 0.7,
+      y: -HC * 0.8 - r.range(0, 6),
+      vx: r.range(-2, 2),
+      vy: -r.range(10, 17),
+      life: r.range(sl[0], sl[1]),
+      s: r.range(0.7, 1.1) * smokeSize,
+    };
+  }
+
+  const puffCount = TT.length * count(puffRate);
+  const puffSpecs = new Array(puffCount);
+  for (let j = 0; j < puffCount; j++) {
+    const r = rng(S + 200, j);
+    const born = r.next() * D;
+    const i = j % TT.length;
+    const fire = r.range(0.14, 0.3);
+    const smokes = r.chance(0.45);
+    puffSpecs[j] = {
+      born,
+      i,
+      fire,
+      smokes,
+      sl: r.range(0.8, 1.4),
+      ox: r.range(-1, 1),
+      oy: r.range(0, 4),
+      vx: r.range(-4, 4),
+      vy: -r.range(15, 30),
+      s: r.range(0.8, 1.6) * (0.8 + 0.6 * TT[i].env),
+      f: r.next(),
+      life: fire + (smokes ? 1.4 : 0),
+    };
+  }
+
+  const lickCount = TT.length * count(lickRate);
+  const lickSpecs = new Array(lickCount);
+  for (let j = 0; j < lickCount; j++) {
+    const r = rng(S + 220, j);
+    const born = r.next() * D;
+    const i = j % TT.length;
+    lickSpecs[j] = {
+      born,
+      i,
+      vx: r.range(-3, 3),
+      vy: -r.range(12, 22),
+      s: r.range(0.9, 1.6) * (0.8 + 0.5 * TT[i].env),
+      life: 0.26,
+    };
+  }
+
+  const emberCount = count(emberRate);
+  const emberSpecs = new Array(emberCount);
+  for (let i = 0; i < emberCount; i++) {
+    const r = rng(S + 500, i);
+    const born = r.next() * D;
+    emberSpecs[i] = {
+      born,
+      x: r.range(-W, W),
+      y: -r.range(HC * 0.3, HC * 0.8),
+      vx: r.range(-15, 15),
+      vy: -r.range(25, 60),
+      life: r.range(1.1, 2.4),
+      s: r.chance(0.15) ? 2 : r.range(1, 1.6),
+      a: r.range(0, 6.3),
+      b: r.range(0, 6.3),
+    };
+  }
+
+  plan = { SMOKE, EMB, GLOW, TT, smokeSpecs, puffSpecs, lickSpecs, emberSpecs };
+  if (burnCache.size >= 32) burnCache.delete(burnCache.keys().next().value);
+  burnCache.set(key, plan);
+  return plan;
+}
 
 /**
  * A fire for loops, drawn from t alone. Tongues T: [[dx, dy, height share, half-width, back row?], ...] from the
@@ -261,13 +380,13 @@ const SMOKE1 = hex("#5b5566");
  * Returns { tip(i, tt), fl (this frame's flicker) }.
  */
 export function burn(p, t, T, o) {
-  const { H, D, NL, S } = o, HC = o.height, X = o.x ?? 0, Y = o.y ?? 0, W = o.spread ?? 6, G = o.glow ?? 1;
+  const { H, D, NL, S } = o, HC = o.height, X = o.x ?? 0, Y = o.y ?? 0, G = o.glow ?? 1;
+  const wind = o.wind ?? 3;
+  const leanK = o.lean ?? 0.1;
+  const { SMOKE, EMB, GLOW, TT, smokeSpecs, puffSpecs, lickSpecs, emberSpecs } = getBurnPlan(T, o);
   const N = (rate, seed = 0, off = 0) => NL(t, rate, seed, off);
   const fla = (tt) => 0.74 + 0.16 * NL(tt, 7.3, S + 1) + 0.1 * NL(tt, 19, S + 2), fl = fla(t);
-  const SMOKE = mix(SMOKE1, H[6], 0.25), EMB = [H[1], H[2], H[4], H[6]], GLOW = mix(mix(H[3], H[4], 0.5), WHITE, 0.25);
-  const R = rng(S, 77), count = (rate) => Math.round(rate * D);
-  const TT = T.map(([dx, dy, h, w, back], i) => ({ dx: dx + R.range(-0.3, 0.3), y: dy, h: 2 + HC * h * R.range(0.92, 1.08), w: w * R.range(0.92, 1.08), back, env: h, n: (S * 7 + i) * 13 }));
-  const lean = (tt) => NL(tt, 0.67, S + 90) * (o.lean ?? 0.1);
+  const lean = (tt) => NL(tt, 0.67, S + 90) * leanK;
   const height = (i, tt) => {
     const { h, n } = TT[i], leap = Math.max(0, NL(tt, 2.6, n + 70) - 0.55) * 1.4;
     return (h + 0.25 * h * NL(tt, 3.3, n) + h * leap) * (0.9 + 0.1 * fla(tt));
@@ -283,37 +402,52 @@ export function burn(p, t, T, o) {
   };
 
   // the plume: each puff keeps the sway the plume had when it left, so the wiggle climbs it
-  looped(t, D, count(o.smoke ?? 12), S + 300, (r) => ({ x: r.range(-W, W) * 0.7, y: -HC * 0.8 - r.range(0, 6), vx: r.range(-2, 2), vy: -r.range(10, 17), life: r.range(...(o.smokeLife ?? [1.6, 2.6])), s: r.range(0.7, 1.1) * (o.smokeSize ?? 3) }), (q, age) => {
-    const [x, y] = drift(q.x, q.y, q.vx, q.vy, age, o.wind ?? 3, -20, 1.6, 1);
-    smokePuff(p, X + x + NL(t - age, 0.8, S + 60) * (1.5 + 2.5 * age), Y + y, 1 - age / q.life, q.s, SMOKE);
-  });
+  for (let i = 0; i < smokeSpecs.length; i++) {
+    const q = smokeSpecs[i];
+    for (let age = wrap(t - q.born, D); age < q.life; age += D) {
+      const [x, y] = drift(q.x, q.y, q.vx, q.vy, age, wind, -20, 1.6, 1);
+      smokePuff(p, X + x + NL(t - age, 0.8, S + 60) * (1.5 + 2.5 * age), Y + y, 1 - age / q.life, q.s, SMOKE);
+    }
+  }
   // flame puffs shed from the tips
   const puffs = [];
-  looped(t, D, TT.length * count(o.puffs ?? 8), S + 200, (r, j) => {
-    const i = j % TT.length, fire = r.range(0.14, 0.3), smokes = r.chance(0.45);
-    return { i, fire, smokes, sl: r.range(0.8, 1.4), ox: r.range(-1, 1), oy: r.range(0, 4), vx: r.range(-4, 4), vy: -r.range(15, 30), s: r.range(0.8, 1.6) * (0.8 + 0.6 * TT[i].env), f: r.next(), life: fire + (smokes ? 1.4 : 0) };
-  }, (q, age) => {
-    const [tx, ty] = tip(q.i, t - age);
-    const [x, y, vx, vy] = drift(tx + q.ox, ty + q.oy, q.vx, q.vy, Math.min(age, q.fire), 0, -95, 5, 3.2);
-    if (age < q.fire) return puffs.push([x, y, 1 - age / q.fire, q.s, q.f]);
-    if (age - q.fire > q.sl) return;
-    const [sx, sy] = drift(x, y, vx * 0.6, vy * 0.6 - 6, age - q.fire, o.wind ?? 3, -16, 1.6, 1.2);
-    smokePuff(p, sx, sy, 1 - (age - q.fire) / q.sl, q.s * 0.7, 0);
-  });
+  for (let j = 0; j < puffSpecs.length; j++) {
+    const q = puffSpecs[j];
+    for (let age = wrap(t - q.born, D); age < q.life; age += D) {
+      const [tx, ty] = tip(q.i, t - age);
+      const [x, y, vx, vy] = drift(tx + q.ox, ty + q.oy, q.vx, q.vy, Math.min(age, q.fire), 0, -95, 5, 3.2);
+      if (age < q.fire) {
+        puffs.push([x, y, 1 - age / q.fire, q.s, q.f]);
+        continue;
+      }
+      if (age - q.fire > q.sl) continue;
+      const [sx, sy] = drift(x, y, vx * 0.6, vy * 0.6 - 6, age - q.fire, wind, -16, 1.6, 1.2);
+      smokePuff(p, sx, sy, 1 - (age - q.fire) / q.sl, q.s * 0.7, 0);
+    }
+  }
   for (let i = 0; i < TT.length; i++) if (TT[i].back) tongueAt(i);
   for (let i = 0; i < TT.length; i++) if (!TT[i].back) tongueAt(i);
   o.mid?.(fl);
   // licks torn off the tips, rising and shrinking
-  looped(t, D, TT.length * count(o.licks ?? 4), S + 220, (r, j) => ({ i: j % TT.length, vx: r.range(-3, 3), vy: -r.range(12, 22), s: r.range(0.9, 1.6) * (0.8 + 0.5 * TT[j % TT.length].env), life: 0.26 }), (q, age) => {
-    const [tx, ty] = tip(q.i, t - age);
-    lick(p, tx + q.vx * age, ty - 2 + q.vy * age, 1 - age / q.life, q.s, H);
-  });
-  for (const [x, y, k, s, f] of puffs) firePuff(p, x, y, k, s, f, H);
+  for (let j = 0; j < lickSpecs.length; j++) {
+    const q = lickSpecs[j];
+    for (let age = wrap(t - q.born, D); age < q.life; age += D) {
+      const [tx, ty] = tip(q.i, t - age);
+      lick(p, tx + q.vx * age, ty - 2 + q.vy * age, 1 - age / q.life, q.s, H);
+    }
+  }
+  for (let i = 0; i < puffs.length; i++) {
+    const pf = puffs[i];
+    firePuff(p, pf[0], pf[1], pf[2], pf[3], pf[4], H);
+  }
   // embers carried up by the heat, wandering and cooling
-  looped(t, D, count(o.embers ?? 8), S + 500, (r) => ({ x: r.range(-W, W), y: -r.range(HC * 0.3, HC * 0.8), vx: r.range(-15, 15), vy: -r.range(25, 60), life: r.range(1.1, 2.4), s: r.chance(0.15) ? 2 : r.range(1, 1.6), a: r.range(0, 6.3), b: r.range(0, 6.3) }), (q, age) => {
-    const [x, y] = drift(q.x, q.y, q.vx, q.vy, age, 0, -30, 1.6, 1.6);
-    ember(p, X + x + 7 * (Math.sin(age * 2.3 + q.a) - Math.sin(q.a)), Y + y + 2 * (Math.sin(age * 3 + q.b) - Math.sin(q.b)), 1 - age / q.life, q.s, EMB, age * 40 + q.a);
-  });
+  for (let i = 0; i < emberSpecs.length; i++) {
+    const q = emberSpecs[i];
+    for (let age = wrap(t - q.born, D); age < q.life; age += D) {
+      const [x, y] = drift(q.x, q.y, q.vx, q.vy, age, 0, -30, 1.6, 1.6);
+      ember(p, X + x + 7 * (Math.sin(age * 2.3 + q.a) - Math.sin(q.a)), Y + y + 2 * (Math.sin(age * 3 + q.b) - Math.sin(q.b)), 1 - age / q.life, q.s, EMB, age * 40 + q.a);
+    }
+  }
   // light: a broad warm wash, lights on the flames, a hot heart at the base
   if (G > 0) {
     const R1 = o.glowR ?? 46, lx = X + lean(t) * 12;

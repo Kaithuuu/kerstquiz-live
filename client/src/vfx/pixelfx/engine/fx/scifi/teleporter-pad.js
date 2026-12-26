@@ -32,6 +32,7 @@ function ghosts(o, C) {
     const a = rn.range(0, TAU), r = Math.sqrt(rn.next()) * RX * IN * 0.9, star = i % 3 === 0;
     g.add(rn.range(0, D), star ? P.STAR : P.MOTE, Math.cos(a) * r, PY + Math.sin(a) * r * (RY / RX), rn.range(-4, 4), -rn.range(30, 75), rn.range(0.7, 1.3), rn.pick([WHITE, C[6], C[5]]), star ? rn.range(1.8, 3.4) : rn.range(0.6, 1.2));
   }
+  if (cache.size >= 16) cache.delete(cache.keys().next().value);
   cache.set(key, g);
   return g;
 }

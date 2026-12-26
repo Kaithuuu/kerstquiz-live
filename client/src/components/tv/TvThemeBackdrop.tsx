@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { useReducedMotionConfig } from 'framer-motion';
 import type { AppleColorMode, GamePhase, QuizThemeId } from '@shared/types';
 import {
@@ -25,7 +26,7 @@ export interface TvThemeBackdropProps {
  * - `christmas`: Huashu Art Motion real-time Ghibli watercolor & Van Gogh finale canvas + watercolor transition overlay
  * - `apple_studio`: Apple Keynote Liquid Glass Light Porcelain / Obsidian Titanium Pro studio aura
  */
-export function TvThemeBackdrop({
+export const TvThemeBackdrop = memo(function TvThemeBackdrop({
   themeId,
   appleColorMode,
   phase = 'LOBBY',
@@ -34,6 +35,7 @@ export function TvThemeBackdrop({
   enabled = true,
 }: TvThemeBackdropProps) {
   const prefersReducedMotion = useReducedMotionConfig();
+  if (!enabled) return null;
   const isLightMode = themeId === 'apple_studio' && appleColorMode === 'light';
   const isFinale =
     phase === 'FINALE_AWARDS' ||
@@ -186,30 +188,30 @@ export function TvThemeBackdrop({
       aria-hidden="true"
       className="pointer-events-none fixed inset-0 z-0 overflow-hidden"
     >
-      {/* Luminous Keynote studio mesh */}
+      {/* Luminous Keynote studio mesh (soft multi-stop radials without costly blur-3xl GPU passes) */}
       {isLightMode ? (
         <>
           <div
-            className="absolute -left-24 -top-24 h-[34rem] w-[34rem] rounded-full blur-3xl"
+            className="absolute -left-24 -top-24 h-[38rem] w-[38rem] rounded-full"
             style={{
               background: urgent
-                ? 'radial-gradient(circle, rgba(255,59,48,0.18), transparent 68%)'
-                : 'radial-gradient(circle, rgba(0,113,227,0.16), transparent 68%)',
+                ? 'radial-gradient(circle, rgba(255,59,48,0.16) 0%, rgba(255,59,48,0.06) 42%, transparent 72%)'
+                : 'radial-gradient(circle, rgba(0,113,227,0.15) 0%, rgba(0,113,227,0.05) 42%, transparent 72%)',
             }}
           />
           <div
-            className="absolute -right-24 top-12 h-[32rem] w-[32rem] rounded-full blur-3xl"
+            className="absolute -right-24 top-12 h-[36rem] w-[36rem] rounded-full"
             style={{
               background: isFinale
-                ? 'radial-gradient(circle, rgba(175,82,222,0.14), rgba(0,113,227,0.08) 52%, transparent 72%)'
-                : 'radial-gradient(circle, rgba(90,200,250,0.20), transparent 68%)',
+                ? 'radial-gradient(circle, rgba(175,82,222,0.13) 0%, rgba(0,113,227,0.06) 48%, transparent 74%)'
+                : 'radial-gradient(circle, rgba(90,200,250,0.18) 0%, rgba(90,200,250,0.06) 44%, transparent 72%)',
             }}
           />
           <div
-            className="absolute bottom-[-10rem] left-1/2 h-[28rem] w-[46rem] -translate-x-1/2 rounded-full blur-3xl"
+            className="absolute bottom-[-10rem] left-1/2 h-[30rem] w-[50rem] -translate-x-1/2 rounded-full"
             style={{
               background:
-                'radial-gradient(circle, rgba(255,255,255,0.85), rgba(0,113,227,0.06) 55%, transparent 75%)',
+                'radial-gradient(circle, rgba(255,255,255,0.82) 0%, rgba(0,113,227,0.05) 52%, transparent 76%)',
             }}
           />
           <DotPattern
@@ -227,7 +229,7 @@ export function TvThemeBackdrop({
               ease={65}
               color="#0071E3"
               vy={-0.05}
-              refreshKey={`apple-light-${phase}`}
+              refreshKey="apple-light"
             />
           )}
         </>
@@ -235,19 +237,19 @@ export function TvThemeBackdrop({
         <>
           {/* Obsidian Titanium Pro anodized sheen */}
           <div
-            className="absolute -left-24 -top-20 h-[36rem] w-[36rem] rounded-full blur-3xl"
+            className="absolute -left-24 -top-20 h-[40rem] w-[40rem] rounded-full"
             style={{
               background: urgent
-                ? 'radial-gradient(circle, rgba(255,69,58,0.22), transparent 68%)'
-                : 'radial-gradient(circle, rgba(41,151,255,0.18), transparent 68%)',
+                ? 'radial-gradient(circle, rgba(255,69,58,0.20) 0%, rgba(255,69,58,0.07) 44%, transparent 72%)'
+                : 'radial-gradient(circle, rgba(41,151,255,0.16) 0%, rgba(41,151,255,0.05) 44%, transparent 72%)',
             }}
           />
           <div
-            className="absolute -right-20 top-10 h-[34rem] w-[34rem] rounded-full blur-3xl"
+            className="absolute -right-20 top-10 h-[38rem] w-[38rem] rounded-full"
             style={{
               background: isFinale
-                ? 'radial-gradient(circle, rgba(191,90,242,0.20), rgba(100,210,255,0.10) 52%, transparent 72%)'
-                : 'radial-gradient(circle, rgba(100,210,255,0.13), transparent 68%)',
+                ? 'radial-gradient(circle, rgba(191,90,242,0.18) 0%, rgba(100,210,255,0.08) 48%, transparent 74%)'
+                : 'radial-gradient(circle, rgba(100,210,255,0.12) 0%, rgba(100,210,255,0.04) 44%, transparent 72%)',
             }}
           />
           <DotPattern
@@ -265,11 +267,11 @@ export function TvThemeBackdrop({
               ease={60}
               color="#64D2FF"
               vy={-0.05}
-              refreshKey={`apple-dark-${phase}`}
+              refreshKey="apple-dark"
             />
           )}
         </>
       )}
     </div>
   );
-}
+});

@@ -28,9 +28,13 @@ import {
 
 interface FinaleCeremonyProps {
   state: PublicGameState;
+  ambientFxEnabled?: boolean;
 }
 
-export function FinaleCeremony({ state }: FinaleCeremonyProps) {
+export function FinaleCeremony({
+  state,
+  ambientFxEnabled = true,
+}: FinaleCeremonyProps) {
   const prefersReducedMotion = useReducedMotionConfig();
   const { themeId, appleColorMode, theme, isLightMode } = useTheme();
   const tvCopy = getTvCopy(themeId, theme);
@@ -42,6 +46,7 @@ export function FinaleCeremony({ state }: FinaleCeremonyProps) {
 
   // Fire coordinated PixelFX + Sakuga finale cues on Awards & Podium reveals
   useEffect(() => {
+    if (!ambientFxEnabled) return;
     const isPub = isPixelFxThemeVariant(themeId);
     if (state.phase === 'FINALE_AWARDS') {
       if (isPub) emitPixelFx({ type: 'podium', surface: 'tv', intensity: 1.1 });
@@ -59,7 +64,7 @@ export function FinaleCeremony({ state }: FinaleCeremonyProps) {
         scale: isWinnerStep ? 1.25 : 1,
       });
     }
-  }, [state.phase, state.podiumStep, themeId, appleColorMode]);
+  }, [ambientFxEnabled, state.phase, state.podiumStep, themeId, appleColorMode]);
 
   const sorted = [...state.players].sort((a, b) => {
     if (a.rank !== b.rank) return a.rank - b.rank;
@@ -124,12 +129,14 @@ export function FinaleCeremony({ state }: FinaleCeremonyProps) {
 
     return (
       <div className="mx-auto flex min-h-full w-full max-w-6xl flex-col justify-center gap-5 overflow-y-auto px-6 py-4">
-        <ConfettiBurst
-          triggerKey="finale-awards"
-          mode="award"
-          themeId={themeId}
-          appleColorMode={appleColorMode}
-        />
+        {ambientFxEnabled && (
+          <ConfettiBurst
+            triggerKey="finale-awards"
+            mode="award"
+            themeId={themeId}
+            appleColorMode={appleColorMode}
+          />
+        )}
 
         <BlurFade duration={0.4} className="text-center">
           <span
@@ -201,20 +208,22 @@ export function FinaleCeremony({ state }: FinaleCeremonyProps) {
 
     return (
       <div className="mx-auto flex min-h-full w-full max-w-6xl flex-col justify-between gap-4 overflow-y-auto px-6 py-4">
-        <ConfettiBurst
-          triggerKey={
-            showFirst
-              ? 'podium-1'
-              : showSecond
-              ? 'podium-2'
-              : showThird
-              ? 'podium-3'
-              : false
-          }
-          mode={showFirst ? 'win' : 'podium'}
-          themeId={themeId}
-          appleColorMode={appleColorMode}
-        />
+        {ambientFxEnabled && (
+          <ConfettiBurst
+            triggerKey={
+              showFirst
+                ? 'podium-1'
+                : showSecond
+                ? 'podium-2'
+                : showThird
+                ? 'podium-3'
+                : false
+            }
+            mode={showFirst ? 'win' : 'podium'}
+            themeId={themeId}
+            appleColorMode={appleColorMode}
+          />
+        )}
 
         <BlurFade duration={0.4} className="text-center">
           <div
@@ -484,6 +493,7 @@ export function FinaleCeremony({ state }: FinaleCeremonyProps) {
           title={`${theme.badgeEmoji} ${tvCopy.finaleResultsTitle}`}
           subtitle={tvCopy.finaleResultsSubtitle}
           compact
+          ambientFxEnabled={ambientFxEnabled}
         />
       </div>
     </div>

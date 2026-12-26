@@ -1,5 +1,5 @@
-import { useMemo, type ReactNode } from 'react';
-import { motion, useReducedMotionConfig } from 'framer-motion';
+import { useMemo, type CSSProperties, type ReactNode } from 'react';
+import { useReducedMotionConfig } from 'framer-motion';
 
 export interface SparklesTextProps {
   text?: string;
@@ -51,7 +51,7 @@ export function SparklesText({
         y: `${Math.round(ry * 90)}%`,
         color: idx % 2 === 0 ? colors.first : colors.second,
         delay: Number((rs * 1.8).toFixed(2)),
-        duration: Number((1.4 + (1 - rs) * 1.2).toFixed(2)),
+        duration: Number((2.2 + (1 - rs) * 1.2).toFixed(2)),
         scale: Number((0.45 + rs * 0.65).toFixed(2)),
       };
     });
@@ -61,37 +61,29 @@ export function SparklesText({
     <span className={`relative inline-block ${className}`}>
       {!reducedMotion &&
         sparkles.map((sparkle) => (
-          <motion.svg
+          <svg
             key={sparkle.id}
             aria-hidden="true"
             viewBox="0 0 21 21"
             fill="none"
-            className="pointer-events-none absolute z-20 h-4 w-4"
-            style={{
-              left: sparkle.x,
-              top: sparkle.y,
-              marginLeft: '-0.5rem',
-              marginTop: '-0.5rem',
-            }}
-            initial={{ opacity: 0, scale: 0, rotate: 0 }}
-            animate={{
-              opacity: [0, 1, 0],
-              scale: [0, sparkle.scale, 0],
-              rotate: [0, 75, 150],
-            }}
-            transition={{
-              duration: sparkle.duration,
-              delay: sparkle.delay,
-              repeat: Infinity,
-              repeatDelay: 0.9,
-              ease: 'easeInOut',
-            }}
+            className="animate-sparkle-pop pointer-events-none absolute z-20 h-4 w-4 opacity-0 [animation-fill-mode:both]"
+            style={
+              {
+                left: sparkle.x,
+                top: sparkle.y,
+                marginLeft: '-0.5rem',
+                marginTop: '-0.5rem',
+                animationDuration: `${sparkle.duration}s`,
+                animationDelay: `${sparkle.delay}s`,
+                '--sparkle-scale': sparkle.scale,
+              } as CSSProperties
+            }
           >
             <path
               d="M10.5 0L12.7 8.3L21 10.5L12.7 12.7L10.5 21L8.3 12.7L0 10.5L8.3 8.3L10.5 0Z"
               fill={sparkle.color}
             />
-          </motion.svg>
+          </svg>
         ))}
       <span className="relative z-10">{children ?? text}</span>
     </span>

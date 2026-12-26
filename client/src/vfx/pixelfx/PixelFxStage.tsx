@@ -383,7 +383,11 @@ export const PixelFxStage: React.FC<PixelFxStageProps> = ({
 
     if (reducedMotion) {
       drawStaticReducedMotionFrame();
-      return;
+      return () => {
+        ambients = [];
+        canvas.width = 0;
+        canvas.height = 0;
+      };
     }
 
     const enqueueEvent = (event: PixelFxEventPayload) => {
@@ -422,29 +426,27 @@ export const PixelFxStage: React.FC<PixelFxStageProps> = ({
     }
 
     let hidden = typeof document !== 'undefined' ? document.hidden : false;
-    const onVisibility = () => {
-      hidden = document.hidden;
-    };
-    if (typeof document !== 'undefined') {
-      document.addEventListener('visibilitychange', onVisibility);
-    }
-
     let rafId = 0;
     let lastTime = performance.now();
-    // Cap pixel-art cadence to ~30fps on mobile and ~45fps on TV for classic snappy motion + low CPU
-    const minFrameMs = surface === 'mobile' ? 1000 / 32 : 1000 / 48;
+    // Match native pixel-art effect meta.fps (30fps on TV, 24fps on mobile) for crisp motion + Raspberry Pi efficiency
+    const minFrameMs = surface === 'mobile' ? 1000 / 24 : 1000 / 30;
     let accumMs = 0;
 
     const tick = (now: number) => {
+      rafId = 0;
+      if (hidden) {
+        lastTime = now;
+        return;
+      }
       rafId = window.requestAnimationFrame(tick);
       const rawMs = now - lastTime;
       lastTime = now;
-      if (pausedRef.current || hidden) return;
+      if (pausedRef.current) return;
 
       accumMs += Math.min(rawMs, 64);
-      if (accumMs < minFrameMs) return;
-      const dt = Math.min(0.05, accumMs / 1000);
-      accumMs = 0;
+      if (accumMs < minFrameMs - 1) return;
+      const dt = Math.min(0.06, accumMs / 1000);
+      accumMs = Math.max(0, accumMs - minFrameMs);
 
       // 1. Update ambient loops
       for (const a of ambients) {
@@ -559,15 +561,38 @@ export const PixelFxStage: React.FC<PixelFxStageProps> = ({
       ctx.putImageData(imgData, 0, 0);
     };
 
-    rafId = window.requestAnimationFrame(tick);
+    const onVisibility = () => {
+      hidden = document.hidden;
+      if (hidden) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else if (!rafId) {
+        lastTime = performance.now();
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+    if (typeof document !== 'undefined') {
+      document.addEventListener('visibilitychange', onVisibility);
+    }
+
+    if (!hidden) {
+      rafId = window.requestAnimationFrame(tick);
+    }
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      if (rafId) window.cancelAnimationFrame(rafId);
       unsubscribe();
       resizeObs?.disconnect();
       if (typeof document !== 'undefined') {
         document.removeEventListener('visibilitychange', onVisibility);
       }
+      activeBursts.length = 0;
+      pendingCues.length = 0;
+      ambients = [];
+      canvas.width = 0;
+      canvas.height = 0;
     };
   }, [variant, surface, reducedMotion]);
 

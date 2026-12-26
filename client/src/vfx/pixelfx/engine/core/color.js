@@ -30,14 +30,27 @@ export const luma = (c) => (0.299 * red(c) + 0.587 * green(c) + 0.114 * blue(c))
 
 /** A list of hex strings (dark to bright) to color numbers. */
 export const ramp = (list) => list.map(hex);
+const fitCache = new WeakMap();
 /**
  * Resample a ramp to exactly n steps, keeping its ends (the darkest and brightest stay put). Lets an effect
  * index steps by number (C[5]) whatever length of palette a caller passes.
  */
 export function fit(r, n) {
-  r = r.map(hex);
-  if (r.length === n) return r;
-  return Array.from({ length: n }, (_, i) => r[Math.round((i * (r.length - 1)) / Math.max(1, n - 1))]);
+  let byLen = fitCache.get(r);
+  if (byLen) {
+    const hit = byLen.get(n);
+    if (hit) return hit;
+  } else {
+    byLen = new Map();
+    fitCache.set(r, byLen);
+  }
+  const parsed = r.map(hex);
+  const res =
+    parsed.length === n
+      ? parsed
+      : Array.from({ length: n }, (_, i) => parsed[Math.round((i * (parsed.length - 1)) / Math.max(1, n - 1))]);
+  byLen.set(n, res);
+  return res;
 }
 /** The ramp step for t in 0..1, no blending: pixel art picks a color, it doesn't fade between two. */
 export const at = (r, t) => r[clamp(Math.floor(t * r.length), 0, r.length - 1)];

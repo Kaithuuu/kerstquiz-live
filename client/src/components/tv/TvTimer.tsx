@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from 'react';
+import { memo, useEffect, useRef, useState, type ReactNode } from 'react';
 import { motion, useReducedMotionConfig } from 'framer-motion';
 import { useTheme } from '../../theme';
 
@@ -26,7 +26,10 @@ function computeRemainingMs(
   return 0;
 }
 
-export function TvTimer({
+const RADIUS = 32;
+const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
+
+export const TvTimer = memo(function TvTimer({
   questionStartedAt,
   questionEndsAt,
   isPaused,
@@ -37,35 +40,52 @@ export function TvTimer({
 }: TvTimerProps) {
   const prefersReducedMotion = useReducedMotionConfig();
   const { themeId, isLightMode } = useTheme();
+  const circleRef = useRef<SVGCircleElement | null>(null);
+  const barRef = useRef<HTMLDivElement | null>(null);
 
-  const [remainingMs, setRemainingMs] = useState<number>(() =>
-    computeRemainingMs(questionEndsAt, isPaused, pausedRemainingMs)
+  const safeTotal = Math.max(1000, totalMs);
+  const initialRemMs = computeRemainingMs(
+    questionEndsAt,
+    isPaused,
+    pausedRemainingMs
+  );
+  const initialRatio = Math.max(0, Math.min(1, initialRemMs / safeTotal));
+
+  const [remainingSec, setRemainingSec] = useState<number>(() =>
+    Math.ceil(initialRemMs / 1000)
   );
 
   useEffect(() => {
-    const update = () => {
-      setRemainingMs(
-        computeRemainingMs(questionEndsAt, isPaused, pausedRemainingMs)
+    const sync = () => {
+      const rem = computeRemainingMs(
+        questionEndsAt,
+        isPaused,
+        pausedRemainingMs
       );
+      const ratio = Math.max(0, Math.min(1, rem / safeTotal));
+      if (circleRef.current) {
+        circleRef.current.style.strokeDashoffset = String(
+          CIRCUMFERENCE * (1 - ratio)
+        );
+      }
+      if (barRef.current) {
+        barRef.current.style.transform = `scaleX(${ratio})`;
+      }
+      const nextSec = Math.ceil(rem / 1000);
+      setRemainingSec((prev) => (prev === nextSec ? prev : nextSec));
     };
 
-    update();
+    sync();
     if (isPaused) {
       return;
     }
 
-    const id = window.setInterval(update, 80);
+    const id = window.setInterval(sync, 100);
     return () => window.clearInterval(id);
-  }, [questionStartedAt, questionEndsAt, isPaused, pausedRemainingMs]);
+  }, [questionStartedAt, questionEndsAt, isPaused, pausedRemainingMs, safeTotal]);
 
-  const safeTotal = Math.max(1000, totalMs);
-  const ratio = Math.max(0, Math.min(1, remainingMs / safeTotal));
-  const remainingSec = Math.ceil(remainingMs / 1000);
   const isUrgent = remainingSec <= 5 && remainingSec > 0 && !isPaused;
-
-  const radius = 32;
-  const circumference = 2 * Math.PI * radius;
-  const strokeDashoffset = circumference * (1 - ratio);
+  const strokeDashoffset = CIRCUMFERENCE * (1 - initialRatio);
 
   // Theme-calibrated ring colors
   const ringFill = isLightMode
@@ -142,20 +162,21 @@ export function TvTimer({
               <circle
                 cx="40"
                 cy="40"
-                r={radius}
+                r={RADIUS}
                 fill={ringFill}
                 stroke={ringTrack}
                 strokeWidth="6"
               />
               <circle
+                ref={circleRef}
                 cx="40"
                 cy="40"
-                r={radius}
+                r={RADIUS}
                 fill="none"
                 stroke={activeStroke}
                 strokeWidth="6"
                 strokeLinecap="round"
-                strokeDasharray={circumference}
+                strokeDasharray={CIRCUMFERENCE}
                 strokeDashoffset={strokeDashoffset}
                 className="transition-[stroke-dashoffset] duration-100 ease-linear"
               />
@@ -189,10 +210,11 @@ export function TvTimer({
         aria-hidden="true"
       >
         <div
-          style={{ transform: `scaleX(${ratio})` }}
+          ref={barRef}
+          style={{ transform: `scaleX(${initialRatio})` }}
           className={`h-full w-full origin-left rounded-full transition-transform duration-100 ease-linear will-change-transform ${progressGradientClass}`}
         />
       </div>
     </div>
   );
-}
+});

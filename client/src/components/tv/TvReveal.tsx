@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { memo, useEffect } from 'react';
 import { motion, useReducedMotionConfig } from 'framer-motion';
 import { CheckCircle2, XCircle, Lightbulb, Target } from 'lucide-react';
 import type { GradedAnswerRecord, PublicGameState } from '@shared/types';
@@ -23,6 +23,7 @@ import {
 
 interface TvRevealProps {
   state: PublicGameState;
+  ambientFxEnabled?: boolean;
 }
 
 const SLIDER_LANE_STEM_CLASSES = [
@@ -85,7 +86,7 @@ function layoutSliderPins(
   return { pins, maxLane };
 }
 
-export function TvReveal({ state }: TvRevealProps) {
+export const TvReveal = memo(function TvReveal({ state, ambientFxEnabled = true }: TvRevealProps) {
   const prefersReducedMotion = useReducedMotionConfig();
   const { themeId, appleColorMode, theme, isLightMode } = useTheme();
   const q = state.question;
@@ -98,7 +99,7 @@ export function TvReveal({ state }: TvRevealProps) {
 
   // Coordinated PixelFX & Sakuga VFX on Question Reveal & Power-Up Duels
   useEffect(() => {
-    if (!questionId || !reveal) return;
+    if (!questionId || !reveal || !ambientFxEnabled) return;
 
     const isPub = isPixelFxThemeVariant(themeId);
     if (anyCorrect) {
@@ -132,7 +133,7 @@ export function TvReveal({ state }: TvRevealProps) {
     return () => window.clearTimeout(timer);
     // Fire once per question reveal & theme
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [questionId, themeId, appleColorMode]);
+  }, [questionId, themeId, appleColorMode, ambientFxEnabled]);
 
   if (!q || !reveal) return null;
 
@@ -871,7 +872,7 @@ export function TvReveal({ state }: TvRevealProps) {
                       key={`${po.powerUpId}-${po.playerId}-${idx}`}
                       className={`flex items-center gap-3 rounded-xl border px-3.5 py-2.5 text-xs sm:text-sm ${cardToneClass}`}
                     >
-                      {isPubTheme ? (
+                      {isPubTheme && ambientFxEnabled ? (
                         <div className="relative shrink-0 overflow-hidden rounded-lg border border-white/15 bg-black/45">
                           <PixelFxShowcase
                             preset={puFx.showcasePreset}
@@ -991,4 +992,4 @@ export function TvReveal({ state }: TvRevealProps) {
       </div>
     </div>
   );
-}
+});

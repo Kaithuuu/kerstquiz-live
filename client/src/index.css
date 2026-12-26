@@ -585,8 +585,8 @@
 :root[data-theme="apple_studio"]:not([data-host-studio="true"]) .theme-glass,
 :root[data-theme="apple_studio"]:not([data-host-studio="true"]) .apple-liquid-glass {
   background: var(--theme-glass-bg);
-  backdrop-filter: blur(22px) saturate(175%);
-  -webkit-backdrop-filter: blur(22px) saturate(175%);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
 }
 
 .theme-chalkboard-surface {
@@ -645,8 +645,8 @@
 }
 
 :root[data-theme="apple_studio"]:not([data-host-studio="true"]) .theme-surface-card {
-  backdrop-filter: blur(22px) saturate(180%);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(12px) saturate(140%);
+  -webkit-backdrop-filter: blur(12px) saturate(140%);
 }
 
 @media (pointer: coarse) {
@@ -785,17 +785,37 @@
 }
 
 .fairy-bulb {
-  will-change: opacity, transform;
+  contain: layout style paint;
 }
 
-:root[data-tv-stage="true"] .fairy-bulb {
+:root[data-tv-stage="true"]:not([data-ambient-fx="off"]) .fairy-bulb {
   animation: fairy-pulse var(--fairy-duration, 1.9s) ease-in-out var(--fairy-delay, 0s) infinite;
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .fairy-bulb {
+  :root:not([data-ambient-fx="off"]) .fairy-bulb {
     animation: fairy-pulse var(--fairy-duration, 1.9s) ease-in-out var(--fairy-delay, 0s) infinite;
   }
+}
+
+/* Strip GPU backdrop-filter passes on Host console and when TV Sfeer-effecten is OFF */
+:root[data-host-studio="true"] *,
+:root[data-ambient-fx="off"] * {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+:root[data-ambient-fx="off"] .animate-pulse,
+:root[data-ambient-fx="off"] .animate-bounce,
+:root[data-ambient-fx="off"] .animate-border-beam,
+:root[data-ambient-fx="off"] .animate-shimmer-slide,
+:root[data-ambient-fx="off"] .animate-spin-around,
+:root[data-ambient-fx="off"] .animate-marquee,
+:root[data-ambient-fx="off"] .animate-marquee-vertical,
+:root[data-ambient-fx="off"] .animate-pulse-soft,
+:root[data-ambient-fx="off"] .animate-grid-scroll,
+:root[data-ambient-fx="off"] .animate-sparkle-pop {
+  animation: none !important;
 }
 
 /* ============================================================================

@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
 import { Globe, Wifi, Users, Sparkles } from 'lucide-react';
@@ -65,7 +66,7 @@ function PlayerLobbyTile({
   );
 }
 
-export function TvLobby({ state }: TvLobbyProps) {
+export const TvLobby = memo(function TvLobby({ state }: TvLobbyProps) {
   const prefersReducedMotion = useReducedMotionConfig();
   const { themeId, theme, isLightMode } = useTheme();
   const tvCopy = getTvCopy(themeId, theme);
@@ -263,7 +264,7 @@ export function TvLobby({ state }: TvLobbyProps) {
               </div>
             ) : useMarqueeLayout ? (
               <div className="flex flex-1 flex-col justify-center gap-3 overflow-hidden">
-                <Marquee durationSec={28} pauseOnHover gap="0.75rem">
+                <Marquee repeat={2} durationSec={28} pauseOnHover gap="0.75rem">
                   {state.players.slice(0, marqueeSplit).map((player) => (
                     <PlayerLobbyTile
                       key={player.id}
@@ -274,7 +275,7 @@ export function TvLobby({ state }: TvLobbyProps) {
                     />
                   ))}
                 </Marquee>
-                <Marquee reverse durationSec={32} pauseOnHover gap="0.75rem">
+                <Marquee repeat={2} reverse durationSec={32} pauseOnHover gap="0.75rem">
                   {state.players.slice(marqueeSplit).map((player) => (
                     <PlayerLobbyTile
                       key={player.id}
@@ -313,4 +314,4 @@ export function TvLobby({ state }: TvLobbyProps) {
       </div>
     </div>
   );
-}
+});

@@ -18,6 +18,20 @@ export interface NumberTickerProps {
   className?: string;
 }
 
+const FORMATTER_CACHE = new Map<string, Intl.NumberFormat>();
+function getNumberFormatter(locale: string, decimalPlaces: number): Intl.NumberFormat {
+  const key = `${locale}:${decimalPlaces}`;
+  let fmt = FORMATTER_CACHE.get(key);
+  if (!fmt) {
+    fmt = new Intl.NumberFormat(locale, {
+      minimumFractionDigits: decimalPlaces,
+      maximumFractionDigits: decimalPlaces,
+    });
+    FORMATTER_CACHE.set(key, fmt);
+  }
+  return fmt;
+}
+
 export function NumberTicker({
   value,
   startValue = 0,
@@ -45,11 +59,7 @@ export function NumberTicker({
   });
 
   const formatter = useMemo(
-    () =>
-      new Intl.NumberFormat(locale, {
-        minimumFractionDigits: decimalPlaces,
-        maximumFractionDigits: decimalPlaces,
-      }),
+    () => getNumberFormatter(locale, decimalPlaces),
     [locale, decimalPlaces]
   );
 
@@ -70,9 +80,14 @@ export function NumberTicker({
 
     if (!isInView) return;
 
+    if (delay <= 0) {
+      motionValue.set(targetNumeric);
+      return;
+    }
+
     const timer = window.setTimeout(() => {
       motionValue.set(targetNumeric);
-    }, Math.max(0, delay * 1000));
+    }, delay * 1000);
 
     return () => window.clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps

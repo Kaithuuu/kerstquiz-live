@@ -105,9 +105,28 @@ export function HuashuPreviewCanvas({
       );
     };
 
+    const releaseAll = () => {
+      paperTile.width = 0;
+      paperTile.height = 0;
+      goldTile.width = 0;
+      goldTile.height = 0;
+      winterPlate.canvas.width = 0;
+      winterPlate.canvas.height = 0;
+      filigreePlate.canvas.width = 0;
+      filigreePlate.canvas.height = 0;
+      sweepScratch.width = 0;
+      sweepScratch.height = 0;
+      for (const sp of evergreenSprites) {
+        sp.width = 0;
+        sp.height = 0;
+      }
+      canvas.width = 0;
+      canvas.height = 0;
+    };
+
     if (reducedMotion) {
       drawStill(1.05);
-      return;
+      return releaseAll;
     }
 
     let rafId = 0;
@@ -116,23 +135,42 @@ export function HuashuPreviewCanvas({
     const minFrameMs = 1000 / 30; // Calm 30fps for tiny Host selector banner
 
     const tick = (now: number) => {
-      if (!document.hidden && now - lastDraw >= minFrameMs) {
+      rafId = 0;
+      if (document.hidden) {
+        lastDraw = now;
+        return;
+      }
+      if (now - lastDraw >= minFrameMs) {
         const dt = Math.min((now - lastDraw) / 1000, 0.1);
         lastDraw = now;
         elapsed += dt;
         drawStill(elapsed);
-      } else if (document.hidden) {
-        lastDraw = now;
       }
-
       rafId = window.requestAnimationFrame(tick);
     };
 
+    const handleVisibility = () => {
+      if (document.hidden) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+      } else if (!rafId) {
+        lastDraw = performance.now();
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+
     drawStill(elapsed);
-    rafId = window.requestAnimationFrame(tick);
+    if (!document.hidden) {
+      rafId = window.requestAnimationFrame(tick);
+    }
 
     return () => {
-      window.cancelAnimationFrame(rafId);
+      if (rafId) window.cancelAnimationFrame(rafId);
+      document.removeEventListener('visibilitychange', handleVisibility);
+      releaseAll();
     };
   }, [width, height, reducedMotion]);
 

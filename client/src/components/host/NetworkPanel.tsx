@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   Check,
   Copy,
@@ -32,6 +32,15 @@ export function NetworkPanel({
 }: NetworkPanelProps) {
   const [tunnelBusy, setTunnelBusy] = useState(false);
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
+  const copiedTimerRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (copiedTimerRef.current !== null) {
+        window.clearTimeout(copiedTimerRef.current);
+      }
+    };
+  }, []);
 
   const info: NetworkInfo = {
     ...hostState.networkInfo,
@@ -48,7 +57,13 @@ export function NetworkPanel({
     try {
       await navigator.clipboard.writeText(value);
       setCopiedKey(key);
-      window.setTimeout(() => setCopiedKey(null), 1800);
+      if (copiedTimerRef.current !== null) {
+        window.clearTimeout(copiedTimerRef.current);
+      }
+      copiedTimerRef.current = window.setTimeout(() => {
+        copiedTimerRef.current = null;
+        setCopiedKey(null);
+      }, 1800);
       onNotify?.('Link gekopieerd naar klembord!', 'success');
     } catch {
       onNotify?.('Kopiëren mislukt — selecteer de link handmatig.', 'error');
