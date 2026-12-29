@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
-import { Pencil, UserPlus } from 'lucide-react';
+import { CircleHelp, Pencil, UserPlus } from 'lucide-react';
 import type {
   AnswerPayload,
   Player,
@@ -21,6 +21,8 @@ import { PowerUpBar } from '../components/player/PowerUpBar';
 import { PlayerThemeBackdrop } from '../components/player/PlayerThemeBackdrop';
 import { PlayerTactileToggle } from '../components/player/PlayerTactileToggle';
 import { PlayerTimer } from '../components/player/PlayerTimer';
+import { HowToPlay } from '../components/player/HowToPlay';
+import { diceLabel } from '../lib/labels';
 import {
   getNamePlaceholder,
   getPlayerCardClass,
@@ -181,6 +183,7 @@ export function PlayerView() {
   const [profileSaving, setProfileSaving] = useState(false);
   const [profileError, setProfileError] = useState<string | null>(null);
   const [switchConfirmOpen, setSwitchConfirmOpen] = useState(false);
+  const [howToOpen, setHowToOpen] = useState(false);
   const editNameInputId = useId();
 
   // Per-question submitted answer map (persisted in sessionStorage)
@@ -327,7 +330,7 @@ export function PlayerView() {
       costPaid: number;
     }) => {
       pushToast(
-        `🎲 ${data.playerName} gooide de vraag weg voor "${data.category}" (kost ${data.costPaid})!`,
+        `🎲 ${data.playerName} koos een andere vraag: "${data.category}"`,
         'warning'
       );
     };
@@ -430,6 +433,8 @@ export function PlayerView() {
       setEditingProfile(false);
       setSwitchConfirmOpen(false);
     }
+    // The clock is running: don't let the explanation cover the question
+    if (gameState?.phase === 'QUESTION_ACTIVE') setHowToOpen(false);
   }, [gameState?.phase]);
 
   const currentPlayer: Player | null = useMemo(() => {
@@ -466,6 +471,7 @@ export function PlayerView() {
         }
         setPlayerId(res.data.playerId);
         setGameState(res.data.state);
+        setHowToOpen(res.data.state.phase !== 'QUESTION_ACTIVE');
       } else {
         playerTactileAudio.trigger('wrong', themeId);
         setJoinError(res.error || 'Kon niet deelnemen aan de quiz.');
@@ -586,7 +592,7 @@ export function PlayerView() {
         if (res.ok) {
           resolve(true);
         } else {
-          const msg = res.error || 'Reroll niet mogelijk.';
+          const msg = res.error || 'Andere vraag kiezen lukt nu niet.';
           if (
             msg.toLowerCase().includes('reserve') ||
             msg.toLowerCase().includes('categorie') ||
@@ -709,7 +715,7 @@ export function PlayerView() {
         return (
           <div
             key={t.id}
-            className={`pointer-events-auto rounded-2xl border px-4 py-2.5 text-center text-xs font-bold shadow-xl backdrop-blur-md ${cls}`}
+            className={`pointer-events-auto rounded-2xl border px-4 py-2.5 text-center text-sm font-bold shadow-xl backdrop-blur-md ${cls}`}
           >
             {t.message}
           </div>
@@ -739,7 +745,7 @@ export function PlayerView() {
           <h1 className="mt-3 font-display text-2xl font-bold text-theme-accent">
             Opnieuw verbinden...
           </h1>
-          <p className="mt-2 text-sm text-theme-secondary">
+          <p className="mt-2 text-base text-theme-secondary">
             Even je plek in {quizDisplayTitle} ophalen
           </p>
         </div>
@@ -767,9 +773,9 @@ export function PlayerView() {
 
         <div className="relative z-10 mx-auto w-full max-w-md space-y-4">
           <header className="space-y-2.5 text-center">
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div
-                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-xs font-bold ${
+                className={`inline-flex items-center gap-2 rounded-full border px-3 py-1.5 text-sm font-bold ${
                   isLightMode
                     ? 'border-black/10 bg-white/85 text-theme-primary shadow-sm'
                     : 'border-theme-accent/35 bg-theme-surface/80 text-theme-accent'
@@ -790,7 +796,7 @@ export function PlayerView() {
                 <span className="mr-1.5">{theme.badgeEmoji}</span>
                 {quizDisplayTitle}
               </h1>
-              <p className="mt-1 text-sm text-theme-secondary">
+              <p className="mt-1 text-base text-theme-secondary">
                 Kies je naam en kies of teken je eigen avatar!
               </p>
             </div>
@@ -818,7 +824,7 @@ export function PlayerView() {
                 <div className="min-w-0 flex-1">
                   <label
                     htmlFor="player-name"
-                    className="block text-xs font-bold tracking-wide text-theme-accent"
+                    className="block text-sm font-bold tracking-wide text-theme-accent"
                   >
                     Jouw naam
                   </label>
@@ -851,7 +857,7 @@ export function PlayerView() {
             {joinError && (
               <div
                 role="alert"
-                className={`rounded-2xl border px-4 py-3 text-center text-sm font-bold ${getSemanticToneClass(
+                className={`rounded-2xl border px-4 py-3 text-center text-base font-bold ${getSemanticToneClass(
                   'danger',
                   isLightMode
                 )}`}
@@ -921,7 +927,7 @@ export function PlayerView() {
               <AvatarBadge avatar={currentPlayer.avatar} size="sm" />
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
-                  <span className="truncate text-sm font-extrabold text-theme-primary">
+                  <span className="truncate text-base font-extrabold text-theme-primary">
                     {currentPlayer.name}
                   </span>
                   {!connected && (
@@ -931,8 +937,8 @@ export function PlayerView() {
                     />
                   )}
                 </div>
-                <div className="text-xs font-semibold text-theme-muted">
-                  Plek #{currentPlayer.rank || '—'}
+                <div className="text-sm font-semibold text-theme-muted">
+                  Plaats {currentPlayer.rank || '—'}
                 </div>
               </div>
             </div>
@@ -940,7 +946,7 @@ export function PlayerView() {
             <div className="flex shrink-0 items-center gap-1.5">
               {currentPlayer.streak >= 2 && (
                 <span
-                  className={`inline-flex items-center gap-0.5 rounded-xl border px-2 py-1 text-xs font-extrabold ${getSemanticToneClass(
+                  className={`inline-flex items-center gap-0.5 rounded-xl border px-2 py-1 text-sm font-extrabold ${getSemanticToneClass(
                     'streak',
                     isLightMode
                   )}`}
@@ -949,30 +955,46 @@ export function PlayerView() {
                 </span>
               )}
               <span
-                className={`inline-flex items-center gap-0.5 rounded-xl border px-2 py-1 text-xs font-extrabold ${getSemanticToneClass(
+                className={`inline-flex items-center gap-0.5 rounded-xl border px-2 py-1 text-sm font-extrabold ${getSemanticToneClass(
                   'info',
                   isLightMode
                 )}`}
               >
-                🎲 ×{currentPlayer.rerollsLeft}
+                <span className="sr-only">
+                  Je hebt nog {diceLabel(currentPlayer.rerollsLeft)}
+                </span>
+                <span aria-hidden="true">🎲 {currentPlayer.rerollsLeft}</span>
               </span>
               <span
-                className={`inline-flex items-center gap-1 rounded-xl border px-2 py-1 text-xs font-extrabold ${
+                className={`inline-flex items-center gap-1 rounded-xl border px-2 py-1 text-sm font-extrabold ${
                   isLightMode
                     ? 'border-theme-accent/35 bg-theme-accent/12 text-theme-accent'
                     : 'border-theme-accent/50 bg-theme-accent/20 text-theme-accent'
                 }`}
               >
-                <span>⭐</span>
+                <span aria-hidden="true">⭐</span>
                 <NumberTicker value={currentPlayer.score} />
+                <span className="sr-only">punten</span>
               </span>
-              <PlayerTactileToggle />
+              <button
+                type="button"
+                aria-label="Uitleg: zo werkt de quiz"
+                onClick={() => {
+                  playerTactileAudio.trigger('tap', themeId);
+                  setHowToOpen(true);
+                }}
+                className={`inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${getPlayerSecondaryBtnClass(
+                  isLightMode
+                )}`}
+              >
+                <CircleHelp aria-hidden="true" className="h-6 w-6" />
+              </button>
             </div>
           </div>
 
           {phase === 'QUESTION_ACTIVE' && gameState && question && (
             <div
-              className={`mt-2 flex items-center justify-between gap-2 border-t pt-2 text-xs font-bold ${
+              className={`mt-2 flex items-center justify-between gap-2 border-t pt-2 text-sm font-bold ${
                 isLightMode ? 'border-black/10' : 'border-[var(--border-subtle)]'
               }`}
             >
@@ -984,11 +1006,12 @@ export function PlayerView() {
                       : 'bg-theme-elevated/85 text-theme-primary'
                   }`}
                 >
-                  V{gameState.globalQuestionIndex + 1}/{gameState.totalQuestions}
+                  Vraag {gameState.globalQuestionIndex + 1} van{' '}
+                  {gameState.totalQuestions}
                 </span>
                 {question.category && (
                   <span
-                    className={`max-w-[136px] truncate rounded-lg px-2 py-0.5 ${
+                    className={`rounded-lg px-2 py-0.5 ${
                       isLightMode
                         ? 'bg-theme-accent/12 text-theme-accent'
                         : 'bg-theme-accent/15 text-theme-accent'
@@ -1004,7 +1027,7 @@ export function PlayerView() {
                       isLightMode
                     )}`}
                   >
-                    🎲 {gameState.currentSlotRerollCount}×
+                    🎲 {gameState.currentSlotRerollCount}× gewisseld
                   </span>
                 )}
               </div>
@@ -1044,13 +1067,21 @@ export function PlayerView() {
         <div
           role="status"
           aria-live="polite"
-          className={`sticky top-[56px] z-30 border-b px-4 py-2 text-center text-xs font-bold backdrop-blur ${getSemanticToneClass(
+          className={`sticky top-[64px] z-30 border-b px-4 py-2 text-center text-sm font-bold backdrop-blur ${getSemanticToneClass(
             'danger',
             isLightMode
           )}`}
         >
           Verbinding verbroken — automatisch opnieuw verbinden...
         </div>
+      )}
+
+      {gameState && (
+        <HowToPlay
+          open={howToOpen}
+          onClose={() => setHowToOpen(false)}
+          settings={gameState.settings}
+        />
       )}
 
       <main className="relative z-10 mx-auto w-full max-w-lg px-4 pt-5">
@@ -1082,7 +1113,7 @@ export function PlayerView() {
                     <div className="min-w-0 flex-1">
                       <label
                         htmlFor={editNameInputId}
-                        className="block text-xs font-bold tracking-wide text-theme-accent"
+                        className="block text-sm font-bold tracking-wide text-theme-accent"
                       >
                         Jouw naam
                       </label>
@@ -1113,7 +1144,7 @@ export function PlayerView() {
                   {profileError && (
                     <div
                       role="alert"
-                      className={`rounded-2xl border px-4 py-3 text-center text-sm font-bold ${getSemanticToneClass(
+                      className={`rounded-2xl border px-4 py-3 text-center text-base font-bold ${getSemanticToneClass(
                         'danger',
                         isLightMode
                       )}`}
@@ -1131,7 +1162,7 @@ export function PlayerView() {
                         setEditingProfile(false);
                         setProfileError(null);
                       }}
-                      className={`inline-flex min-h-[48px] flex-1 items-center justify-center rounded-2xl px-4 py-2.5 text-sm font-bold transition disabled:opacity-50 ${getPlayerSecondaryBtnClass(
+                      className={`inline-flex min-h-[48px] flex-1 items-center justify-center rounded-2xl px-4 py-2.5 text-base font-bold transition disabled:opacity-50 ${getPlayerSecondaryBtnClass(
                         isLightMode
                       )}`}
                     >
@@ -1143,7 +1174,7 @@ export function PlayerView() {
                       themeId={themeId}
                       appleMode={appleColorMode}
                       disabled={profileSaving || !connected}
-                      className={`inline-flex min-h-[48px] flex-1 items-center justify-center rounded-2xl px-4 py-2.5 text-sm font-extrabold transition disabled:opacity-50 ${getPlayerPrimaryCtaClass(
+                      className={`inline-flex min-h-[48px] flex-1 items-center justify-center rounded-2xl px-4 py-2.5 text-base font-extrabold transition disabled:opacity-50 ${getPlayerPrimaryCtaClass(
                         themeId,
                         isLightMode
                       )}`}
@@ -1165,7 +1196,7 @@ export function PlayerView() {
                   </div>
                   <div>
                     <span
-                      className={`inline-block rounded-full border px-3 py-1 text-xs font-bold ${getSemanticToneClass(
+                      className={`inline-block rounded-full border px-3 py-1 text-sm font-bold ${getSemanticToneClass(
                         'success',
                         isLightMode
                       )}`}
@@ -1175,13 +1206,13 @@ export function PlayerView() {
                     <h2 className="mt-2 font-display text-2xl font-extrabold text-theme-primary">
                       Welkom, {currentPlayer.name}!
                     </h2>
-                    <p className="mt-1.5 text-sm text-theme-secondary">
+                    <p className="mt-1.5 text-base text-theme-secondary">
                       {theme.copy.waitingForHost}
                     </p>
                   </div>
 
                   <div
-                    className={`rounded-2xl px-4 py-3 text-xs font-semibold ${getPlayerSubtleWellClass(
+                    className={`rounded-2xl px-4 py-3 text-sm font-semibold ${getPlayerSubtleWellClass(
                       isLightMode
                     )}`}
                   >
@@ -1189,10 +1220,24 @@ export function PlayerView() {
                     {(gameState?.players.length ?? 1) === 1
                       ? 'speler'
                       : 'spelers'}{' '}
-                    in de lobby • 🎲 {currentPlayer.rerollsLeft} rerolls
+                    doen mee
                   </div>
 
                   <div className="flex flex-col gap-2.5 pt-1">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playerTactileAudio.trigger('tap', themeId);
+                        setHowToOpen(true);
+                      }}
+                      className={`inline-flex min-h-[52px] w-full items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-base font-extrabold ${getPlayerPrimaryCtaClass(
+                        themeId,
+                        isLightMode
+                      )}`}
+                    >
+                      <CircleHelp aria-hidden="true" className="h-5 w-5" />
+                      <span>Zo werkt de quiz</span>
+                    </button>
                     <SakugaButton
                       type="button"
                       sakugaPreset="click"
@@ -1200,7 +1245,7 @@ export function PlayerView() {
                       appleMode={appleColorMode}
                       fxScale={0.8}
                       onClick={handleOpenProfileEdit}
-                      className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border px-4 py-2.5 text-sm font-bold transition ${
+                      className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl border px-4 py-2.5 text-base font-bold transition ${
                         isLightMode
                           ? 'border-theme-accent/35 bg-theme-accent/10 text-theme-accent hover:bg-theme-accent/16'
                           : 'border-theme-accent/40 bg-theme-deep/75 text-theme-accent hover:bg-theme-elevated'
@@ -1216,7 +1261,7 @@ export function PlayerView() {
                         playerTactileAudio.trigger('tap', themeId);
                         setSwitchConfirmOpen(true);
                       }}
-                      className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-xs font-bold transition ${getPlayerSecondaryBtnClass(
+                      className={`inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-bold transition ${getPlayerSecondaryBtnClass(
                         isLightMode
                       )}`}
                     >
@@ -1259,7 +1304,7 @@ export function PlayerView() {
                 />
                 <div className="space-y-3">
                   <span
-                    className={`inline-block rounded-full border px-4 py-1 text-xs font-extrabold tracking-wide ${
+                    className={`inline-block rounded-full border px-4 py-1 text-sm font-extrabold tracking-wide ${
                       isLightMode
                         ? 'border-theme-accent/30 bg-theme-accent/10 text-theme-accent'
                         : 'border-theme-accent/40 bg-theme-accent/15 text-theme-accent'
@@ -1272,14 +1317,14 @@ export function PlayerView() {
                     {gameState.currentRoundTitle || 'Nieuwe Ronde'}
                   </h2>
                   {gameState.currentRoundSubtitle && (
-                    <p className="text-sm text-theme-secondary">
+                    <p className="text-base text-theme-secondary">
                       {gameState.currentRoundSubtitle}
                     </p>
                   )}
                   {(!gameState.settings.powerUpsEnabled ||
                     !powerUpState?.enabled) && (
                     <div
-                      className={`inline-block rounded-full border px-3.5 py-1 text-xs font-bold ${getSemanticToneClass(
+                      className={`inline-block rounded-full border px-3.5 py-1 text-sm font-bold ${getSemanticToneClass(
                         'success',
                         isLightMode
                       )}`}
@@ -1311,18 +1356,18 @@ export function PlayerView() {
                 )}`}
               >
                 <span
-                  className={`inline-block rounded-full border px-3 py-1 text-xs font-bold ${getSemanticToneClass(
+                  className={`inline-block rounded-full border px-3 py-1 text-sm font-bold ${getSemanticToneClass(
                     'info',
                     isLightMode
                   )}`}
                 >
-                  📺 Media-slide
+                  📺 Kijk naar de TV
                 </span>
                 <h2 className="font-display text-2xl font-extrabold leading-snug text-theme-primary">
                   {question.prompt}
                 </h2>
                 {question.explanation?.trim() && (
-                  <p className="text-sm text-theme-secondary">
+                  <p className="text-base text-theme-secondary">
                     {question.explanation}
                   </p>
                 )}
@@ -1336,18 +1381,18 @@ export function PlayerView() {
                   />
                 )}
                 <p
-                  className={`rounded-2xl px-4 py-3 text-xs font-semibold ${getPlayerSubtleWellClass(
+                  className={`rounded-2xl px-4 py-3 text-sm font-semibold ${getPlayerSubtleWellClass(
                     isLightMode
                   )}`}
                 >
-                  📺 Kijk naar het grote scherm — er is geen antwoord nodig!
+                  Je hoeft nu niets te doen op je telefoon.
                 </p>
               </div>
             ) : (
             <div className="space-y-4">
               {gameState.isPaused && (
                 <div
-                  className={`rounded-2xl border px-4 py-3 text-center text-sm font-bold ${getSemanticToneClass(
+                  className={`rounded-2xl border px-4 py-3 text-center text-base font-bold ${getSemanticToneClass(
                     'warning',
                     isLightMode
                   )}`}
@@ -1368,7 +1413,7 @@ export function PlayerView() {
                   question.type !== 'pin_image' &&
                   (question.media.blurReveal ? (
                     <p
-                      className={`mt-2.5 rounded-xl px-3 py-2 text-xs font-semibold ${getPlayerSubtleWellClass(
+                      className={`mt-2.5 rounded-xl px-3 py-2 text-sm font-semibold ${getPlayerSubtleWellClass(
                         isLightMode
                       )}`}
                     >
@@ -1410,10 +1455,10 @@ export function PlayerView() {
                       isLightMode
                     )}`}
                   >
-                    <p className="text-sm font-extrabold">
+                    <p className="text-base font-extrabold">
                       ✅ Antwoord verstuurd!
                     </p>
-                    <p className="mt-0.5 text-xs opacity-90">
+                    <p className="mt-0.5 text-sm opacity-90">
                       Even wachten op de andere spelers... (
                       {gameState.answeredPlayerIds.length}/
                       {gameState.players.length})
@@ -1433,14 +1478,14 @@ export function PlayerView() {
                   <div className="text-4xl">
                     {getThemedPowerUp('spy_copy', themeId).icon}
                   </div>
-                  <p className="mt-2 text-sm font-extrabold">
+                  <p className="mt-2 text-base font-extrabold">
                     Je lift stiekem mee met{' '}
                     {gameState.players.find(
                       (p) => p.id === powerUpState.activeTargetPlayerId
                     )?.name ?? 'jouw doelwit'}
                     !
                   </p>
-                  <p className="mt-1 text-xs opacity-90">
+                  <p className="mt-1 text-sm opacity-90">
                     Je hoeft zelf geen antwoord in te vullen — spannend
                     afwachten!
                   </p>
@@ -1499,7 +1544,7 @@ export function PlayerView() {
               <h2 className="font-display text-2xl font-extrabold text-theme-accent">
                 Nakijken...
               </h2>
-              <p className="text-sm text-theme-secondary">
+              <p className="text-base text-theme-secondary">
                 De quizmaster kijkt open antwoorden na...
               </p>
             </div>
@@ -1688,14 +1733,14 @@ function RevealCard({
           </div>
         )}
 
-        <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs font-bold">
+        <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-sm font-bold">
           <span
             className={`rounded-full border px-3 py-1 ${getSemanticToneClass(
               'neutral',
               isLightMode
             )}`}
           >
-            🏆 Plek #{currentPlayer.rank} van {gameState.players.length}
+            🏆 Plaats {currentPlayer.rank} van {gameState.players.length}
           </span>
           {currentPlayer.streak >= 2 && (
             <span
@@ -1722,7 +1767,7 @@ function RevealCard({
             isLightMode
           )}`}
         >
-          <div className="text-xs font-extrabold tracking-wide">
+          <div className="text-sm font-extrabold tracking-wide">
             ⚡ Power-Up Resultaat
           </div>
           {myPowerUpEvents.map((ev, idx) => {
@@ -1730,7 +1775,7 @@ function RevealCard({
             return (
               <div
                 key={`${ev.powerUpId}-${ev.playerId}-${idx}`}
-                className={`flex items-center gap-2.5 rounded-2xl px-3 py-2 text-xs ${
+                className={`flex items-center gap-2.5 rounded-2xl px-3 py-2 text-sm ${
                   isLightMode
                     ? 'border border-purple-600/15 bg-white/85 text-theme-primary'
                     : 'bg-black/30 text-theme-primary'
@@ -1758,7 +1803,7 @@ function RevealCard({
           {correctSummary && (
             <div>
               <div
-                className={`text-xs font-bold tracking-wide ${
+                className={`text-sm font-bold tracking-wide ${
                   isLightMode ? 'text-emerald-700' : 'text-emerald-300'
                 }`}
               >
@@ -1770,7 +1815,7 @@ function RevealCard({
             </div>
           )}
           {reveal?.explanation && (
-            <p className="text-sm leading-relaxed text-theme-secondary">
+            <p className="text-base leading-relaxed text-theme-secondary">
               💡 {reveal.explanation}
             </p>
           )}
@@ -1807,13 +1852,13 @@ function LeaderboardCard({
           true
         )}`}
       >
-        <div className="text-xs font-extrabold tracking-wide text-theme-accent">
+        <div className="text-sm font-extrabold tracking-wide text-theme-accent">
           📊 Tussenstand
         </div>
         <div className="font-display text-5xl font-extrabold text-theme-primary theme-text-glow">
-          #{currentPlayer.rank}
+          {currentPlayer.rank}e plaats
         </div>
-        <div className="text-sm font-bold text-theme-secondary">
+        <div className="text-base font-bold text-theme-secondary">
           van {gameState.players.length}{' '}
           {gameState.players.length === 1 ? 'speler' : 'spelers'} •{' '}
           <span className="text-theme-accent">
@@ -1821,7 +1866,7 @@ function LeaderboardCard({
           </span>
         </div>
 
-        <div className="flex flex-wrap justify-center gap-2 pt-1 text-xs font-extrabold">
+        <div className="flex flex-wrap justify-center gap-2 pt-1 text-sm font-extrabold">
           {rankDelta > 0 && (
             <span
               className={`rounded-full border px-3 py-1 ${getSemanticToneClass(
@@ -1849,7 +1894,7 @@ function LeaderboardCard({
                 isLightMode
               )}`}
             >
-              — Stabiele positie
+              Zelfde plaats als net
             </span>
           )}
           {currentPlayer.streak >= 3 && (
@@ -1859,7 +1904,7 @@ function LeaderboardCard({
                 isLightMode
               )}`}
             >
-              🔥 On Fire ({currentPlayer.streak}×)
+              🔥 Op dreef ({currentPlayer.streak}×)
             </span>
           )}
         </div>
@@ -1872,7 +1917,7 @@ function LeaderboardCard({
             isLightMode
           )}`}
         >
-          <h3 className="text-xs font-extrabold tracking-wide text-theme-accent">
+          <h3 className="text-sm font-extrabold tracking-wide text-theme-accent">
             Huidige Top 3
           </h3>
           {topPlayers.map((p) => {
@@ -1892,11 +1937,11 @@ function LeaderboardCard({
                 <div className="flex min-w-0 items-center gap-2.5">
                   <span className="shrink-0 text-lg">{medal}</span>
                   <AvatarBadge avatar={p.avatar} size="xs" />
-                  <span className="truncate text-sm font-bold text-theme-primary">
+                  <span className="truncate text-base font-bold text-theme-primary">
                     {p.name} {isMe ? '(jij)' : ''}
                   </span>
                 </div>
-                <span className="shrink-0 text-sm font-extrabold tabular-nums text-theme-accent">
+                <span className="shrink-0 text-base font-extrabold tabular-nums text-theme-accent">
                   {p.score}
                 </span>
               </div>
@@ -2002,7 +2047,7 @@ function FinaleCard({
               <h2 className="font-display text-2xl font-extrabold text-theme-accent">
                 {awardsHeading}
               </h2>
-              <p className="text-sm text-theme-secondary">
+              <p className="text-base text-theme-secondary">
                 {myAwards.length > 0
                   ? 'Gefeliciteerd, jij hebt een bijzondere Quiz-Award gewonnen!'
                   : 'Bekijk de winnaars op het grote scherm!'}
@@ -2026,13 +2071,13 @@ function FinaleCard({
                   <SparklesText sparklesCount={6}>
                     {currentPlayer.rank === 1
                       ? `Jij bent de ${quizDisplayTitle} Kampioen!`
-                      : `Jij staat op het podium: #${currentPlayer.rank}!`}
+                      : `Jij staat op het podium: plaats ${currentPlayer.rank}!`}
                   </SparklesText>
                 ) : (
                   'Het podium wordt onthuld...'
                 )}
               </h2>
-              <p className="text-sm text-theme-secondary">
+              <p className="text-base text-theme-secondary">
                 Eindscore:{' '}
                 <strong className="text-theme-accent">
                   <NumberTicker value={currentPlayer.score} />
@@ -2047,16 +2092,16 @@ function FinaleCard({
               <div className="flex justify-center">
                 <AvatarBadge avatar={currentPlayer.avatar} size="xl" />
               </div>
-              <div className="text-xs font-extrabold tracking-wide text-theme-accent">
+              <div className="text-sm font-extrabold tracking-wide text-theme-accent">
                 Einduitslag
               </div>
               <h2 className="font-display text-4xl font-extrabold text-theme-primary theme-text-glow">
                 {currentPlayer.rank <= 3 ? (
                   <SparklesText sparklesCount={6}>
-                    Plek #{currentPlayer.rank}
+                    Plaats {currentPlayer.rank}
                   </SparklesText>
                 ) : (
-                  `Plek #${currentPlayer.rank}`
+                  `Plaats ${currentPlayer.rank}`
                 )}
               </h2>
               <div className="text-lg font-extrabold text-theme-accent">
@@ -2076,7 +2121,7 @@ function FinaleCard({
                   >
                     <NumberTicker value={currentPlayer.correctCount} />
                   </div>
-                  <div className="text-xs text-theme-muted">Goed</div>
+                  <div className="text-sm text-theme-muted">Goed</div>
                 </div>
                 <div
                   className={`rounded-2xl p-2.5 ${getPlayerSubtleWellClass(
@@ -2090,7 +2135,7 @@ function FinaleCard({
                   >
                     <NumberTicker value={currentPlayer.maxStreak} suffix="×" />
                   </div>
-                  <div className="text-xs text-theme-muted">Max reeks</div>
+                  <div className="text-sm text-theme-muted">Langste reeks</div>
                 </div>
                 <div
                   className={`rounded-2xl p-2.5 ${getPlayerSubtleWellClass(
@@ -2107,7 +2152,7 @@ function FinaleCard({
                       suffix="×"
                     />
                   </div>
-                  <div className="text-xs text-theme-muted">Rerolls</div>
+                  <div className="text-sm text-theme-muted">Vragen gewisseld</div>
                 </div>
               </div>
             </>
@@ -2133,7 +2178,7 @@ function FinaleCard({
           >
             De Rode Lantaarn!
           </h3>
-          <p className="mt-1 text-sm">
+          <p className="mt-1 text-base">
             Je sluit de rij af, maar je zat er het gezelligst bij! Proost! 🥂
           </p>
         </div>
@@ -2142,7 +2187,7 @@ function FinaleCard({
       {/* Won Awards */}
       {myAwards.length > 0 && (
         <div className="space-y-2.5">
-          <h3 className="text-xs font-extrabold tracking-wide text-theme-accent">
+          <h3 className="text-sm font-extrabold tracking-wide text-theme-accent">
             Jouw Gewonnen Awards
           </h3>
           {myAwards.map((award) => (
@@ -2164,11 +2209,11 @@ function FinaleCard({
                 <div className="font-display text-base font-extrabold text-theme-accent">
                   {award.title}
                 </div>
-                <div className="text-xs text-theme-secondary">
+                <div className="text-sm text-theme-secondary">
                   {award.subtitle}
                 </div>
                 <div
-                  className={`mt-1 text-xs font-bold ${
+                  className={`mt-1 text-sm font-bold ${
                     isLightMode ? 'text-emerald-700' : 'text-emerald-300'
                   }`}
                 >

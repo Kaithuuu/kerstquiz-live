@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { diceLabel } from '../../lib/labels';
 import { useTheme } from '../../theme';
 import { playerTactileAudio } from '../../audio/playerTactileAudio';
 import { emitPixelFx } from '../../vfx/pixelfx/pixelFxBus';
@@ -13,7 +14,7 @@ interface RerollButtonProps {
   onTriggerReroll: () => Promise<boolean> | void;
 }
 
-const CONFIRM_WINDOW_MS = 4500;
+const CONFIRM_WINDOW_MS = 10000;
 
 export function RerollButton({
   rerollsLeft,
@@ -89,9 +90,11 @@ export function RerollButton({
 
   let disabledReason: string | null = null;
   if (!hasReserveCategories) {
-    disabledReason = 'Geen reservecategorieën meer beschikbaar';
+    disabledReason = 'Er zijn geen andere vragen meer';
   } else if (notEnoughRerolls) {
-    disabledReason = `Niet genoeg rerolls (nodig: ${nextRerollCost}, je hebt: ${rerollsLeft})`;
+    disabledReason = rerollsLeft === 0
+      ? 'Je dobbelstenen zijn op'
+      : `Dit kost ${diceLabel(nextRerollCost)}, jij hebt er nog ${rerollsLeft}`;
   }
 
   const idleButtonCls = isDisabled
@@ -107,24 +110,27 @@ export function RerollButton({
   return (
     <div className="space-y-1.5">
       {confirming && !isDisabled ? (
-        <div className="relative overflow-hidden rounded-2xl border-2 border-amber-400 bg-gradient-to-r from-amber-600 to-rose-600 p-1.5 shadow-[0_0_24px_rgba(245,196,81,0.4)]">
-          <div className="flex items-center gap-2">
+        <div className="relative overflow-hidden rounded-2xl border-2 border-amber-400 bg-gradient-to-r from-amber-700 to-rose-700 p-3 shadow-[0_0_24px_rgba(245,196,81,0.4)]">
+          <p className="text-center text-base font-bold text-white">
+            Zeker weten? Iedereen krijgt een andere vraag.
+          </p>
+          <div className="mt-2 flex items-stretch gap-2">
             <SakugaButton
               type="button"
               sakugaPreset="reroll"
               themeId={themeId}
               appleMode={appleColorMode}
               onClick={handleTap}
-              className="flex min-h-[48px] flex-1 items-center justify-center rounded-xl px-3 py-2 text-center text-sm font-extrabold tracking-wide text-white transition"
+              className="flex min-h-[48px] flex-1 items-center justify-center rounded-xl bg-white px-3 py-2 text-center text-base font-extrabold text-rose-900 transition"
             >
-              Nogmaals tikken = Vraag voor iedereen weggooien!
+              Ja, andere vraag
             </SakugaButton>
             <button
               type="button"
               onClick={handleCancelConfirm}
-              className="inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl border border-white/35 bg-black/25 px-3 py-2 text-xs font-bold text-white transition hover:bg-black/45 active:scale-95"
+              className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-xl border border-white/35 bg-black/25 px-3 py-2 text-base font-bold text-white transition hover:bg-black/45 active:scale-95"
             >
-              Annuleer
+              Nee, terug
             </button>
           </div>
           <div
@@ -151,18 +157,23 @@ export function RerollButton({
           fxScale={0.85}
           disabled={isDisabled}
           onClick={handleTap}
-          className={`w-full min-h-[52px] rounded-2xl border-2 px-4 py-3 text-sm font-extrabold tracking-wide transition-colors ${idleButtonCls}`}
+          className={`w-full min-h-[52px] rounded-2xl border-2 px-4 py-3 text-base font-extrabold tracking-wide transition-colors ${idleButtonCls}`}
         >
           {submitting
-            ? '🎲 Reroll wordt gestart...'
+            ? '🎲 Even geduld...'
             : isCounterReroll
-            ? `🔥 Counter-reroll! (kost ${nextRerollCost})`
-            : `🎲 Reroll voor iedereen (kost ${nextRerollCost})`}
+            ? '🎲 Nog een keer een andere vraag'
+            : '🎲 Andere vraag voor iedereen'}
+          {!submitting && !disabledReason && (
+            <span className="block text-sm font-semibold">
+              Kost {diceLabel(nextRerollCost)}, je hebt er {rerollsLeft}
+            </span>
+          )}
         </SakugaButton>
       )}
 
       {disabledReason && (
-        <p className="text-center text-xs font-medium text-theme-muted">
+        <p className="text-center text-sm font-medium text-theme-muted">
           {disabledReason}
         </p>
       )}

@@ -433,7 +433,7 @@ export function AvatarDrawer({ value, onChange }: AvatarDrawerProps) {
           aria-selected={activeTab === 'preset'}
           aria-controls={presetPanelId}
           onClick={() => handleSelectTab('preset')}
-          className={`relative min-h-[44px] rounded-xl px-3 py-2 text-sm font-bold transition-all ${
+          className={`relative min-h-[44px] rounded-xl px-3 py-2 text-base font-bold transition-all ${
             activeTab === 'preset'
               ? 'bg-theme-accent text-theme-on-accent shadow-sm'
               : 'text-theme-secondary hover:text-theme-primary'
@@ -450,7 +450,7 @@ export function AvatarDrawer({ value, onChange }: AvatarDrawerProps) {
           aria-selected={activeTab === 'draw'}
           aria-controls={drawPanelId}
           onClick={() => handleSelectTab('draw')}
-          className={`relative min-h-[44px] rounded-xl px-3 py-2 text-sm font-bold transition-all ${
+          className={`relative min-h-[44px] rounded-xl px-3 py-2 text-base font-bold transition-all ${
             activeTab === 'draw'
               ? 'bg-theme-accent text-theme-on-accent shadow-sm'
               : 'text-theme-secondary hover:text-theme-primary'
@@ -494,7 +494,7 @@ export function AvatarDrawer({ value, onChange }: AvatarDrawerProps) {
           {!hasDrawn && (
             <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
               <span
-                className={`rounded-full px-3 py-1 text-xs font-semibold ${
+                className={`rounded-full px-3 py-1 text-sm font-semibold ${
                   isLightMode
                     ? 'border border-black/10 bg-white/90 text-theme-secondary shadow-sm'
                     : 'bg-black/55 text-theme-secondary'
@@ -553,7 +553,7 @@ export function AvatarDrawer({ value, onChange }: AvatarDrawerProps) {
                   playerTactileAudio.trigger('tap', themeId);
                   setBrushSize(b.size);
                 }}
-                className={`flex h-10 w-10 items-center justify-center rounded-lg text-xs font-bold transition ${
+                className={`flex h-10 w-10 items-center justify-center rounded-lg text-sm font-bold transition ${
                   brushSize === b.size
                     ? 'bg-theme-accent text-theme-on-accent'
                     : 'text-theme-secondary hover:bg-theme-hover/50'
@@ -575,7 +575,7 @@ export function AvatarDrawer({ value, onChange }: AvatarDrawerProps) {
               playerTactileAudio.trigger('tap', themeId);
               setIsEraser((prev) => !prev);
             }}
-            className={`min-h-[44px] rounded-xl border px-3 py-2 text-xs font-bold transition ${
+            className={`min-h-[44px] rounded-xl border px-3 py-2 text-sm font-bold transition ${
               isEraser
                 ? 'border-theme-accent bg-theme-accent/20 text-theme-accent'
                 : getPlayerSecondaryBtnClass(isLightMode)
@@ -588,7 +588,7 @@ export function AvatarDrawer({ value, onChange }: AvatarDrawerProps) {
             type="button"
             disabled={undoCount === 0}
             onClick={handleUndo}
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold transition disabled:cursor-not-allowed disabled:opacity-40 ${getPlayerSecondaryBtnClass(
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl px-3 py-2 text-sm font-bold transition disabled:cursor-not-allowed disabled:opacity-40 ${getPlayerSecondaryBtnClass(
               isLightMode
             )}`}
           >
@@ -599,7 +599,7 @@ export function AvatarDrawer({ value, onChange }: AvatarDrawerProps) {
           <button
             type="button"
             onClick={handleClear}
-            className={`min-h-[44px] rounded-xl border px-3 py-2 text-xs font-bold transition ${
+            className={`min-h-[44px] rounded-xl border px-3 py-2 text-sm font-bold transition ${
               isLightMode
                 ? 'border-rose-600/25 bg-rose-500/10 text-rose-700 hover:bg-rose-500/15'
                 : 'border-rose-400/35 bg-theme-deep/75 text-rose-300 hover:bg-rose-500/15'
@@ -616,7 +616,7 @@ export function AvatarDrawer({ value, onChange }: AvatarDrawerProps) {
           appleMode={appleColorMode}
           fxScale={0.85}
           onClick={handleStampThemedAccent}
-          className={`w-full min-h-[44px] rounded-2xl border px-4 py-2 text-sm font-bold shadow transition ${
+          className={`w-full min-h-[44px] rounded-2xl border px-4 py-2 text-base font-bold shadow transition ${
             isLightMode
               ? 'border-theme-accent/35 bg-theme-accent/12 text-theme-accent hover:bg-theme-accent/18'
               : 'border-theme-accent/45 bg-gradient-to-r from-theme-danger/85 to-theme-highlight/85 text-white hover:brightness-110'
@@ -636,7 +636,7 @@ export function AvatarDrawer({ value, onChange }: AvatarDrawerProps) {
         >
           {crossThemePreset && (
             <div
-              className={`flex items-center justify-between gap-2.5 rounded-2xl px-3 py-2 text-xs font-semibold ${getPlayerSubtleWellClass(
+              className={`flex items-center justify-between gap-2.5 rounded-2xl px-3 py-2 text-sm font-semibold ${getPlayerSubtleWellClass(
                 isLightMode
               )}`}
             >
@@ -690,11 +690,11 @@ export function AvatarDrawer({ value, onChange }: AvatarDrawerProps) {
                   >
                     {preset.emoji}
                   </span>
-                  <span className="w-full truncate text-center text-xs font-semibold leading-tight text-theme-secondary">
+                  <span className="w-full break-words text-center text-[13px] font-semibold leading-tight text-theme-secondary">
                     {preset.label}
                   </span>
                   {isSelected && (
-                    <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-theme-accent text-xs font-black text-theme-on-accent shadow">
+                    <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-theme-accent text-sm font-black text-theme-on-accent shadow">
                       ✓
                     </span>
                   )}

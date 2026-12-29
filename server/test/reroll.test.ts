@@ -206,7 +206,7 @@ describe('GameManager rerolls, leaderboardInterval, and anti-cheat', () => {
 
     // 2nd reroll on same slot costs 2; poor only has 1 left -> rejected
     expect(gm.getPublicState().nextRerollCost).toBe(2);
-    expect(() => gm.triggerReroll(poor.id)).toThrow(/Niet genoeg rerolls/);
+    expect(() => gm.triggerReroll(poor.id)).toThrow(/niet genoeg dobbelstenen/);
 
     // rich pays 2 (5 -> 3 left)
     const r2 = gm.triggerReroll(rich.id);
@@ -256,7 +256,7 @@ describe('GameManager rerolls, leaderboardInterval, and anti-cheat', () => {
     p2Id = p2.id;
 
     gm.triggerReroll(p1.id);
-    expect(reentrantError).toMatch(/reroll verwerkt|actieve vraag/i);
+    expect(reentrantError).toMatch(/kiest al een andere vraag|actieve vraag/i);
     // Second player also rejected immediately afterwards while in REROLL_PICKING
     expect(() => gm.triggerReroll(p2.id)).toThrow(/actieve vraag/);
 

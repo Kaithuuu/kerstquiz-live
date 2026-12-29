@@ -1092,16 +1092,16 @@ export class GameManager {
 
   triggerReroll(playerId: string): { costPaid: number; categories: string[] } {
     if (this.rerollLock) {
-      throw new Error('Er wordt al een reroll verwerkt.');
+      throw new Error('Iemand kiest al een andere vraag.');
     }
     this.rerollLock = true;
 
     try {
       if (this.phase !== 'QUESTION_ACTIVE' || !this.activeQuestion) {
-        throw new Error('Reroll kan alleen tijdens een actieve vraag.');
+        throw new Error('Een andere vraag kiezen kan alleen tijdens een actieve vraag.');
       }
       if (this.activeQuestion.type === 'media_slide') {
-        throw new Error('Geen reroll mogelijk op een media-slide.');
+        throw new Error('Hier valt geen vraag te wisselen.');
       }
       const player = this.players.get(playerId);
       if (!player) {
@@ -1111,7 +1111,7 @@ export class GameManager {
       const cost = getRerollCost(this.currentSlotRerollCount);
       if (player.rerollsLeft < cost) {
         throw new Error(
-          `Niet genoeg rerolls (nodig: ${cost}, beschikbaar: ${player.rerollsLeft}).`
+          `Je hebt niet genoeg dobbelstenen (nodig: ${cost}, je hebt er ${player.rerollsLeft}).`
         );
       }
 
@@ -1138,7 +1138,7 @@ export class GameManager {
           pu.usedInRound = false;
           this.emitPowerUpState(pid);
           this.onEmitToPlayer?.(pid, 'game:toast', {
-            message: '✨ Je power-up is teruggegeven omdat de vraag werd gererold!',
+            message: '✨ Je power-up is teruggegeven omdat er een andere vraag komt!',
             level: 'info',
           });
         }
@@ -1192,10 +1192,10 @@ export class GameManager {
     isAutoFallback = false
   ): { chosenCategory: string; question: Question } {
     if (this.phase !== 'REROLL_PICKING' || !this.rerollState) {
-      throw new Error('Er is momenteel geen reroll-keuze actief.');
+      throw new Error('Er valt nu geen onderwerp te kiezen.');
     }
     if (!isAutoFallback && playerId !== this.rerollState.triggeredByPlayerId) {
-      throw new Error('Alleen de speler die de reroll startte mag kiezen.');
+      throw new Error('Alleen de speler die de dobbelsteen gebruikte mag kiezen.');
     }
 
     let chosenCategory = category;
@@ -1847,8 +1847,8 @@ export class GameManager {
     if (diff !== 0) {
       const msg =
         diff > 0
-          ? `🎲 De quizmaster gaf je +${diff} reroll${diff > 1 ? 's' : ''}! (Totaal: ${player.rerollsLeft})`
-          : `🎲 De quizmaster paste je rerolls aan (${diff}). (Over: ${player.rerollsLeft})`;
+          ? `🎲 De quizmaster gaf je ${diff} extra ${diff > 1 ? 'dobbelstenen' : 'dobbelsteen'}! (Totaal: ${player.rerollsLeft})`
+          : `🎲 De quizmaster paste je dobbelstenen aan (${diff}). (Over: ${player.rerollsLeft})`;
       this.onEmitToPlayer?.(playerId, 'game:toast', {
         message: msg,
         level: diff > 0 ? 'success' : 'info',

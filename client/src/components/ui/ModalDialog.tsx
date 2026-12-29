@@ -79,7 +79,7 @@ export function ModalDialog({
 
   const positionClass =
     variant === 'sheet'
-      ? 'm-0 mt-auto sm:m-auto w-full sm:w-[calc(100%-2rem)] sm:max-w-lg rounded-t-2xl sm:rounded-2xl pb-safe'
+      ? 'm-0 mt-auto sm:m-auto w-full max-w-full sm:w-[calc(100%-2rem)] sm:max-w-lg rounded-t-2xl sm:rounded-2xl pb-safe'
       : 'm-auto w-[calc(100%-2rem)] max-w-lg rounded-2xl';
 
   return (
@@ -104,9 +104,9 @@ export function ModalDialog({
             onClick={onClose}
             disabled={preventOutsideClose}
             aria-label="Sluiten"
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-theme-surface text-theme-secondary transition hover:border-[var(--border-strong)] hover:text-theme-primary disabled:opacity-40"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border-subtle)] bg-theme-surface text-theme-secondary transition hover:border-[var(--border-strong)] hover:text-theme-primary disabled:opacity-40"
           >
-            <X className="h-4 w-4" />
+            <X className="h-5 w-5" />
           </button>
         </div>
 

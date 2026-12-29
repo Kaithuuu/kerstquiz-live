@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import type { ActiveRerollState } from '@shared/types';
 import { AvatarBadge } from '../festive/AvatarBadge';
+import { diceLabel } from '../../lib/labels';
 import { useTheme } from '../../theme';
 import { playerTactileAudio } from '../../audio/playerTactileAudio';
 import { emitPixelFx } from '../../vfx/pixelfx/pixelFxBus';
@@ -88,7 +89,7 @@ export function CategoryPicker({
     >
       {/* Countdown bar */}
       <div className="space-y-1.5">
-        <div className="flex items-center justify-between text-xs font-bold tracking-wide text-theme-secondary">
+        <div className="flex items-center justify-between text-sm font-bold tracking-wide text-theme-secondary">
           <span>🎲 {theme.copy.rerollTitle}</span>
           <span
             className={`rounded-full border px-2.5 py-0.5 font-extrabold ${getSemanticToneClass(
@@ -96,7 +97,7 @@ export function CategoryPicker({
               isLightMode
             )}`}
           >
-            {secondsLeft}s
+            {secondsLeft} sec
           </span>
         </div>
         <div
@@ -115,10 +116,10 @@ export function CategoryPicker({
         <div className="space-y-3.5">
           <div className="text-center">
             <h2 className="font-display text-2xl font-extrabold text-theme-accent">
-              Kies een nieuwe categorie!
+              Kies een onderwerp
             </h2>
-            <p className="mt-1 text-sm text-theme-secondary">
-              Tik snel op een categorie voor de vervangende vraag
+            <p className="mt-1 text-base text-theme-secondary">
+              Iedereen krijgt een nieuwe vraag over wat jij kiest
             </p>
           </div>
 
@@ -171,11 +172,11 @@ export function CategoryPicker({
 
           <div>
             <h2 className="font-display text-xl font-extrabold text-theme-primary">
-              🎲 {rerollState.triggeredByPlayerName} kiest een nieuwe categorie...
+              🎲 {rerollState.triggeredByPlayerName} kiest een andere vraag
             </h2>
-            <p className="mt-1 text-sm text-theme-secondary">
-              Kosten betaald: {rerollState.costPaid}{' '}
-              {rerollState.costPaid === 1 ? 'reroll' : 'rerolls'} • Even geduld!
+            <p className="mt-1 text-base text-theme-secondary">
+              Dat kostte {diceLabel(rerollState.costPaid)}. Jij hoeft niets te
+              doen.
             </p>
           </div>
 
@@ -183,7 +184,7 @@ export function CategoryPicker({
             {rerollState.categories.map((cat) => (
               <span
                 key={cat}
-                className={`rounded-full border px-3 py-1 text-xs font-semibold ${getSemanticToneClass(
+                className={`rounded-full border px-3 py-1 text-sm font-semibold ${getSemanticToneClass(
                   'info',
                   isLightMode
                 )}`}

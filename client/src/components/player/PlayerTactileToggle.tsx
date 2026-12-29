@@ -49,7 +49,7 @@ export function PlayerTactileToggle({
       aria-label={label}
       title={label}
       className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border transition-all active:scale-95 ${
-        showLabel ? 'min-h-[38px] px-3 py-1.5 text-xs font-bold' : 'h-9 w-9'
+        showLabel ? 'min-h-[44px] px-3 py-1.5 text-sm font-bold' : 'h-11 w-11'
       } ${enabled ? activeCls : inactiveCls} ${className}`}
     >
       {enabled ? (

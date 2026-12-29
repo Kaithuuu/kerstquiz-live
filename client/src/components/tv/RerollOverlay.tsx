@@ -1,3 +1,4 @@
+import { diceLabel } from '../../lib/labels';
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotionConfig } from 'framer-motion';
 import { Dices, Flame, Sparkles } from 'lucide-react';
@@ -137,7 +138,7 @@ export function RerollOverlay({
                   )}`}
                 >
                   <Flame className="h-4 w-4" aria-hidden="true" />
-                  Counter-Reroll #{currentSlotRerollCount}
+                  {currentSlotRerollCount}e keer gewisseld
                 </span>
               )}
             </div>
@@ -150,11 +151,11 @@ export function RerollOverlay({
               />
               <div className="text-center sm:text-left">
                 <h2 className="font-display text-3xl font-black tracking-tight text-theme-primary md:text-5xl">
-                  🚨 {rerollState.triggeredByPlayerName} GOOIT DE VRAAG WEG!
+                  🚨 {rerollState.triggeredByPlayerName} WIL EEN ANDERE VRAAG!
                 </h2>
                 <p className="mt-1 text-lg font-semibold text-theme-accent">
-                  Betaalde {rerollState.costPaid} 🎲 — Kiest nu een nieuwe
-                  categorie...
+                  Dat kost {diceLabel(rerollState.costPaid)}. Nu een onderwerp
+                  kiezen op de telefoon...
                 </p>
               </div>
             </div>

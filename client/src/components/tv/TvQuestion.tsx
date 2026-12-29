@@ -218,7 +218,7 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
           )}`}
         >
           <Flame className="h-4 w-4 shrink-0" aria-hidden="true" />
-          Reroll #{state.currentSlotRerollCount} • Counter kost{' '}
+          {state.currentSlotRerollCount}× andere vraag • Nog eens kost{' '}
           {state.nextRerollCost} 🎲
         </motion.span>
       )}
@@ -258,6 +258,9 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
       </div>
     </>
   );
+
+  // One line per player, otherwise 25 names run off the bottom of the screen
+  const manyPlayers = state.players.length > 15;
 
   return (
     <div className="mx-auto flex min-h-full w-full max-w-7xl flex-col justify-between gap-4 overflow-y-auto px-6 py-3 lg:px-10">
@@ -382,7 +385,7 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
             className={`relative flex w-full items-center justify-center overflow-hidden p-2 shadow-2xl ${
               isMediaSlide
                 ? 'max-h-[55vh] max-w-4xl'
-                : 'max-h-[210px] max-w-2xl md:max-h-[260px]'
+                : 'max-h-[13.125rem] max-w-2xl md:max-h-[16.25rem]'
             } ${panelCardClass}`}
           >
             <BlurRevealImage
@@ -395,7 +398,7 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
               pausedRemainingMs={state.pausedRemainingMs}
               totalMs={resolvedTotalMs}
               className={`w-auto rounded-2xl object-contain transition-[filter] duration-150 ease-linear ${
-                isMediaSlide ? 'max-h-[52vh]' : 'max-h-[190px] md:max-h-[240px]'
+                isMediaSlide ? 'max-h-[52vh]' : 'max-h-[11.875rem] md:max-h-[15rem]'
               }`}
             />
             {q.media.blurReveal && (
@@ -643,7 +646,7 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
                   isPaused={state.isPaused}
                   pausedRemainingMs={state.pausedRemainingMs}
                   totalMs={resolvedTotalMs}
-                  className="block h-auto max-h-[260px] w-auto max-w-full transition-[filter] duration-150 ease-linear md:max-h-[360px]"
+                  className="block h-auto max-h-[16.25rem] w-auto max-w-full transition-[filter] duration-150 ease-linear md:max-h-[22.5rem]"
                 />
                 <div
                   className={`absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-1.5 text-xs sm:text-sm font-bold ${pillBlurClass} ${getTvTonePillClass(
@@ -671,13 +674,17 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
                 ? '🗳️ Stem op jouw verdachte op je telefoon!'
                 : '🏆 Kies jouw 🥇 #1, 🥈 #2 en 🥉 #3 op je telefoon!'}
             </p>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-5">
+            <div
+              className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 ${
+                manyPlayers ? 'gap-1.5' : 'gap-3'
+              }`}
+            >
               {state.players.map((p) => {
                 const hasVoted = answeredSet.has(p.id);
                 return (
                   <div
                     key={p.id}
-                    className={`flex items-center gap-2.5 rounded-2xl border px-3 py-2.5 transition ${
+                    className={`flex items-center gap-2.5 rounded-2xl border px-3 ${manyPlayers ? 'py-1' : 'py-2.5'} transition ${
                       hasVoted
                         ? getTvTonePillClass('emerald', isLightMode)
                         : insetClass
@@ -686,11 +693,14 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
                     <AvatarBadge avatar={p.avatar} size="sm" />
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-extrabold text-theme-primary">
+                        {manyPlayers && hasVoted && '✓ '}
                         {p.name}
                       </p>
-                      <p className="text-xs sm:text-sm font-semibold opacity-80">
-                        {hasVoted ? '✓ Gestemd' : 'Kiest...'}
-                      </p>
+                      {!manyPlayers && (
+                        <p className="text-xs sm:text-sm font-semibold opacity-80">
+                          {hasVoted ? '✓ Gestemd' : 'Kiest...'}
+                        </p>
+                      )}
                     </div>
                   </div>
                 );

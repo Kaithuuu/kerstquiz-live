@@ -49,6 +49,47 @@ export const STORYBOOK_PALETTE = {
   inkWarm: '#4B3323',
 } as const;
 
+/** The Canvas 2D calls the per-frame draw functions use, so WebGL (`christmasGl.ts`) can stand in for them. */
+export type Painter2D = Pick<
+  CanvasRenderingContext2D,
+  | 'save'
+  | 'restore'
+  | 'translate'
+  | 'rotate'
+  | 'scale'
+  | 'transform'
+  | 'drawImage'
+  | 'fillRect'
+  | 'fillStyle'
+  | 'globalAlpha'
+  | 'globalCompositeOperation'
+> & {
+  /** Single-pass version of `drawPhaseAtmosphere`. */
+  atmosphere?(plates: AtmospherePlates, levels: AtmosphereLevels): void;
+  /** Masked gleam of `drawGoldLeafSweep` without the scratch canvas. */
+  goldSweep?(
+    filigree: HTMLCanvasElement,
+    corners: readonly CornerRect[],
+    resolution: number,
+    centerX: number,
+    halfBand: number,
+    slant: number,
+  ): void;
+};
+
+export interface AtmosphereLevels {
+  dim: number;
+  vignette: number;
+  halo: number;
+  scrim: number;
+}
+
+export interface AtmospherePlates {
+  vignettePlate: HTMLCanvasElement;
+  celebrationHaloPlate: HTMLCanvasElement;
+  finaleScrimPlate: HTMLCanvasElement;
+}
+
 export type RenderQuality = 'tv' | 'mobile' | 'preview';
 
 export interface WatercolorWashOptions {
@@ -69,6 +110,8 @@ export interface WindowAnchor {
   h: number;
   arched: boolean;
   seed: number;
+  /** Lit pane with its mullion bars, painted once and flickered live. */
+  pane: HTMLCanvasElement;
 }
 
 export interface CottageAnchor {
@@ -361,7 +404,7 @@ export function createBrushedGoldTile(
  * Four-point illuminated manuscript / Klimt specular star glint.
  */
 export function drawFourPointGlint(
-  ctx: CanvasRenderingContext2D,
+  ctx: Painter2D,
   x: number,
   y: number,
   size: number,
@@ -369,25 +412,41 @@ export function drawFourPointGlint(
   color: string = STORYBOOK_PALETTE.goldSpecular,
 ): void {
   if (size <= 0.4 || alpha <= 0.02) return;
-  const r = size;
+  const half = size * 2.1;
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
   ctx.globalAlpha = clamp(alpha, 0, 1);
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.moveTo(x, y - r * 2.1);
-  ctx.quadraticCurveTo(x, y, x + r * 2.1, y);
-  ctx.quadraticCurveTo(x, y, x, y + r * 2.1);
-  ctx.quadraticCurveTo(x, y, x - r * 2.1, y);
-  ctx.quadraticCurveTo(x, y, x, y - r * 2.1);
-  ctx.closePath();
-  ctx.fill();
-
-  ctx.globalAlpha = clamp(alpha * 0.48, 0, 1);
-  ctx.beginPath();
-  ctx.arc(x, y, r * 0.65, 0, TAU);
-  ctx.fill();
+  ctx.drawImage(getGlintSprite(color), x - half, y - half, half * 2, half * 2);
   ctx.restore();
+}
+
+const glintSprites = new Map<string, HTMLCanvasElement>();
+
+function getGlintSprite(color: string): HTMLCanvasElement {
+  let c = glintSprites.get(color);
+  if (c) return c;
+  c = createOffscreenCanvas(96, 96);
+  const g = c.getContext('2d');
+  if (g) {
+    const r = 48 / 2.1;
+    g.translate(48, 48);
+    g.globalCompositeOperation = 'lighter';
+    g.fillStyle = color;
+    g.beginPath();
+    g.moveTo(0, -48);
+    g.quadraticCurveTo(0, 0, 48, 0);
+    g.quadraticCurveTo(0, 0, 0, 48);
+    g.quadraticCurveTo(0, 0, -48, 0);
+    g.quadraticCurveTo(0, 0, 0, -48);
+    g.closePath();
+    g.fill();
+    g.globalAlpha = 0.48;
+    g.beginPath();
+    g.arc(0, 0, r * 0.65, 0, TAU);
+    g.fill();
+  }
+  glintSprites.set(color, c);
+  return c;
 }
 
 // ---------------------------------------------------------------------------
@@ -397,6 +456,7 @@ export function drawFourPointGlint(
 export function createEvergreenSprites(
   quality: RenderQuality,
   seed = 77,
+  resolution = 1,
 ): HTMLCanvasElement[] {
   const count = quality === 'preview' ? 2 : 3;
   const sw = quality === 'tv' ? 140 : quality === 'mobile' ? 96 : 64;
@@ -404,12 +464,13 @@ export function createEvergreenSprites(
   const sprites: HTMLCanvasElement[] = [];
 
   for (let sIdx = 0; sIdx < count; sIdx++) {
-    const c = createOffscreenCanvas(sw, sh);
+    const c = createOffscreenCanvas(sw * resolution, sh * resolution);
     const g = c.getContext('2d');
     if (!g) {
       sprites.push(c);
       continue;
     }
+    g.scale(resolution, resolution);
     const rng = mulberry32(seed + sIdx * 101);
     const cx = sw * 0.5;
 
@@ -554,11 +615,13 @@ export function buildGoldFiligreePlate(
   h: number,
   quality: RenderQuality,
   goldTile: HTMLCanvasElement,
+  resolution = 1,
 ): GoldFiligreePlate {
-  const canvas = createOffscreenCanvas(w, h);
+  const canvas = createOffscreenCanvas(w * resolution, h * resolution);
   const g = canvas.getContext('2d');
   const glints: GlintAnchor[] = [];
   if (!g) return { canvas, glints };
+  g.scale(resolution, resolution);
 
   const pattern = g.createPattern(goldTile, 'repeat');
   const goldFill: string | CanvasPattern = pattern ?? STORYBOOK_PALETTE.goldMid;
@@ -752,6 +815,36 @@ export function buildGoldFiligreePlate(
 // 5. Ghibli Watercolor Twilight Winter Storybook Plate (`25_ghibli`)
 // ---------------------------------------------------------------------------
 
+function createWindowPane(w: number, h: number, arched: boolean): HTMLCanvasElement {
+  const scale = 3; // stays crisp on a 4K TV
+  const c = createOffscreenCanvas(Math.max(16, w * scale), Math.max(16, h * scale));
+  const g = c.getContext('2d');
+  if (!g) return c;
+  g.scale(c.width / w, c.height / h);
+  g.fillStyle = STORYBOOK_PALETTE.candleWarm;
+  g.beginPath();
+  if (arched) {
+    const rx = w * 0.5;
+    g.moveTo(0, h);
+    g.lineTo(0, rx);
+    g.arc(rx, rx, rx, Math.PI, 0);
+    g.lineTo(w, h);
+    g.closePath();
+  } else {
+    g.rect(0, 0, w, h);
+  }
+  g.fill();
+  g.strokeStyle = STORYBOOK_PALETTE.inkWarm;
+  g.lineWidth = Math.max(0.8, w * 0.1);
+  g.beginPath();
+  g.moveTo(w * 0.5, 0);
+  g.lineTo(w * 0.5, h);
+  g.moveTo(0, h * 0.52);
+  g.lineTo(w, h * 0.52);
+  g.stroke();
+  return c;
+}
+
 function paintStorybookCottage(
   g: CanvasRenderingContext2D,
   cx: number,
@@ -882,6 +975,7 @@ function paintStorybookCottage(
       h: winH,
       arched: i === 0,
       seed: seed * 17 + i * 23,
+      pane: createWindowPane(winW, winH, i === 0),
     });
   }
   // Tiny attic dormer/gable window
@@ -892,6 +986,7 @@ function paintStorybookCottage(
     h: winH * 0.62,
     arched: true,
     seed: seed * 31 + 9,
+    pane: createWindowPane(winW * 0.72, winH * 0.62, true),
   });
 
   // Draw recessed dark window frames into static plate
@@ -923,8 +1018,9 @@ export function buildStorybookWinterPlate(
   quality: RenderQuality,
   paperTile: HTMLCanvasElement,
   seed = 2026,
+  resolution = 1,
 ): StorybookWinterPlate {
-  const canvas = createOffscreenCanvas(w, h);
+  const canvas = createOffscreenCanvas(w * resolution, h * resolution);
   const g = canvas.getContext('2d');
   const cottages: CottageAnchor[] = [];
   const pines: PineAnchor[] = [];
@@ -938,6 +1034,7 @@ export function buildStorybookWinterPlate(
   if (!g) {
     return { canvas, cottages, pines, moon, horizonY };
   }
+  g.scale(resolution, resolution);
 
   const rng = mulberry32(seed);
   const isLandscape = w >= h;
@@ -1375,9 +1472,11 @@ export function createStarryImpastoIncrementalBuilder(
   h: number,
   quality: RenderQuality,
   seed = 1889,
+  resolution = 1,
 ): IncrementalImpastoBuilder {
-  const canvas = createOffscreenCanvas(w, h);
+  const canvas = createOffscreenCanvas(w * resolution, h * resolution);
   const g = canvas.getContext('2d');
+  g?.scale(resolution, resolution);
   const vortices: ImpastoVortex[] = [
     { x: w * 0.16, y: h * 0.25, r: Math.min(w, h) * 0.22, dir: 1 },
     { x: w * 0.84, y: h * 0.25, r: Math.min(w, h) * 0.22, dir: -1 },
@@ -1627,7 +1726,7 @@ export function buildStarryImpastoPlate(
 // 7. Real-Time Animated Motifs & Lighting Layers (Zero-Alloc Hot Loops)
 // ---------------------------------------------------------------------------
 
-interface GlowSprites {
+interface GlowSprites extends AtmospherePlates {
   lantern: HTMLCanvasElement;
   smoke: HTMLCanvasElement;
   starCore: HTMLCanvasElement;
@@ -1638,9 +1737,9 @@ interface GlowSprites {
   snowPetalSage: HTMLCanvasElement;
   lightBeam: HTMLCanvasElement;
   hearthUnderglow: HTMLCanvasElement;
-  vignettePlate: HTMLCanvasElement;
-  celebrationHaloPlate: HTMLCanvasElement;
-  finaleScrimPlate: HTMLCanvasElement;
+  goldPetals: [HTMLCanvasElement, HTMLCanvasElement];
+  starRing: HTMLCanvasElement;
+  vortexArcs: [HTMLCanvasElement, HTMLCanvasElement];
 }
 
 let cachedGlowSprites: GlowSprites | null = null;
@@ -1762,11 +1861,46 @@ function makeHearthUnderglowSprite(): HTMLCanvasElement {
   return c;
 }
 
-function makeAtmospherePlates(): {
-  vignettePlate: HTMLCanvasElement;
-  celebrationHaloPlate: HTMLCanvasElement;
-  finaleScrimPlate: HTMLCanvasElement;
-} {
+function makeGoldPetalSprite(fill: string): HTMLCanvasElement {
+  const c = createOffscreenCanvas(32, 32);
+  const g = c.getContext('2d');
+  if (g) {
+    g.fillStyle = fill;
+    g.beginPath();
+    g.arc(16, 16, 15, 0, TAU);
+    g.fill();
+  }
+  return c;
+}
+
+/**
+ * Dashed brush ring (`sweep` radians of it) for the Van Gogh finale. Radius is 100 in a 256px
+ * sprite; `lineWidth`, `dash` and `gap` are relative to that radius.
+ */
+const BRUSH_RING_HALF = 1.28;
+function makeBrushRingSprite(
+  color: string,
+  lineWidth: number,
+  dash: number,
+  gap: number,
+  sweep = TAU,
+): HTMLCanvasElement {
+  const c = createOffscreenCanvas(256, 256);
+  const g = c.getContext('2d');
+  if (g) {
+    g.translate(128, 128);
+    g.lineCap = 'round';
+    g.strokeStyle = color;
+    g.lineWidth = lineWidth * 100;
+    g.setLineDash([dash * 100, gap * 100]);
+    g.beginPath();
+    g.arc(0, 0, 100, 0, sweep);
+    g.stroke();
+  }
+  return c;
+}
+
+function makeAtmospherePlates(): AtmospherePlates {
   const pw = 256;
   const ph = 144;
   const cx = pw * 0.5;
@@ -1859,6 +1993,15 @@ function getGlowSprites(): GlowSprites {
       snowPetalSage: makeSnowPetalSprite(STORYBOOK_PALETTE.sageMist),
       lightBeam: makeLightBeamSprite(),
       hearthUnderglow: makeHearthUnderglowSprite(),
+      goldPetals: [
+        makeGoldPetalSprite(STORYBOOK_PALETTE.goldHi),
+        makeGoldPetalSprite(STORYBOOK_PALETTE.goldMid),
+      ],
+      starRing: makeBrushRingSprite('rgb(255, 240, 180)', 0.17, TAU / 20, TAU / 30),
+      vortexArcs: [
+        makeBrushRingSprite('rgb(245, 196, 81)', 0.115, 0.583, 0.458, Math.PI * 1.45),
+        makeBrushRingSprite('rgb(201, 221, 212)', 0.064, 0.326, 0.256, Math.PI * 1.45),
+      ],
       ...atmo,
     };
   }
@@ -1869,7 +2012,7 @@ function getGlowSprites(): GlowSprites {
  * Draws gentle candlelit flicker inside storybook cottage windows + warm hearth glow on the snow.
  */
 export function drawVillageCandlelight(
-  ctx: CanvasRenderingContext2D,
+  ctx: Painter2D,
   cottages: readonly CottageAnchor[],
   t: number,
   warmth = 1,
@@ -1898,7 +2041,6 @@ export function drawVillageCandlelight(
 
     // Glowing candlelit window panes
     ctx.globalCompositeOperation = 'source-over';
-    ctx.fillStyle = STORYBOOK_PALETTE.candleWarm;
     for (let wi = 0; wi < cot.windows.length; wi++) {
       const win = cot.windows[wi];
       const fl =
@@ -1907,28 +2049,7 @@ export function drawVillageCandlelight(
         0.06 * Math.sin(t * 11.4 + win.seed);
 
       ctx.globalAlpha = clamp(fl * warmth, 0.2, 1);
-      ctx.beginPath();
-      if (win.arched) {
-        const rx = win.w * 0.5;
-        ctx.moveTo(win.x, win.y + win.h);
-        ctx.lineTo(win.x, win.y + rx);
-        ctx.arc(win.x + rx, win.y + rx, rx, Math.PI, 0);
-        ctx.lineTo(win.x + win.w, win.y + win.h);
-        ctx.closePath();
-      } else {
-        ctx.rect(win.x, win.y, win.w, win.h);
-      }
-      ctx.fill();
-
-      // Mullion crossbars
-      ctx.strokeStyle = STORYBOOK_PALETTE.inkWarm;
-      ctx.lineWidth = Math.max(0.8, win.w * 0.1);
-      ctx.beginPath();
-      ctx.moveTo(win.x + win.w * 0.5, win.y);
-      ctx.lineTo(win.x + win.w * 0.5, win.y + win.h);
-      ctx.moveTo(win.x, win.y + win.h * 0.52);
-      ctx.lineTo(win.x + win.w, win.y + win.h * 0.52);
-      ctx.stroke();
+      ctx.drawImage(win.pane, win.x, win.y, win.w, win.h);
     }
   }
   ctx.restore();
@@ -1938,7 +2059,7 @@ export function drawVillageCandlelight(
  * Draws soft painterly watercolor hearth smoke puffs curling upward from chimneys.
  */
 export function drawChimneySmoke(
-  ctx: CanvasRenderingContext2D,
+  ctx: Painter2D,
   cottages: readonly CottageAnchor[],
   t: number,
   windStrength = 1,
@@ -1982,11 +2103,12 @@ export function drawChimneySmoke(
  * Draws foreground cached evergreen sprites swaying organically around their trunks (`25_ghibli`).
  */
 export function drawSwayingPines(
-  ctx: CanvasRenderingContext2D,
+  ctx: Painter2D,
   pines: readonly PineAnchor[],
   sprites: readonly HTMLCanvasElement[],
   t: number,
   windStrength = 1,
+  resolution = 1,
 ): void {
   if (pines.length === 0 || sprites.length === 0) return;
 
@@ -1996,8 +2118,8 @@ export function drawSwayingPines(
     const gust = 0.5 + 0.5 * Math.sin(t * 0.9 - p.x * 0.004);
     const sway =
       (Math.sin(t * 1.65 + p.phase) * 0.02 + gust * 0.014) * windStrength;
-    const drawW = sp.width * p.scale;
-    const drawH = sp.height * p.scale;
+    const drawW = (sp.width / resolution) * p.scale;
+    const drawH = (sp.height / resolution) * p.scale;
 
     ctx.save();
     ctx.translate(p.x, p.y);
@@ -2011,7 +2133,7 @@ export function drawSwayingPines(
  * Subtle diagonal winter moonlight / golden lantern rays sweeping gently across the sky.
  */
 export function drawDiagonalLightBeams(
-  ctx: CanvasRenderingContext2D,
+  ctx: Painter2D,
   w: number,
   h: number,
   t: number,
@@ -2085,7 +2207,7 @@ export function getSnowflakeSpecs(count: number, seed: number): readonly Snowfla
  * and tumbling parchment-tinted snow petals (zero per-frame PRNG/path allocation).
  */
 export function drawPaintedSnowflakes(
-  ctx: CanvasRenderingContext2D,
+  ctx: Painter2D,
   w: number,
   h: number,
   t: number,
@@ -2176,24 +2298,59 @@ export function getFiligreeCornerRects(w: number, h: number): CornerRect[] {
   ];
 }
 
+/** Draws only the painted parts of the filigree plate (corners and frame lines), not its empty middle. */
+export function drawGoldFiligree(
+  ctx: Painter2D,
+  filigreeCanvas: HTMLCanvasElement,
+  w: number,
+  h: number,
+  resolution = 1,
+): void {
+  const corners = getFiligreeCornerRects(w, h);
+  const { w: cw, h: ch } = corners[0];
+  const edge = Math.ceil(Math.max(8, Math.min(w, h) * 0.022) + Math.max(5, Math.min(w, h) * 0.01) + 4);
+  const parts: CornerRect[] = [
+    ...corners,
+    { x: cw, y: 0, w: w - cw * 2, h: edge },
+    { x: cw, y: h - edge, w: w - cw * 2, h: edge },
+    { x: 0, y: ch, w: edge, h: h - ch * 2 },
+    { x: w - edge, y: ch, w: edge, h: h - ch * 2 },
+  ];
+  for (const r of parts) {
+    ctx.drawImage(
+      filigreeCanvas,
+      r.x * resolution,
+      r.y * resolution,
+      r.w * resolution,
+      r.h * resolution,
+      r.x,
+      r.y,
+      r.w,
+      r.h,
+    );
+  }
+}
+
 /**
  * Traveling diagonal specular gleam masked exclusively onto the gold-leaf filigree
  * (modeled directly on `05_gothic.js` `goldSweep` with uniform sweep velocity).
  * Confines offscreen masking & additive blitting strictly to the 4 corner filigree boxes.
  */
 export function drawGoldLeafSweep(
-  ctx: CanvasRenderingContext2D,
+  ctx: Painter2D,
   filigreeCanvas: HTMLCanvasElement,
-  scratchCanvas: HTMLCanvasElement,
+  /** Not needed when the painter has its own `goldSweep`. */
+  scratchCanvas: HTMLCanvasElement | null,
   glints: readonly GlintAnchor[],
   w: number,
   h: number,
   t: number,
   intensity = 1,
+  resolution = 1,
 ): void {
   if (intensity <= 0.02) return;
-  const sg = scratchCanvas.getContext('2d');
-  if (!sg) return;
+  const sg = scratchCanvas?.getContext('2d');
+  if (!sg && !ctx.goldSweep) return;
 
   const period = 6.2;
   const cycle = ((t % period) + period) % period;
@@ -2206,39 +2363,42 @@ export function drawGoldLeafSweep(
     const xc = lerp(-w * 0.28, w * 1.32, p);
     const halfBand = Math.max(80, w * 0.16);
 
-    const grad = sg.createLinearGradient(
-      xc - halfBand,
-      h * 0.5 - halfBand * kSlant,
-      xc + halfBand,
-      h * 0.5 + halfBand * kSlant,
-    );
-    grad.addColorStop(0, 'rgba(255, 240, 190, 0)');
-    grad.addColorStop(0.28, 'rgba(255, 236, 170, 0.34)');
-    grad.addColorStop(0.5, 'rgba(255, 252, 230, 0.92)');
-    grad.addColorStop(0.72, 'rgba(255, 236, 170, 0.34)');
-    grad.addColorStop(1, 'rgba(255, 240, 190, 0)');
-
     const corners = getFiligreeCornerRects(w, h);
     ctx.save();
     ctx.globalCompositeOperation = 'lighter';
     ctx.globalAlpha = clamp(0.82 * intensity, 0, 1);
 
-    for (let ci = 0; ci < corners.length; ci++) {
-      const r = corners[ci];
-      // Skip corners completely outside the diagonal sweep band
-      const uMin = r.x + kSlant * (r.y - h * 0.5);
-      const uMax = r.x + r.w + kSlant * (r.y + r.h - h * 0.5);
-      if (xc + halfBand < uMin - 4 || xc - halfBand > uMax + 4) continue;
+    if (ctx.goldSweep) {
+      ctx.goldSweep(filigreeCanvas, corners, resolution, xc, halfBand, kSlant);
+    } else if (sg && scratchCanvas) {
+      const grad = sg.createLinearGradient(
+        xc - halfBand,
+        h * 0.5 - halfBand * kSlant,
+        xc + halfBand,
+        h * 0.5 + halfBand * kSlant,
+      );
+      grad.addColorStop(0, 'rgba(255, 240, 190, 0)');
+      grad.addColorStop(0.28, 'rgba(255, 236, 170, 0.34)');
+      grad.addColorStop(0.5, 'rgba(255, 252, 230, 0.92)');
+      grad.addColorStop(0.72, 'rgba(255, 236, 170, 0.34)');
+      grad.addColorStop(1, 'rgba(255, 240, 190, 0)');
+      for (let ci = 0; ci < corners.length; ci++) {
+        const r = corners[ci];
+        // Skip corners completely outside the diagonal sweep band
+        const uMin = r.x + kSlant * (r.y - h * 0.5);
+        const uMax = r.x + r.w + kSlant * (r.y + r.h - h * 0.5);
+        if (xc + halfBand < uMin - 4 || xc - halfBand > uMax + 4) continue;
 
-      sg.globalCompositeOperation = 'source-over';
-      sg.clearRect(r.x, r.y, r.w, r.h);
-      sg.fillStyle = grad;
-      sg.fillRect(r.x, r.y, r.w, r.h);
-      sg.globalCompositeOperation = 'destination-in';
-      sg.drawImage(filigreeCanvas, r.x, r.y, r.w, r.h, r.x, r.y, r.w, r.h);
-      sg.globalCompositeOperation = 'source-over';
+        sg.globalCompositeOperation = 'source-over';
+        sg.clearRect(r.x, r.y, r.w, r.h);
+        sg.fillStyle = grad;
+        sg.fillRect(r.x, r.y, r.w, r.h);
+        sg.globalCompositeOperation = 'destination-in';
+        sg.drawImage(filigreeCanvas, r.x, r.y, r.w, r.h, r.x, r.y, r.w, r.h);
+        sg.globalCompositeOperation = 'source-over';
 
-      ctx.drawImage(scratchCanvas, r.x, r.y, r.w, r.h, r.x, r.y, r.w, r.h);
+        ctx.drawImage(scratchCanvas, r.x, r.y, r.w, r.h, r.x, r.y, r.w, r.h);
+      }
     }
     ctx.restore();
 
@@ -2312,7 +2472,7 @@ export function getGoldMoteSpecs(count: number, mode: GoldMoteMode): readonly Go
  * Drifting gold-leaf flakes & twinkling four-point gold dust (`18_klimt`).
  */
 export function drawGoldLeafMotes(
-  ctx: CanvasRenderingContext2D,
+  ctx: Painter2D,
   w: number,
   h: number,
   t: number,
@@ -2324,6 +2484,7 @@ export function drawGoldLeafMotes(
   if (count <= 0 || intensity <= 0.02) return;
 
   const specs = getGoldMoteSpecs(count, mode);
+  const { goldPetals } = getGlowSprites();
   ctx.save();
 
   for (let i = 0; i < specs.length; i++) {
@@ -2358,13 +2519,13 @@ export function drawGoldLeafMotes(
       ctx.rotate(rot);
       ctx.scale(1, Math.max(0.18, Math.abs(flip)));
       ctx.globalAlpha = clamp(alpha, 0, 0.92);
-      ctx.fillStyle = flip >= 0 ? STORYBOOK_PALETTE.goldHi : STORYBOOK_PALETTE.goldMid;
       if (i % 4 === 0) {
+        ctx.fillStyle = flip >= 0 ? STORYBOOK_PALETTE.goldHi : STORYBOOK_PALETTE.goldMid;
         ctx.fillRect(-baseSize * 0.65, -baseSize * 0.65, baseSize * 1.3, baseSize * 1.3);
       } else {
-        ctx.beginPath();
-        ctx.ellipse(0, 0, baseSize * 0.75, baseSize * 0.48, 0, 0, TAU);
-        ctx.fill();
+        const rx = baseSize * 0.8; // the petal fills 15/16 of its sprite
+        const ry = baseSize * 0.51;
+        ctx.drawImage(goldPetals[flip >= 0 ? 0 : 1], -rx, -ry, rx * 2, ry * 2);
       }
       ctx.restore();
     } else {
@@ -2421,7 +2582,7 @@ export function getHearthEmberSpecs(count: number): readonly HearthEmberSpec[] {
  * Warm rising hearth embers for `QUESTION_ACTIVE` urgent final 5 seconds.
  */
 export function drawRisingHearthEmbers(
-  ctx: CanvasRenderingContext2D,
+  ctx: Painter2D,
   w: number,
   h: number,
   t: number,
@@ -2469,7 +2630,7 @@ export function drawRisingHearthEmbers(
  * Live animated star halos & swirling dashed brush rings for the Van Gogh Finale plate (`09_postimp`).
  */
 export function drawImpastoLiveOverlay(
-  ctx: CanvasRenderingContext2D,
+  ctx: Painter2D,
   _w: number,
   _h: number,
   t: number,
@@ -2479,29 +2640,26 @@ export function drawImpastoLiveOverlay(
 ): void {
   if (intensity <= 0.02) return;
 
+  const { starRing, vortexArcs, starCore } = getGlowSprites();
   ctx.save();
   ctx.globalCompositeOperation = 'lighter';
-  ctx.lineCap = 'round';
 
   // Swirling luminous brush arcs drifting gently around sky vortices
   for (let vi = 0; vi < vortices.length; vi++) {
     const v = vortices[vi];
     for (let ring = 0; ring < 2; ring++) {
-      const rad = v.r * (0.48 + ring * 0.38);
+      const half = v.r * (0.48 + ring * 0.38) * BRUSH_RING_HALF;
       const rot = t * (0.28 + ring * 0.12) * v.dir + vi * 1.4;
-      ctx.strokeStyle =
-        ring === 0
-          ? `rgba(245, 196, 81, ${(0.2 * intensity).toFixed(3)})`
-          : `rgba(201, 221, 212, ${(0.16 * intensity).toFixed(3)})`;
-      ctx.lineWidth = Math.max(2.5, v.r * 0.055);
-      ctx.setLineDash([v.r * 0.28, v.r * 0.22]);
-      ctx.lineDashOffset = -t * 26 * v.dir;
-      ctx.beginPath();
-      ctx.ellipse(v.x, v.y, rad, rad * 0.82, rot * 0.25, rot, rot + Math.PI * 1.45);
-      ctx.stroke();
+      ctx.save();
+      ctx.globalAlpha = clamp((ring === 0 ? 0.2 : 0.16) * intensity, 0, 1);
+      ctx.translate(v.x, v.y);
+      ctx.rotate(rot * 0.25);
+      ctx.scale(1, 0.82);
+      ctx.rotate(rot);
+      ctx.drawImage(vortexArcs[ring], -half, -half, half * 2, half * 2);
+      ctx.restore();
     }
   }
-  ctx.setLineDash([]);
 
   // Pulsing concentric dashed star halo rings (`09_postimp` lines 145–150)
   for (let si = 0; si < stars.length; si++) {
@@ -2509,24 +2667,19 @@ export function drawImpastoLiveOverlay(
     const pulse = 0.8 + 0.24 * Math.sin(t * 3.4 + st.phase);
     for (let k = 0; k < 2; k++) {
       const ph = ((t * 0.55 + k * 0.5 + st.phase * 0.15) % 1 + 1) % 1;
-      const rad = st.r * (0.55 + ph * 1.65);
-      const a = 0.3 * (1 - ph) * intensity;
-      ctx.strokeStyle = `rgba(255, 240, 180, ${a.toFixed(3)})`;
-      ctx.lineWidth = Math.max(2, st.r * 0.24);
-      ctx.setLineDash([st.r * 0.42, st.r * 0.3]);
-      ctx.lineDashOffset = -t * 32;
-      ctx.beginPath();
-      ctx.arc(st.x, st.y, rad, 0, TAU);
-      ctx.stroke();
+      const half = st.r * (0.55 + ph * 1.65) * BRUSH_RING_HALF;
+      ctx.save();
+      ctx.globalAlpha = clamp(0.3 * (1 - ph) * intensity, 0, 1);
+      ctx.translate(st.x, st.y);
+      ctx.rotate((t * 23) / st.r);
+      ctx.drawImage(starRing, -half, -half, half * 2, half * 2);
+      ctx.restore();
     }
-    ctx.setLineDash([]);
 
     // Radiant star core
     const coreR = st.r * 1.15 * pulse;
-    ctx.save();
     ctx.globalAlpha = clamp(0.9 * intensity, 0, 1);
-    ctx.drawImage(getGlowSprites().starCore, st.x - coreR, st.y - coreR, coreR * 2, coreR * 2);
-    ctx.restore();
+    ctx.drawImage(starCore, st.x - coreR, st.y - coreR, coreR * 2, coreR * 2);
   }
 
   ctx.restore();
@@ -2537,7 +2690,7 @@ export function drawImpastoLiveOverlay(
  * (zero per-frame radial/linear gradient allocations; identical smooth shading).
  */
 export function drawPhaseAtmosphere(
-  ctx: CanvasRenderingContext2D,
+  ctx: Painter2D,
   w: number,
   h: number,
   dimAmount: number,
@@ -2545,7 +2698,18 @@ export function drawPhaseAtmosphere(
   celebrationHalo: number,
   finaleScrim = 0,
 ): void {
-  const { vignettePlate, celebrationHaloPlate, finaleScrimPlate } = getGlowSprites();
+  const sprites = getGlowSprites();
+  if (ctx.atmosphere) {
+    ctx.atmosphere(sprites, {
+      dim: clamp(dimAmount * 0.5, 0, 1),
+      vignette: clamp(vignetteStrength, 0, 1),
+      // Phase blending never quite reaches 0; below 1% it is invisible and skippable
+      halo: celebrationHalo > 0.01 ? clamp(celebrationHalo, 0, 1) : 0,
+      scrim: finaleScrim > 0.01 ? clamp(finaleScrim, 0, 1) : 0,
+    });
+    return;
+  }
+  const { vignettePlate, celebrationHaloPlate, finaleScrimPlate } = sprites;
 
   // Center readability softening during active quiz questions & finale
   if (dimAmount > 0.01) {

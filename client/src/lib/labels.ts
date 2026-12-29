@@ -60,3 +60,6 @@ export function formatPlayerJoinUrl(
 }
 
 export const APP_BRAND_NAME = 'QuizLive';
+
+export const diceLabel = (n: number) =>
+  `${n} ${pluralizeNl(n, 'dobbelsteen', 'dobbelstenen')}`;

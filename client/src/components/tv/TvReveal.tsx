@@ -297,7 +297,7 @@ export const TvReveal = memo(function TvReveal({ state, ambientFxEnabled = true 
               </div>
             )}
 
-            <div className="grid max-h-[300px] grid-cols-1 gap-3 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="grid max-h-[18.75rem] grid-cols-1 gap-3 overflow-y-auto pr-1 sm:grid-cols-2 lg:grid-cols-3">
               {reveal.gradedAnswers.map((ga, idx) => (
                 <motion.div
                   key={ga.playerId}
@@ -543,7 +543,7 @@ export const TvReveal = memo(function TvReveal({ state, ambientFxEnabled = true 
             <img
               src={q.media.imageUrl}
               alt="Pin resultaat"
-              className="block h-auto max-h-[280px] w-auto max-w-full select-none md:max-h-[380px]"
+              className="block h-auto max-h-[17.5rem] w-auto max-w-full select-none md:max-h-[23.75rem]"
             />
             {reveal.pinTarget && (
               <>
@@ -617,6 +617,8 @@ export const TvReveal = memo(function TvReveal({ state, ambientFxEnabled = true 
                       delay: prefersReducedMotion ? 0 : 0.12 + idx * 0.06,
                       type: 'spring',
                     }}
+                    // Own layer: 25 springing pins would otherwise repaint the photo every frame
+                    style={{ willChange: 'transform' }}
                     className="relative flex items-center justify-center"
                   >
                     <AvatarBadge
@@ -645,7 +647,7 @@ export const TvReveal = memo(function TvReveal({ state, ambientFxEnabled = true 
         {/* 7. Player Vote */}
         {reveal.type === 'player_vote' && reveal.playerVoteRanking && (
           <div
-            className={`max-h-[380px] w-full max-w-4xl space-y-2.5 overflow-y-auto p-5 ${panelCardClass}`}
+            className={`max-h-[23.75rem] w-full max-w-4xl space-y-2.5 overflow-y-auto p-5 ${panelCardClass}`}
           >
             {(() => {
               const totalCast = Math.max(

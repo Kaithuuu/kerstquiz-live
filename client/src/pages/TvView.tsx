@@ -1,3 +1,4 @@
+import { pluralizeNl } from '../lib/labels';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, MotionConfig, motion, useReducedMotionConfig } from 'framer-motion';
 import {
@@ -17,12 +18,14 @@ import type { AudioCommand, PublicGameState } from '@shared/types';
 import { socket } from '../socket';
 import { readStoredHostPin } from '../lib/hostPin';
 import { soundEngine } from '../audio/soundEngine';
+import { createSlowFrameDetector } from '../lib/motion';
 import { useTheme } from '../theme';
 import { emitPixelFx, isPixelFxThemeVariant } from '../vfx/pixelfx';
 import { clearAllEffects, triggerSakuga } from '../vfx/sakuga';
 import { BlurFade, BorderBeam, MagicCard, NumberTicker, SparklesText } from '../components/magic';
 import { clearFestiveConfetti } from '../components/festive/ConfettiBurst';
 import { FairyLightsHeader } from '../components/festive/FairyLightsHeader';
+import { FpsReadout } from '../components/tv/FpsReadout';
 import { TvThemeBackdrop } from '../components/tv/TvThemeBackdrop';
 import { TvLobby } from '../components/tv/TvLobby';
 import { TvQuestion } from '../components/tv/TvQuestion';
@@ -38,6 +41,9 @@ import {
   getTvCopy,
   getTvTonePillClass,
 } from '../components/tv/tvThemeStyles';
+
+// Second step matches the sharpness the background always had before it moved to WebGL
+const BACKDROP_SCALES = [1, 0.75, 0.6];
 
 export function TvView() {
   const prefersReducedMotion = useReducedMotionConfig();
@@ -55,10 +61,16 @@ export function TvView() {
   const [audioUnlocked, setAudioUnlocked] = useState(() => soundEngine.isUnlocked());
   const [muted, setMuted] = useState(() => soundEngine.isMuted());
   const [ambientFxEnabled, setAmbientFxEnabled] = useState(true);
+  const [fxStep, setFxStep] = useState(0);
   const [showControls, setShowControls] = useState(false);
   const [controlsIdle, setControlsIdle] = useState(false);
   const [hostJoined, setHostJoined] = useState(false);
   const hostJoinedRef = useRef(false);
+  useEffect(() => {
+    document.documentElement.classList.add('tv-scale');
+    return () => document.documentElement.classList.remove('tv-scale');
+  }, []);
+
   useEffect(() => {
     hostJoinedRef.current = hostJoined;
   }, [hostJoined]);
@@ -172,6 +184,24 @@ export function TvView() {
       delete document.documentElement.dataset.ambientFx;
     };
   }, [ambientFxEnabled]);
+
+  // Render the background less sharp, one step at a time, while this device can't keep up.
+  // shortcut: a browser that caps itself at 30fps (Energy Saver) also ends up at the lowest step,
+  // tell the two apart if that softness ever bothers anyone
+  useEffect(() => {
+    if (!ambientFxEnabled || fxStep >= BACKDROP_SCALES.length - 1) return;
+    const isSlow = createSlowFrameDetector();
+    let rafId = 0;
+    const tick = (now: number) => {
+      if (isSlow(now)) {
+        setFxStep(fxStep + 1);
+        return;
+      }
+      rafId = window.requestAnimationFrame(tick);
+    };
+    rafId = window.requestAnimationFrame(tick);
+    return () => window.cancelAnimationFrame(rafId);
+  }, [ambientFxEnabled, fxStep]);
 
   // Sync server theme & color mode into ThemeProvider and SoundEngine
   useEffect(() => {
@@ -522,7 +552,11 @@ export function TvView() {
         phaseKey={phaseKey}
         urgent={isUrgent}
         enabled={ambientFxEnabled}
+        renderScale={BACKDROP_SCALES[fxStep]}
       />
+      {new URLSearchParams(window.location.search).has('fps') && (
+        <FpsReadout backdropScale={BACKDROP_SCALES[fxStep]} />
+      )}
 
       {/* Theme-Adaptive Top Stage Trim / Lights */}
       <FairyLightsHeader
@@ -655,7 +689,9 @@ export function TvView() {
                             isLightMode
                           )}`}
                         >
-                          {state.totalQuestionsInRound} vragen in deze ronde — Maak je klaar!
+                          {state.totalQuestionsInRound}{' '}
+                          {pluralizeNl(state.totalQuestionsInRound, 'vraag', 'vragen')} in
+                          deze ronde — Maak je klaar!
                         </span>
 
                         {state.settings.powerUpsEnabled !== false &&

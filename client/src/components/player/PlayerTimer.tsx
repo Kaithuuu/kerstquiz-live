@@ -78,7 +78,7 @@ export function PlayerTimer({
             : 'border-theme-accent/35 bg-theme-surface text-theme-accent'
         }`}
       >
-        {isPaused ? '⏸️ Pauze' : `⏱️ ${timerSec}s`}
+        {isPaused ? '⏸️ Pauze' : `⏱️ ${timerSec} sec`}
       </span>
     );
   }

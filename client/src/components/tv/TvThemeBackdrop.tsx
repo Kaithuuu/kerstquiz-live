@@ -18,6 +18,8 @@ export interface TvThemeBackdropProps {
   phaseKey: string;
   urgent?: boolean;
   enabled?: boolean;
+  /** Christmas background sharpness (1 = full) for devices that can't keep up. */
+  renderScale?: number;
 }
 
 /**
@@ -33,6 +35,7 @@ export const TvThemeBackdrop = memo(function TvThemeBackdrop({
   phaseKey,
   urgent = false,
   enabled = true,
+  renderScale = 1,
 }: TvThemeBackdropProps) {
   const prefersReducedMotion = useReducedMotionConfig();
   if (!enabled) return null;
@@ -175,6 +178,7 @@ export const TvThemeBackdrop = memo(function TvThemeBackdrop({
           phase={phase}
           urgent={urgent}
           surface="tv"
+          renderScale={renderScale}
           enabled={enabled}
         />
         <HuashuTransitionOverlay phaseKey={phaseKey} enabled={enabled} />

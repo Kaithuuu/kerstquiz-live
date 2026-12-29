@@ -72,7 +72,7 @@ export function PowerUpBar({
   if (powerUpState.usedInRound && !isActiveOnThisQuestion) {
     return (
       <div
-        className={`rounded-2xl px-3.5 py-2 text-center text-xs font-semibold ${getPlayerSubtleWellClass(
+        className={`rounded-2xl px-3.5 py-2 text-center text-sm font-semibold ${getPlayerSubtleWellClass(
           isLightMode
         )}`}
       >
@@ -103,17 +103,17 @@ export function PowerUpBar({
             <span className="shrink-0 text-2xl">{def.icon}</span>
             <div className="min-w-0">
               <div
-                className={`text-xs font-extrabold tracking-wide ${
+                className={`text-sm font-extrabold tracking-wide ${
                   isLightMode ? 'text-purple-900' : 'text-purple-200'
                 }`}
               >
                 {def.name} actief!
               </div>
-              <div className="truncate text-xs text-theme-secondary">
+              <div className="text-sm leading-snug text-theme-secondary">
                 {targetName
                   ? def.id === 'spy_copy'
                     ? `Je lift stiekem mee met ${targetName}`
-                    : `Doelwit: ${targetName}`
+                    : `Gekozen speler: ${targetName}`
                   : def.id === 'fifty_fifty'
                   ? 'Hint hieronder bij de vraag zichtbaar!'
                   : def.description}
@@ -128,7 +128,7 @@ export function PowerUpBar({
                 playerTactileAudio.trigger('tap', themeId);
                 onCancel();
               }}
-              className={`inline-flex min-h-[42px] shrink-0 items-center justify-center rounded-xl px-3 py-2 text-xs font-bold transition ${getPlayerSecondaryBtnClass(
+              className={`inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl px-3 py-2 text-sm font-bold transition ${getPlayerSecondaryBtnClass(
                 isLightMode
               )}`}
             >
@@ -154,8 +154,8 @@ export function PowerUpBar({
           isLightMode
         )}`}
       >
-        <div className="flex items-center justify-between gap-2.5">
-          <div className="flex min-w-0 items-center gap-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2.5">
+          <div className="flex min-w-[10rem] flex-1 items-center gap-2.5">
             <span
               className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-xl ${
                 isLightMode ? 'bg-purple-600/12' : 'bg-purple-500/25'
@@ -164,10 +164,10 @@ export function PowerUpBar({
               {def.icon}
             </span>
             <div className="min-w-0">
-              <div className="truncate text-xs font-extrabold text-theme-primary">
+              <div className="text-base font-extrabold leading-snug text-theme-primary">
                 {def.name}
               </div>
-              <div className="truncate text-xs text-theme-secondary">
+              <div className="text-sm leading-snug text-theme-secondary">
                 {def.description}
               </div>
             </div>
@@ -189,13 +189,13 @@ export function PowerUpBar({
                 onActivate();
               }
             }}
-            className={`inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl px-3.5 py-2 text-xs font-extrabold shadow transition disabled:opacity-40 ${
+            className={`inline-flex min-h-[44px] shrink-0 items-center justify-center rounded-xl px-3.5 py-2 text-base font-extrabold shadow transition disabled:opacity-40 ${
               isLightMode
                 ? 'bg-purple-600 text-white hover:bg-purple-700'
                 : 'bg-gradient-to-r from-purple-500 to-fuchsia-600 text-white hover:brightness-110'
             }`}
           >
-            ⚡ Zet in
+            ⚡ Gebruik
           </SakugaButton>
         </div>
       </div>
@@ -205,13 +205,11 @@ export function PowerUpBar({
           open={pickingTarget}
           onClose={() => setPickingTarget(false)}
           variant="sheet"
-          title={`${def.icon} ${def.name} — Kies doelwit`}
+          title={`${def.icon} ${def.name} — Kies een speler`}
         >
           <div className="space-y-3">
-            <p className="text-xs font-bold text-theme-secondary">
-              {themeId === 'christmas'
-                ? 'Kies stiekem 1 familielid als doelwit:'
-                : 'Kies stiekem 1 speler als doelwit:'}
+            <p className="text-sm font-bold text-theme-secondary">
+              Op wie wil je deze kaart gebruiken?
             </p>
             <PlayerGridPicker
               players={players}

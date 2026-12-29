@@ -206,7 +206,8 @@ const MAX_LIVE_EFFECTS = 64;
 
 function sizeFront(): void {
   if (!isBrowser) return;
-  dpr = Math.min(2, window.devicePixelRatio || 1);
+  // A full 4K overlay is too much for laptop graphics; short sparks look the same at 1920 wide
+  dpr = Math.min(2, window.devicePixelRatio || 1, Math.max(1, 1920 / window.innerWidth));
   if (front.c) {
     const w = Math.max(1, Math.round(window.innerWidth * dpr));
     const h = Math.max(1, Math.round(window.innerHeight * dpr));

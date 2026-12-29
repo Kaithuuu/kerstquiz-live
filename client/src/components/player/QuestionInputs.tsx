@@ -169,7 +169,13 @@ export function QuestionInputs({
     const chosenId = submittedPayload?.optionId;
     const eliminatedSet = new Set(activeHint?.eliminatedOptionIds ?? []);
     const useCompactGrid =
-      options.length <= 4 && options.every((opt) => opt.text.length <= 24);
+      options.length <= 4 &&
+      options.every(
+        (opt) =>
+          opt.text.length <= 24 &&
+          // longer words would break mid-word in half a phone width
+          opt.text.split(/\s+/).every((word) => word.length <= 11)
+      );
 
     return (
       <div
@@ -231,13 +237,13 @@ export function QuestionInputs({
               </span>
               <span
                 className={`min-w-0 flex-1 break-words font-bold leading-snug ${
-                  useCompactGrid ? 'text-sm sm:text-base' : 'text-base'
+                  useCompactGrid ? 'text-base' : 'text-base'
                 }`}
               >
                 {opt.text}
               </span>
               {isChosen && (
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-theme-accent text-sm font-black text-theme-on-accent shadow">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-theme-accent text-base font-black text-theme-on-accent shadow">
                   ✓
                 </span>
               )}
@@ -264,7 +270,7 @@ export function QuestionInputs({
 
     return (
       <div className="space-y-3">
-        <p className="text-center text-xs font-bold tracking-wide text-theme-accent">
+        <p className="text-center text-sm font-bold tracking-wide text-theme-accent">
           Meerdere antwoorden mogelijk — tik aan & verstuur
         </p>
         <div className="grid grid-cols-1 gap-2.5">
@@ -295,7 +301,7 @@ export function QuestionInputs({
                 }`}
               >
                 <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 text-sm font-black transition ${
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border-2 text-base font-black transition ${
                     checked
                       ? 'border-theme-accent bg-theme-accent text-theme-on-accent'
                       : isLightMode
@@ -306,7 +312,7 @@ export function QuestionInputs({
                   ✓
                 </span>
                 <span
-                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-xs font-bold ${
+                  className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-sm font-bold ${
                     isLightMode
                       ? 'bg-black/[0.06] text-theme-accent'
                       : 'bg-theme-elevated/80 text-theme-accent'
@@ -331,10 +337,11 @@ export function QuestionInputs({
               appleMode={appleColorMode}
               disabled={isLocked || selectedIds.length === 0}
               onClick={() => submitWithTactile({ optionIds: selectedIds })}
-              className={`w-full min-h-[54px] rounded-2xl px-5 py-3.5 text-base font-extrabold transition disabled:cursor-not-allowed disabled:opacity-45 ${primaryCtaCls}`}
+              className={`w-full min-h-[54px] rounded-2xl px-5 py-3.5 text-base font-extrabold transition disabled:cursor-not-allowed disabled:opacity-70 ${primaryCtaCls}`}
             >
-              Verstuur keuze{' '}
-              {selectedIds.length > 0 ? `(${selectedIds.length})` : ''}
+              {selectedIds.length > 0
+                ? `Verstuur keuze (${selectedIds.length})`
+                : 'Tik eerst je antwoorden aan'}
             </SakugaButton>
           </div>
         )}
@@ -412,7 +419,7 @@ export function QuestionInputs({
       <form onSubmit={handleOpenSubmit} className="space-y-3">
         {activeHint?.openTextHint && (
           <div
-            className={`rounded-2xl border px-3.5 py-2 text-center text-xs font-extrabold ${getSemanticToneClass(
+            className={`rounded-2xl border px-3.5 py-2 text-center text-sm font-extrabold ${getSemanticToneClass(
               'power',
               isLightMode
             )}`}
@@ -444,9 +451,9 @@ export function QuestionInputs({
             themeId={themeId}
             appleMode={appleColorMode}
             disabled={isLocked || textValue.trim().length === 0}
-            className={`w-full min-h-[54px] rounded-2xl px-5 py-3.5 text-base font-extrabold transition disabled:cursor-not-allowed disabled:opacity-45 ${primaryCtaCls}`}
+            className={`w-full min-h-[54px] rounded-2xl px-5 py-3.5 text-base font-extrabold transition disabled:cursor-not-allowed disabled:opacity-70 ${primaryCtaCls}`}
           >
-            Verstuur antwoord
+            {textValue.trim() ? 'Verstuur antwoord' : 'Typ eerst je antwoord'}
           </SakugaButton>
         )}
       </form>
@@ -494,7 +501,7 @@ export function QuestionInputs({
         >
           {activeHint?.sliderRange && (
             <div
-              className={`rounded-2xl border px-3.5 py-2 text-center text-xs font-extrabold ${getSemanticToneClass(
+              className={`rounded-2xl border px-3.5 py-2 text-center text-sm font-extrabold ${getSemanticToneClass(
                 'power',
                 isLightMode
               )}`}
@@ -574,7 +581,7 @@ export function QuestionInputs({
                 className="festive-slider relative z-10 disabled:cursor-default"
               />
             </div>
-            <div className="mt-1.5 flex justify-between text-xs font-semibold text-theme-muted">
+            <div className="mt-1.5 flex justify-between text-sm font-semibold text-theme-muted">
               <span>
                 {min}
                 {unit}
@@ -596,9 +603,9 @@ export function QuestionInputs({
               appleMode={appleColorMode}
               disabled={isLocked}
               onClick={() => submitWithTactile({ numberValue: sliderVal })}
-              className={`w-full min-h-[54px] rounded-2xl px-5 py-3.5 text-base font-extrabold transition disabled:opacity-45 ${primaryCtaCls}`}
+              className={`w-full min-h-[54px] rounded-2xl px-5 py-3.5 text-base font-extrabold transition disabled:opacity-70 ${primaryCtaCls}`}
             >
-              Zet vast!
+              Verstuur antwoord
             </SakugaButton>
           </div>
         )}
@@ -648,7 +655,7 @@ export function QuestionInputs({
       <div className="space-y-3">
         {activeHint?.revealedRankingFirstItem && (
           <div
-            className={`rounded-2xl border px-3.5 py-2 text-center text-xs font-extrabold ${getSemanticToneClass(
+            className={`rounded-2xl border px-3.5 py-2 text-center text-sm font-extrabold ${getSemanticToneClass(
               'power',
               isLightMode
             )}`}
@@ -657,7 +664,7 @@ export function QuestionInputs({
             {activeHint.revealedRankingFirstItem.text}”
           </div>
         )}
-        <p className="text-center text-xs font-semibold text-theme-secondary">
+        <p className="text-center text-sm font-semibold text-theme-secondary">
           Zet in de juiste volgorde (1 = bovenaan). Gebruik omhoog/omlaag of tik
           twee kaarten aan om te wisselen.
         </p>
@@ -693,7 +700,7 @@ export function QuestionInputs({
                   >
                     {idx + 1}
                   </span>
-                  <span className="min-w-0 flex-1 break-words text-sm font-bold leading-snug text-theme-primary sm:text-base">
+                  <span className="min-w-0 flex-1 break-words text-base font-bold leading-snug text-theme-primary sm:text-base">
                     {item.text}
                   </span>
                 </button>
@@ -742,9 +749,9 @@ export function QuestionInputs({
                   orderedIds: rankedItems.map((item) => item.id),
                 })
               }
-              className={`w-full min-h-[54px] rounded-2xl px-5 py-3.5 text-base font-extrabold transition disabled:opacity-45 ${primaryCtaCls}`}
+              className={`w-full min-h-[54px] rounded-2xl px-5 py-3.5 text-base font-extrabold transition disabled:opacity-70 ${primaryCtaCls}`}
             >
-              Bevestig volgorde
+              Verstuur volgorde
             </SakugaButton>
           </div>
         )}
@@ -787,7 +794,7 @@ export function QuestionInputs({
               isLightMode
             )}`}
           />
-          <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs font-semibold text-theme-muted">
+          <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-sm font-semibold text-theme-muted">
             {currentText.length}/{MAX_LEN}
           </span>
         </div>
@@ -799,9 +806,9 @@ export function QuestionInputs({
             themeId={themeId}
             appleMode={appleColorMode}
             disabled={isLocked || textValue.trim().length === 0}
-            className={`w-full min-h-[54px] rounded-2xl px-5 py-3.5 text-base font-extrabold transition disabled:cursor-not-allowed disabled:opacity-45 ${primaryCtaCls}`}
+            className={`w-full min-h-[54px] rounded-2xl px-5 py-3.5 text-base font-extrabold transition disabled:cursor-not-allowed disabled:opacity-70 ${primaryCtaCls}`}
           >
-            Stuur naar woordwolk
+            {textValue.trim() ? 'Verstuur woord' : 'Typ eerst een woord'}
           </SakugaButton>
         )}
       </form>
@@ -867,9 +874,9 @@ export function QuestionInputs({
 
     return (
       <div className="space-y-3">
-        <p className="text-center text-xs font-semibold text-theme-accent">
+        <p className="text-center text-sm font-semibold text-theme-accent">
           {activePin
-            ? '📍 Pin geplaatst! Sleep of tik ergens anders om te verfijnen.'
+            ? '📍 Pin geplaatst! Sleep of tik ergens anders om hem te verplaatsen.'
             : '🎯 Tik of sleep op de afbeelding om je pin te plaatsen'}
         </p>
 
@@ -893,7 +900,7 @@ export function QuestionInputs({
               className="block h-auto w-full select-none object-contain"
             />
           ) : (
-            <div className="flex h-48 items-center justify-center text-sm text-theme-muted">
+            <div className="flex h-48 items-center justify-center text-base text-theme-muted">
               Geen afbeelding beschikbaar
             </div>
           )}
@@ -908,7 +915,7 @@ export function QuestionInputs({
             >
               <span className="block h-2.5 w-2.5 rounded-full border border-theme-canvas bg-theme-accent shadow" />
               <span
-                className={`absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border-2 border-white bg-theme-highlight text-xs shadow-glow transition-transform ${
+                className={`absolute left-1/2 top-1/2 flex h-8 w-8 -translate-x-1/2 items-center justify-center rounded-full border-2 border-white bg-theme-highlight text-sm shadow-glow transition-transform ${
                   isDraggingPin
                     ? '-translate-y-8 scale-110'
                     : '-translate-y-1/2'
@@ -979,9 +986,9 @@ export function QuestionInputs({
               appleMode={appleColorMode}
               disabled={isLocked || !pinCoords}
               onClick={() => pinCoords && submitWithTactile({ pin: pinCoords })}
-              className={`w-full min-h-[54px] rounded-2xl px-5 py-3.5 text-base font-extrabold transition disabled:cursor-not-allowed disabled:opacity-45 ${primaryCtaCls}`}
+              className={`w-full min-h-[54px] rounded-2xl px-5 py-3.5 text-base font-extrabold transition disabled:cursor-not-allowed disabled:opacity-70 ${primaryCtaCls}`}
             >
-              Bevestig pin
+              {pinCoords ? 'Verstuur pin' : 'Tik eerst op de afbeelding'}
             </SakugaButton>
           </div>
         )}
@@ -998,7 +1005,7 @@ export function QuestionInputs({
 
     return (
       <div className="space-y-3">
-        <p className="text-center text-xs font-semibold text-theme-accent">
+        <p className="text-center text-sm font-semibold text-theme-accent">
           Kies 1 {targetNoun}{' '}
           {allowSelf ? '(mag ook jezelf zijn!)' : '(behalve jezelf)'}
         </p>
@@ -1023,7 +1030,7 @@ export function QuestionInputs({
               onClick={() =>
                 votedPlayerId && submitWithTactile({ votedPlayerId })
               }
-              className={`w-full min-h-[52px] rounded-2xl px-5 py-3 text-base font-extrabold transition disabled:cursor-not-allowed disabled:opacity-45 ${primaryCtaCls}`}
+              className={`w-full min-h-[52px] rounded-2xl px-5 py-3 text-base font-extrabold transition disabled:cursor-not-allowed disabled:opacity-70 ${primaryCtaCls}`}
             >
               {chosenName
                 ? `✅ Stem op ${chosenName}`
@@ -1046,8 +1053,8 @@ export function QuestionInputs({
 
     return (
       <div className="space-y-3">
-        <p className="text-center text-xs font-semibold text-theme-accent">
-          Tik jouw 🥇 #1, 🥈 #2 en 🥉 #3 aan!
+        <p className="text-center text-sm font-semibold text-theme-accent">
+          Tik eerst je nummer 1 aan, dan 2 en dan 3
         </p>
 
         <PlayerGridPicker
@@ -1068,10 +1075,10 @@ export function QuestionInputs({
               appleMode={appleColorMode}
               disabled={isLocked || rankedPlayerIds.length < needed}
               onClick={() => submitWithTactile({ rankedPlayerIds })}
-              className={`w-full min-h-[52px] rounded-2xl px-5 py-3 text-base font-extrabold transition disabled:cursor-not-allowed disabled:opacity-45 ${primaryCtaCls}`}
+              className={`w-full min-h-[52px] rounded-2xl px-5 py-3 text-base font-extrabold transition disabled:cursor-not-allowed disabled:opacity-70 ${primaryCtaCls}`}
             >
               {rankedPlayerIds.length >= needed
-                ? '✅ Bevestig Top 3'
+                ? '✅ Verstuur top 3'
                 : `Kies nog ${needed - rankedPlayerIds.length} speler${
                     needed - rankedPlayerIds.length === 1 ? '' : 's'
                   }`}

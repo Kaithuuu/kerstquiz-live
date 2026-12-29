@@ -11,6 +11,7 @@ import {
   createStarryImpastoIncrementalBuilder,
   drawChimneySmoke,
   drawDiagonalLightBeams,
+  drawGoldFiligree,
   drawGoldLeafMotes,
   drawGoldLeafSweep,
   drawImpastoLiveOverlay,
@@ -21,10 +22,12 @@ import {
   drawVillageCandlelight,
   type GoldFiligreePlate,
   type IncrementalImpastoBuilder,
+  type Painter2D,
   type RenderQuality,
   type StarryImpastoPlate,
   type StorybookWinterPlate,
 } from './painterlyLib';
+import { ChristmasGlPainter } from './christmasGl';
 import { shouldReduceMotion } from '../../lib/motion';
 import { clamp, lerp } from './prng';
 
@@ -35,6 +38,8 @@ export interface HuashuChristmasCanvasProps {
   urgent?: boolean;
   /** Display target: 'tv' uses full painterly detail; 'mobile' uses lighter resolution & stroke counts for crisp 60fps. */
   surface?: 'tv' | 'mobile';
+  /** TV only: fraction of the full canvas resolution to render at (default 1). */
+  renderScale?: number;
   /** Toggle rendering on/off (default true). */
   enabled?: boolean;
   /** Optional extra Tailwind / CSS classes on the canvas element. */
@@ -135,12 +140,12 @@ interface CachedSceneAssets {
   w: number;
   h: number;
   quality: RenderQuality;
-  paperTile: HTMLCanvasElement;
-  goldTile: HTMLCanvasElement;
+  /** Painted pixels per scene unit; above 1 the plates stay sharp on a 4K TV. */
+  resolution: number;
   winterPlate: StorybookWinterPlate;
   evergreenSprites: HTMLCanvasElement[];
   filigreePlate: GoldFiligreePlate;
-  sweepScratch: HTMLCanvasElement;
+  sweepScratch: HTMLCanvasElement | null;
   impastoPlate: StarryImpastoPlate | null;
   impastoBuilder: IncrementalImpastoBuilder | null;
 }
@@ -165,6 +170,11 @@ function computeBackingSize(
     h: Math.max(240, Math.round(rawH * clampScale)),
   };
 }
+
+const MAX_GL_LONG_EDGE = 1920;
+// 60Hz screens get every frame; faster ones a steady fraction of theirs
+const GL_MIN_FRAME_MS = 13;
+const CONTEXT_RESTORE_TIMEOUT_MS = 3000;
 
 function usePrefersReducedMotion(): boolean {
   const [reduced, setReduced] = useState<boolean>(() => shouldReduceMotion());
@@ -193,11 +203,15 @@ export function HuashuChristmasCanvas({
   phase = 'LOBBY',
   urgent = false,
   surface = 'tv',
+  renderScale = 1,
   enabled = true,
   className = '',
 }: HuashuChristmasCanvasProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const reducedMotion = usePrefersReducedMotion();
+  const [glFailed, setGlFailed] = useState(false);
+  const renderScaleRef = useRef(renderScale);
+  renderScaleRef.current = renderScale;
 
   const phaseRef = useRef<string>(phase);
   const urgentRef = useRef<boolean>(urgent);
@@ -226,8 +240,11 @@ export function HuashuChristmasCanvas({
     }
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d', { alpha: false });
-    if (!ctx) return;
+    const gl = surface === 'tv' && !glFailed ? ChristmasGlPainter.create(canvas) : null;
+    const ctx2d = gl ? null : canvas.getContext('2d', { alpha: false });
+    const maybeCtx: Painter2D | null = gl ?? ctx2d;
+    if (!maybeCtx) return;
+    const ctx = maybeCtx;
 
     const releaseCanvas = (c: HTMLCanvasElement | null | undefined) => {
       if (!c) return;
@@ -263,14 +280,22 @@ export function HuashuChristmasCanvas({
       const cssH = rect.height > 0 ? rect.height : window.innerHeight;
       const { w, h } = computeBackingSize(cssW, cssH, surface);
 
-      canvas.width = w;
-      canvas.height = h;
+      const physicalLongEdge = Math.max(cssW, cssH) * (window.devicePixelRatio || 1);
+      const resolution = gl
+        ? Math.max(1, Math.min(physicalLongEdge, MAX_GL_LONG_EDGE) / Math.max(w, h))
+        : 1;
+      if (gl) {
+        gl.releaseTextures();
+      } else {
+        canvas.width = w;
+        canvas.height = h;
+      }
 
       const { paper, gold } = tilesRef.current!;
-      const winterPlate = buildStorybookWinterPlate(w, h, quality, paper, 2026);
-      const evergreenSprites = createEvergreenSprites(quality, 77);
-      const filigreePlate = buildGoldFiligreePlate(w, h, quality, gold);
-      const sweepScratch = createOffscreenCanvas(w, h);
+      const winterPlate = buildStorybookWinterPlate(w, h, quality, paper, 2026, resolution);
+      const evergreenSprites = createEvergreenSprites(quality, 77, gl ? 2 : 1);
+      const filigreePlate = buildGoldFiligreePlate(w, h, quality, gold, resolution);
+      const sweepScratch = gl ? null : createOffscreenCanvas(w, h);
 
       const isFinaleNow = getTargetMood(phaseRef.current, urgentRef.current).finaleMix > 0.5;
       const impastoPlate =
@@ -282,8 +307,7 @@ export function HuashuChristmasCanvas({
         w,
         h,
         quality,
-        paperTile: paper,
-        goldTile: gold,
+        resolution,
         winterPlate,
         evergreenSprites,
         filigreePlate,
@@ -293,7 +317,7 @@ export function HuashuChristmasCanvas({
       };
     };
 
-    // Progressively paint Van Gogh impasto strokes (220/frame, ~4ms/slice) once in
+    // Progressively paint Van Gogh impasto strokes (~6000/s in small slices) once in
     // LEADERBOARD or FINALE_* so entering the Finale never triggers a 260-580ms stall.
     const stepImpastoBuild = (scene: CachedSceneAssets, synchronous: boolean): StarryImpastoPlate | null => {
       if (scene.impastoPlate) return scene.impastoPlate;
@@ -303,9 +327,15 @@ export function HuashuChristmasCanvas({
         return scene.impastoPlate;
       }
       if (!scene.impastoBuilder) {
-        scene.impastoBuilder = createStarryImpastoIncrementalBuilder(scene.w, scene.h, scene.quality, 1889);
+        scene.impastoBuilder = createStarryImpastoIncrementalBuilder(
+          scene.w,
+          scene.h,
+          scene.quality,
+          1889,
+          scene.resolution,
+        );
       }
-      if (scene.impastoBuilder.step(220)) {
+      if (scene.impastoBuilder.step(gl ? 100 : 220)) {
         scene.impastoPlate = scene.impastoBuilder.plate;
         scene.impastoBuilder = null;
         return scene.impastoPlate;
@@ -315,15 +345,24 @@ export function HuashuChristmasCanvas({
 
     const renderFrame = (t: number, curMood: PhaseMood, isStatic: boolean) => {
       if (!assets) return;
-      const { w, h, winterPlate, evergreenSprites, filigreePlate, sweepScratch } =
+      const { w, h, resolution, winterPlate, evergreenSprites, filigreePlate, sweepScratch } =
         assets;
 
-      ctx.imageSmoothingEnabled = true;
-      ctx.imageSmoothingQuality = 'medium';
-
       // Base deep spruce fill (never transparent flash)
-      ctx.fillStyle = STORYBOOK_PALETTE.spruceAbyss;
-      ctx.fillRect(0, 0, w, h);
+      if (gl) {
+        const cw = Math.round(w * resolution * renderScaleRef.current);
+        const ch = Math.round(h * resolution * renderScaleRef.current);
+        if (canvas.width !== cw || canvas.height !== ch) {
+          canvas.width = cw;
+          canvas.height = ch;
+        }
+        gl.begin(w, h, STORYBOOK_PALETTE.spruceAbyss);
+      } else if (ctx2d) {
+        ctx2d.imageSmoothingEnabled = true;
+        ctx2d.imageSmoothingQuality = 'medium';
+        ctx2d.fillStyle = STORYBOOK_PALETTE.spruceAbyss;
+        ctx2d.fillRect(0, 0, w, h);
+      }
 
       // Gentle Huashu handheld camera breathing drift (`CAM.drift`)
       const driftScale = isStatic ? 0 : curMood.driftAmp * (w / 1280);
@@ -357,7 +396,7 @@ export function HuashuChristmasCanvas({
       // 1) Ghibli Watercolor Twilight Winter plate (fades gently when Finale impasto dominates)
       if (curMood.finaleMix < 0.99) {
         ctx.globalAlpha = 1;
-        ctx.drawImage(winterPlate.canvas, 0, 0);
+        ctx.drawImage(winterPlate.canvas, 0, 0, w, h);
 
         // Living village motifs: candle flicker, hearth chimney smoke, swaying pines, winter rays
         const villageVis = 1 - curMood.finaleMix;
@@ -378,6 +417,7 @@ export function HuashuChristmasCanvas({
             evergreenSprites,
             t,
             windStrength,
+            gl ? 2 : 1,
           );
           ctx.restore();
         }
@@ -398,7 +438,7 @@ export function HuashuChristmasCanvas({
         if (impasto) {
           ctx.save();
           ctx.globalAlpha = clamp(curMood.finaleMix, 0, 1);
-          ctx.drawImage(impasto.canvas, 0, 0);
+          ctx.drawImage(impasto.canvas, 0, 0, w, h);
           ctx.restore();
 
           drawImpastoLiveOverlay(
@@ -473,7 +513,7 @@ export function HuashuChristmasCanvas({
       // 7) Crisp Klimt/Gothic corner flourishes + traveling diagonal specular gleam
       ctx.save();
       ctx.globalAlpha = lerp(0.88, 0.72, curMood.dimAmount);
-      ctx.drawImage(filigreePlate.canvas, 0, 0);
+      drawGoldFiligree(ctx, filigreePlate.canvas, w, h, resolution);
       ctx.restore();
 
       drawGoldLeafSweep(
@@ -485,7 +525,9 @@ export function HuashuChristmasCanvas({
         h,
         isStatic ? 0.95 : t, // Poised gleaming sweep in static reduced-motion frame
         curMood.goldSweepIntensity,
+        resolution,
       );
+      gl?.end();
     };
 
     assets = buildAssets();
@@ -511,6 +553,27 @@ export function HuashuChristmasCanvas({
     };
     window.addEventListener('resize', handleResize);
 
+    // A driver reset wipes the GPU's textures: rebuild them, or fall back to Canvas 2D
+    let restoreTimer = 0;
+    const handleContextLost = (e: Event) => {
+      e.preventDefault();
+      restoreTimer = window.setTimeout(() => setGlFailed(true), CONTEXT_RESTORE_TIMEOUT_MS);
+    };
+    const handleContextRestored = () => {
+      window.clearTimeout(restoreTimer);
+      gl?.init();
+    };
+    if (gl) {
+      canvas.addEventListener('webglcontextlost', handleContextLost);
+      canvas.addEventListener('webglcontextrestored', handleContextRestored);
+    }
+    const disposeGl = () => {
+      window.clearTimeout(restoreTimer);
+      canvas.removeEventListener('webglcontextlost', handleContextLost);
+      canvas.removeEventListener('webglcontextrestored', handleContextRestored);
+      gl?.releaseTextures();
+    };
+
     if (reducedMotion) {
       renderStaticStill();
       return () => {
@@ -518,14 +581,15 @@ export function HuashuChristmasCanvas({
         renderStillRef.current = null;
         window.clearTimeout(resizeTimer);
         window.removeEventListener('resize', handleResize);
+        disposeGl();
         disposeAssets(assets);
         assets = null;
         releaseCanvas(canvas);
       };
     }
 
-    // Live rAF animation loop capped to 28fps on TV and 18fps on mobile
-    const minFrameMs = surface === 'mobile' ? 1000 / 18 : 1000 / 28;
+    // Live rAF animation loop: 60fps with WebGL, else capped to 28fps on TV and 18fps on mobile
+    const minFrameMs = gl ? GL_MIN_FRAME_MS : surface === 'mobile' ? 1000 / 18 : 1000 / 28;
     let rafId = 0;
     let lastNow = performance.now();
     let lastRenderNow = lastNow - minFrameMs;
@@ -543,7 +607,7 @@ export function HuashuChristmasCanvas({
         rafId = window.requestAnimationFrame(tick);
         return;
       }
-      lastRenderNow = now - (sinceRender % minFrameMs);
+      lastRenderNow = gl ? now : now - (sinceRender % minFrameMs);
 
       const dt = Math.min((now - lastNow) / 1000, 0.1);
       lastNow = now;
@@ -604,11 +668,12 @@ export function HuashuChristmasCanvas({
       window.clearTimeout(resizeTimer);
       window.removeEventListener('resize', handleResize);
       document.removeEventListener('visibilitychange', handleVisibility);
+      disposeGl();
       disposeAssets(assets);
       assets = null;
       releaseCanvas(canvas);
     };
-  }, [enabled, surface, reducedMotion]);
+  }, [enabled, surface, reducedMotion, glFailed]);
 
   // In reduced-motion mode, repaint static frame whenever `phase` or `urgent` changes
   useEffect(() => {
@@ -621,6 +686,7 @@ export function HuashuChristmasCanvas({
 
   return (
     <canvas
+      key={`${surface}-${glFailed}`} // a canvas can never switch between WebGL and 2D
       ref={canvasRef}
       aria-hidden="true"
       className={`pointer-events-none fixed inset-0 z-0 h-full w-full ${className}`}

@@ -38,7 +38,7 @@ export function PlayerGridPicker({
   if (candidates.length === 0) {
     return (
       <div
-        className={`rounded-2xl p-4 text-center text-xs font-semibold ${getPlayerSubtleWellClass(
+        className={`rounded-2xl p-4 text-center text-sm font-semibold ${getPlayerSubtleWellClass(
           isLightMode
         )}`}
       >
@@ -90,8 +90,8 @@ export function PlayerGridPicker({
                   disabled={disabled || !pickedPlayer}
                   aria-label={
                     pickedPlayer
-                      ? `Verwijder ${pickedPlayer.name} van plek ${slotIdx + 1}`
-                      : `Plek ${slotIdx + 1} leeg`
+                      ? `Verwijder ${pickedPlayer.name} van plaats ${slotIdx + 1}`
+                      : `Plaats ${slotIdx + 1} leeg`
                   }
                   onClick={() => {
                     if (!disabled && pid) {
@@ -99,7 +99,7 @@ export function PlayerGridPicker({
                       onChangeTop3?.(selectedIds.filter((id) => id !== pid));
                     }
                   }}
-                  className={`flex min-h-[44px] min-w-0 items-center justify-between gap-1 rounded-xl border px-2 py-1 text-left text-xs font-bold transition ${
+                  className={`flex min-h-[44px] min-w-0 items-center justify-between gap-1 rounded-xl border px-2 py-1 text-left text-sm font-bold transition ${
                     pickedPlayer
                       ? isLightMode
                         ? 'border-theme-accent/45 bg-theme-accent/12 text-theme-primary hover:bg-theme-accent/20'
@@ -110,9 +110,9 @@ export function PlayerGridPicker({
                   }`}
                 >
                   <span className="flex min-w-0 items-center gap-1">
-                    <span className="shrink-0 text-sm">{MEDALS[slotIdx]}</span>
+                    <span className="shrink-0 text-base">{MEDALS[slotIdx]}</span>
                     <span className="truncate">
-                      {pickedPlayer ? pickedPlayer.name : `#${slotIdx + 1}`}
+                      {pickedPlayer ? pickedPlayer.name : slotIdx + 1}
                     </span>
                   </span>
                   {pickedPlayer && !disabled && (
@@ -126,7 +126,7 @@ export function PlayerGridPicker({
             })}
           </div>
           {maxSlots > 0 && selectedIds.length >= maxSlots && !disabled && (
-            <p className="text-center text-xs font-medium text-theme-muted">
+            <p className="text-center text-sm font-medium text-theme-muted">
               Tik een gekozen plek om te wissen
             </p>
           )}
@@ -165,17 +165,17 @@ export function PlayerGridPicker({
               } ${dimmed ? 'opacity-45' : ''}`}
             >
               <AvatarBadge avatar={player.avatar} size="xs" />
-              <span className="min-w-0 flex-1 truncate text-xs font-extrabold text-theme-primary sm:text-sm">
+              <span className="min-w-0 flex-1 truncate text-sm font-extrabold text-theme-primary sm:text-sm">
                 {player.name}
               </span>
               {singleActive && (
-                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-theme-accent text-xs font-black text-theme-on-accent">
+                <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-theme-accent text-sm font-black text-theme-on-accent">
                   ✓
                 </span>
               )}
               {top3Idx !== -1 && (
                 <span
-                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-sm ${
+                  className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-base ${
                     isLightMode
                       ? 'border-theme-accent/40 bg-white'
                       : 'border-theme-accent/50 bg-theme-deep/90'

@@ -1,3 +1,4 @@
+import { diceLabel } from '../../lib/labels';
 import { memo } from 'react';
 import { AnimatePresence, motion, useReducedMotionConfig } from 'framer-motion';
 import { QRCodeSVG } from 'qrcode.react';
@@ -184,7 +185,7 @@ export const TvLobby = memo(function TvLobby({ state }: TvLobbyProps) {
                     isLightMode
                   )}`}
                 >
-                  🎲 {state.settings.defaultRerolls} Rerolls per speler
+                  🎲 {diceLabel(state.settings.defaultRerolls)} per speler
                 </span>
                 <span
                   className={`rounded-full border px-3 py-1 font-semibold ${getTvTonePillClass(
@@ -288,7 +289,7 @@ export const TvLobby = memo(function TvLobby({ state }: TvLobbyProps) {
                 </Marquee>
               </div>
             ) : (
-              <div className="grid max-h-[430px] grid-cols-2 gap-3 overflow-y-auto pr-1 sm:grid-cols-3 md:grid-cols-4">
+              <div className="grid max-h-[26.875rem] grid-cols-2 gap-3 overflow-y-auto pr-1 sm:grid-cols-3 md:grid-cols-4">
                 <AnimatePresence mode="popLayout">
                   {state.players.map((player) => (
                     <motion.div

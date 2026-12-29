@@ -15,8 +15,8 @@ export interface BorderBeamProps {
 
 /**
  * Animated glowing beam tracing the border of a `relative overflow-hidden` container.
- * Uses a GPU-composited rotating conic-gradient masked to the border ring (zero main-thread
- * offset-path repaints) and unmounts on Host Studio or when reduced motion / ambient FX is off.
+ * Uses a GPU-composited rotating conic-gradient seen through one thin clip per edge (a ring mask
+ * would make the GPU redraw the whole card area every frame) and unmounts on Host Studio or when reduced motion / ambient FX is off.
  */
 export function BorderBeam({
   className = '',
@@ -39,13 +39,13 @@ export function BorderBeam({
   const startDeg = 360 - arcDeg;
   const midDeg = Math.round(startDeg + arcDeg * 0.62);
 
-  const wrapperStyle = {
-    padding: `${borderWidth}px`,
-    mask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-    WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-    maskComposite: 'exclude',
-    WebkitMaskComposite: 'xor',
-  } as CSSProperties;
+  const rest = `calc(100% - ${borderWidth}px)`;
+  const edgeClips = [
+    `inset(0 0 ${rest} 0)`,
+    `inset(${rest} 0 0 0)`,
+    `inset(${borderWidth}px ${rest} ${borderWidth}px 0)`,
+    `inset(${borderWidth}px 0 ${borderWidth}px ${rest})`,
+  ];
 
   const spinnerStyle = {
     '--duration': duration,
@@ -56,13 +56,17 @@ export function BorderBeam({
   return (
     <div
       aria-hidden="true"
-      style={wrapperStyle}
       className={`pointer-events-none absolute inset-0 overflow-hidden rounded-[inherit] ${className}`}
     >
-      <div
-        style={spinnerStyle}
-        className="animate-border-beam-spin absolute left-1/2 top-1/2 aspect-square w-[220%] -translate-x-1/2 -translate-y-1/2"
-      />
+      {edgeClips.map((clipPath) => (
+        <div key={clipPath} style={{ clipPath }} className="absolute inset-0">
+          {/* 55% wide and scaled 4x by the animation: 16x smaller texture, same soft gradient */}
+          <div
+            style={spinnerStyle}
+            className="animate-border-beam-spin absolute left-1/2 top-1/2 aspect-square w-[55%] -translate-x-1/2 -translate-y-1/2 scale-[4]"
+          />
+        </div>
+      ))}
     </div>
   );
 }

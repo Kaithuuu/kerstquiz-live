@@ -5,6 +5,8 @@ export default {
   content: ['./index.html', './src/**/*.{js,ts,jsx,tsx}'],
   theme: {
     extend: {
+      // Tailwind only knows steps of 5 and silently drops classes like bg-white/92
+      opacity: Object.fromEntries(Array.from({ length: 101 }, (_, i) => [i, String(i / 100)])),
       colors: {
         // Legacy festive.* tokens mapped dynamically to RGB CSS custom properties
         // so all existing classes seamlessly re-skin across all 5 themes + Host Studio.
@@ -100,8 +102,8 @@ export default {
           },
         },
         'border-beam-spin': {
-          from: { transform: 'translate(-50%, -50%) rotate(0deg)' },
-          to: { transform: 'translate(-50%, -50%) rotate(360deg)' },
+          from: { transform: 'translate(-50%, -50%) rotate(0deg) scale(4)' },
+          to: { transform: 'translate(-50%, -50%) rotate(360deg) scale(4)' },
         },
         'shimmer-slide': {
           to: {

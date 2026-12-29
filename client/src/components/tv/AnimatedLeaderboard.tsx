@@ -97,7 +97,7 @@ export const AnimatedLeaderboard = memo(function AnimatedLeaderboard({
 
       <div
         className={`flex flex-col gap-2.5 overflow-y-auto pr-1 ${
-          compact ? 'max-h-[340px]' : 'max-h-[520px]'
+          compact ? 'max-h-[21.25rem]' : 'max-h-[32.5rem]'
         }`}
       >
         {sorted.map((player, idx) => {
@@ -168,7 +168,7 @@ export const AnimatedLeaderboard = memo(function AnimatedLeaderboard({
                           }`}
                           aria-hidden="true"
                         />
-                        ON FIRE ({player.streak})
+                        Op dreef ({player.streak})
                       </span>
                     )}
 
