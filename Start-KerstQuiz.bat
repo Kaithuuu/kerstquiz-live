@@ -36,23 +36,34 @@ if not exist "client\node_modules" (
   )
 )
 
-if not exist "server\dist\server\src\index.js" (
-  echo [KerstQuiz] Server bouwen...
+rem Bouw opnieuw zodra de code nieuwer is dan de gebouwde versie
+powershell -NoProfile -Command "$b = Get-Item 'server/dist/server/src/index.js' -EA 0; if (-not $b -or (Get-ChildItem server/src, server/tsconfig.json, shared -Recurse -File -EA 0 | Where-Object LastWriteTime -gt $b.LastWriteTime)) { exit 1 }"
+if errorlevel 1 (
+  echo [KerstQuiz] Server bouwen, even geduld...
   call npm --prefix server run build
   if errorlevel 1 (
-    echo [FOUT] Server build mislukt.
+    if not exist "server\dist\server\src\index.js" (
+      echo [FOUT] Server build mislukt.
+      pause
+      exit /b 1
+    )
+    echo [LET OP] Server build mislukt. De quiz start met de vorige versie.
     pause
-    exit /b 1
   )
 )
 
-if not exist "client\dist\index.html" (
-  echo [KerstQuiz] Client bouwen...
+powershell -NoProfile -Command "$b = Get-Item 'client/dist/index.html' -EA 0; if (-not $b -or (Get-ChildItem client/src, client/public, client/index.html, client/*.config.*, client/tsconfig*.json, shared -Recurse -File -EA 0 | Where-Object LastWriteTime -gt $b.LastWriteTime)) { exit 1 }"
+if errorlevel 1 (
+  echo [KerstQuiz] Client bouwen, even geduld...
   call npm --prefix client run build
   if errorlevel 1 (
-    echo [FOUT] Client build mislukt.
+    if not exist "client\dist\index.html" (
+      echo [FOUT] Client build mislukt.
+      pause
+      exit /b 1
+    )
+    echo [LET OP] Client build mislukt. De quiz start met de vorige versie.
     pause
-    exit /b 1
   )
 )
 
