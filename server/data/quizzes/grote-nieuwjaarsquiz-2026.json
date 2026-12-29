@@ -1,0 +1,2781 @@
+{
+  "id": "grote-nieuwjaarsquiz-2026",
+  "title": "De Grote Nieuwjaarsquiz 2026",
+  "description": "Vijf gemixte rondes vol counter-intuïtieve trivia, misleidende foto’s, Dumpert-clips, groepsroasts en 2026-hoogtepunten (ca. 1,5 uur, zonder drankspel-regels).",
+  "createdAt": "2026-12-29T00:20:40.421Z",
+  "updatedAt": "2026-12-29T00:20:40.421Z",
+  "settings": {
+    "defaultRerolls": 3,
+    "leaderboardInterval": 5,
+    "speedBonusEnabled": true,
+    "wordCloudBonusPoints": 250,
+    "powerUpsEnabled": true,
+    "powerUpDraftMode": "draft_3",
+    "theme": "pub_tavern",
+    "appleColorMode": "dark"
+  },
+  "rounds": [
+    {
+      "id": "round-1",
+      "title": "Ronde 1: De Eerste Knal & Warme Oliebollen",
+      "subtitle": "Opwarmen, ego-checks en direct het verkeerde been op",
+      "questions": [
+        {
+          "id": "nyq26-r1-q1",
+          "type": "word_cloud",
+          "prompt": "Welk één woord vat jouw 2026 het allerbest samen?",
+          "category": "🎆 IJsbreker",
+          "media": {
+            "imageUrl": "/uploads/nyq26-r1-fireworks.jpg"
+          },
+          "explanation": "Opwarmertje! Iedereen scoort 250 deelnamepunten. Op naar een legendarische avond!",
+          "timeLimitSec": 30,
+          "basePoints": 250,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-r1-q2",
+          "type": "player_ranking",
+          "prompt": "Ego-check! Wie eindigen vanavond in de Top 3 van deze quiz?",
+          "category": "🏆 Voorspelling",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-r1-podium.jpg"
+          },
+          "explanation": "De publieksfavorieten zijn vastgelegd — straks zien we wie zichzelf schromelijk heeft overschat.",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-r1-q3",
+          "type": "multiple_choice",
+          "prompt": "Welk land viert dankzij tijdzone UTC+14 als allereerste ter wereld Nieuwjaar?",
+          "category": "🌍 Oud & Nieuw",
+          "options": [
+            {
+              "id": "a",
+              "text": "Australië"
+            },
+            {
+              "id": "b",
+              "text": "Nieuw-Zeeland"
+            },
+            {
+              "id": "c",
+              "text": "Kiribati"
+            },
+            {
+              "id": "d",
+              "text": "Japan"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r1-sydney-decoy.jpg"
+          },
+          "explanation": "Kiritimati in eilandstaat Kiribati! In 1995 verlegden ze slim de datumgrens naar UTC+14. Sydney op de foto was pure afleiding!",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-r1-q4",
+          "type": "true_false",
+          "prompt": "Het oudste bekende oliebollenrecept (1667) heette \"oliekoecken\" en bevatte amandelen en gember.",
+          "category": "🍩 Oliebollen-historie",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r1-oliebollen.jpg"
+          },
+          "explanation": "Waar! Het stond in kookboek \"De verstandige kock\" (1667) met bijna evenveel rozijnen als bloem. Tip voor de oliebollenbakker van vanavond!",
+          "timeLimitSec": 20,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-r1-q5",
+          "type": "multiple_choice",
+          "prompt": "Wat betekende het Oudgriekse woord \"scholè\" (waar ons woord \"school\" vandaan komt) oorspronkelijk?",
+          "category": "📚 Onderwijs & Taal",
+          "options": [
+            {
+              "id": "a",
+              "text": "Discipline"
+            },
+            {
+              "id": "b",
+              "text": "Boekenplank"
+            },
+            {
+              "id": "c",
+              "text": "Vrije tijd"
+            },
+            {
+              "id": "d",
+              "text": "Luisteren"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r1-classroom-decoy.jpg"
+          },
+          "explanation": "Ironisch genoeg betekende \"scholè\" letterlijk vrije tijd! Alleen wie niet hoefde te ploeteren had tijd om te filosoferen.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-r1-m1",
+          "type": "media_slide",
+          "prompt": "🍩 Oliebollen eten voor gevorderden",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100166994_37ce94e9/"
+          },
+          "explanation": "Rustig kauwen mensen, het is nog lang geen twaalf uur.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-r1-q6",
+          "type": "slider",
+          "prompt": "Hoeveel medailles won TeamNL in februari 2026 op de historische Winterspelen van Milaan-Cortina?",
+          "category": "⛸️ Sport 2026",
+          "sliderConfig": {
+            "min": 5,
+            "max": 35,
+            "step": 1,
+            "correctValue": 20,
+            "tolerance": 2,
+            "unit": " medailles"
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-r1-skating.jpg"
+          },
+          "explanation": "Precies 20 medailles en een 3e plek in het medailleklassement — de succesvolste Nederlandse Winterspelen ooit!",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-r1-q7",
+          "type": "multiple_choice",
+          "prompt": "Met welk voertuig werd Ferruccio Lamborghini steenrijk vóór hij sportwagens ging bouwen?",
+          "category": "🏎️ Auto’s & Techniek",
+          "options": [
+            {
+              "id": "a",
+              "text": "Speedboten"
+            },
+            {
+              "id": "b",
+              "text": "Tractoren"
+            },
+            {
+              "id": "c",
+              "text": "Vrachtwagens"
+            },
+            {
+              "id": "d",
+              "text": "Racemotoren"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r1-lambo-decoy.jpg"
+          },
+          "explanation": "Tractoren! Lamborghini Trattori maakte hem miljonair, waarna hij in 1963 besloot zijn eigen GT-sportwagens te bouwen.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-r1-q8",
+          "type": "open_text",
+          "prompt": "Voor welk voorwerp werd het mini-zakje rechtsvoor in de eerste Levi’s spijkerbroek (1873) bedacht?",
+          "category": "👖 Productontwerp",
+          "acceptedAnswers": [
+            "zakhorloge",
+            "horloge",
+            "een zakhorloge",
+            "pocket watch",
+            "pocketwatch",
+            "watch"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r1-jeans-pocket.jpg"
+          },
+          "explanation": "Voor een zakhorloge aan een ketting! Mijnwerkers en cowboys beschermden zo het kwetsbare glas tegen stoten.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-r1-q9",
+          "type": "player_vote",
+          "prompt": "Wie stuurt het vaakst een spraakbericht van 4 minuten in plaats van gewoon één zin te typen?",
+          "category": "🔥 Groepsroast",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-r1-phone-confused.jpg"
+          },
+          "explanation": "De meerderheid spreekt — zet je afspeelsnelheid alvast op 2× voor 2027!",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-r1-q10",
+          "type": "pin_image",
+          "prompt": "Pin zo precies mogelijk het geografische middelpunt van Nederland (De Goudsberg bij Lunteren)!",
+          "category": "📍 Pin Nederland",
+          "pinConfig": {
+            "targetX": 0.582,
+            "targetY": 0.516,
+            "radius": 0.08
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-map-nl.png"
+          },
+          "explanation": "Op de Goudsberg bij Lunteren (Gelderland) ligt een echte zwerfkei op het geografische middelpunt van Nederland!",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-r1-q11",
+          "type": "multiple_choice",
+          "prompt": "Op welke machine uit 1830 baseerde uitvinder Edwin Budding de allereerste grasmaaier?",
+          "category": "🌿 Techniek & Uitvinding",
+          "options": [
+            {
+              "id": "a",
+              "text": "Een graandorser"
+            },
+            {
+              "id": "b",
+              "text": "Een textielscheermachine"
+            },
+            {
+              "id": "c",
+              "text": "Een scheepsschroef"
+            },
+            {
+              "id": "d",
+              "text": "Een koffiemolen"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r1-sheep-decoy.jpg"
+          },
+          "explanation": "Een textielscheermachine die pluisjes strak van wollen stof schoor! Budding zette die messencilinder simpelweg op wieltjes.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-r1-m2",
+          "type": "media_slide",
+          "prompt": "🌿 \"Maar het gras moet gemaaid worden!\"",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100169346_4027956a/"
+          },
+          "explanation": "Elke grasmaaier-kenner in de kamer krijgt hier spontaan hartkloppingen van.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-r1-q12",
+          "type": "multiple_choice",
+          "prompt": "Welk iconisch Nederlands voetbalstadion wordt hier langzaam scherp?",
+          "category": "🔍 Blur Reveal",
+          "options": [
+            {
+              "id": "a",
+              "text": "Het Kasteel (Sparta)"
+            },
+            {
+              "id": "b",
+              "text": "De Kuip (Feyenoord)"
+            },
+            {
+              "id": "c",
+              "text": "De Adelaarshorst (Go Ahead)"
+            },
+            {
+              "id": "d",
+              "text": "Kras Stadion (Volendam)"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r1-kasteel-blur.jpg",
+            "blurReveal": true
+          },
+          "explanation": "Het Kasteel in Spangen (Rotterdam) — sinds 1916 de thuishaven van Sparta Rotterdam en direct herkenbaar aan de twee torens!",
+          "timeLimitSec": 25,
+          "basePoints": 1200,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        }
+      ]
+    },
+    {
+      "id": "round-2",
+      "title": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)",
+      "subtitle": "Vuurwerkchemie, knallende motoren en instinkers uit 2026",
+      "questions": [
+        {
+          "id": "nyq26-r2-q1",
+          "type": "multiple_choice",
+          "prompt": "Welk woord werd op 15 december 2026 gekozen tot Van Dale Woord van het Jaar 2026?",
+          "category": "🗣️ Taal 2026",
+          "options": [
+            {
+              "id": "a",
+              "text": "Koeltekaart"
+            },
+            {
+              "id": "b",
+              "text": "Fatbikeboete"
+            },
+            {
+              "id": "c",
+              "text": "Promptschaamte"
+            },
+            {
+              "id": "d",
+              "text": "Zonnepiek"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r2-snow-decoy.jpg"
+          },
+          "explanation": "Koeltekaart! Na de heetste zomer ooit in Nederland en België verschoof de focus van hitte naar het vinden van schaduw en waterpunten. De sneeuwfoto was gemeen!",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-r2-q2",
+          "type": "multi_select",
+          "prompt": "Welke DRIE combinaties van metaal en vuurwerkkleur kloppen scheikundig echt?",
+          "category": "🎆 Vuurwerk-chemie",
+          "options": [
+            {
+              "id": "a",
+              "text": "Koper = Blauw"
+            },
+            {
+              "id": "b",
+              "text": "Strontium = Rood"
+            },
+            {
+              "id": "c",
+              "text": "Barium = Groen"
+            },
+            {
+              "id": "d",
+              "text": "IJzer = Paars"
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b",
+            "c"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r2-fireworks-colors.jpg"
+          },
+          "explanation": "Koper (blauw — de lastigste kleur!), strontium (rood) en barium (groen) kloppen alle drie. IJzer maakt juist gouden vonken, geen paars!",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-r2-q3",
+          "type": "multiple_choice",
+          "prompt": "Waar komt de beroemde Harley-Davidson bijnaam \"Hog\" (uit 1920) écht vandaan?",
+          "category": "🏍️ Motoren & Historie",
+          "options": [
+            {
+              "id": "a",
+              "text": "Het zware bromgeluid"
+            },
+            {
+              "id": "b",
+              "text": "Een echt varkentje als teammascotte"
+            },
+            {
+              "id": "c",
+              "text": "De bolle vorm van de tank"
+            },
+            {
+              "id": "d",
+              "text": "Een weddenschap op een boerderij"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r2-harley-decoy.jpg"
+          },
+          "explanation": "Coureur Ray Weishaar nam in 1920 een echt biggetje (Johnnie Duroc) mee op de benzinetank voor de ereronde na een zege!",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-r2-q4",
+          "type": "slider",
+          "prompt": "In hoeveel MAANDEN werd de hele Eiffeltoren gebouwd (januari 1887 t/m maart 1889)?",
+          "category": "🏗️ Bouw & Records",
+          "sliderConfig": {
+            "min": 12,
+            "max": 96,
+            "step": 1,
+            "correctValue": 26,
+            "tolerance": 4,
+            "unit": " maanden"
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-r2-sagrada-decoy.jpg"
+          },
+          "explanation": "2 jaar, 2 maanden en 5 dagen — oftewel 26 maanden! Sneller dan menig verbouwing (en de Sagrada Família op de foto is al 140+ jaar bezig).",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-r2-m1",
+          "type": "media_slide",
+          "prompt": "🏍️ Hillclimben met je Harley — puik plan!",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100168433_3c4e68e0/"
+          },
+          "explanation": "Even de vering testen op het hoogste niveau.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-r2-q5",
+          "type": "true_false",
+          "prompt": "Een paard heeft een blinde vlek recht vóór zijn neus en kan een wortel pal voor zijn lippen niet zien.",
+          "category": "🐴 Paardenweetje",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r2-horse-nose.jpg"
+          },
+          "explanation": "Waar! Paarden hebben wel ~350° zicht rondom, maar door de zijwaartse ogen zit er een dode hoek recht voor de neus én pal achter de staart.",
+          "timeLimitSec": 20,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-r2-q6",
+          "type": "multiple_choice",
+          "prompt": "Waarom dragen chirurgen op de OK meestal groen of blauw in plaats van klassiek wit?",
+          "category": "🏥 Zorg & Wetenschap",
+          "options": [
+            {
+              "id": "a",
+              "text": "Bloedvlekken wassen er makkelijker uit"
+            },
+            {
+              "id": "b",
+              "text": "Tegen groene nabeelden na staren naar rood bloed"
+            },
+            {
+              "id": "c",
+              "text": "Groen kalmeert de patiënt het meest"
+            },
+            {
+              "id": "d",
+              "text": "Witte stof wekt te veel statische elektriciteit op"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r2-doctor-white-decoy.jpg"
+          },
+          "explanation": "Op de kleurencirkel ligt groen tegenover rood. Na lang staren naar rood bloed zie je op een witte jas groene \"spookvlekken\" — op groen/blauw verdwijnen die!",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-r2-q7",
+          "type": "open_text",
+          "prompt": "Welke Engelse club werd in mei 2026 kampioen van de Premier League?",
+          "category": "⚽ Voetbal 2026",
+          "acceptedAnswers": [
+            "Arsenal",
+            "Arsenal FC",
+            "The Gunners"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r2-oldtrafford-decoy.jpg"
+          },
+          "explanation": "Arsenal pakte de Premier League-titel van 2025/2026! (De foto van Old Trafford was natuurlijk een kleine plaagstoot richting de rode kant van Manchester.)",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-r2-q8",
+          "type": "player_vote",
+          "prompt": "Wie zegt bij een klus meteen \"ik doe het wel zonder handleiding\" en houdt uiteindelijk 6 schroeven over?",
+          "category": "🔧 Groepsroast",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-r2-tools-chaos.jpg"
+          },
+          "explanation": "Die 6 schroeven waren toch gewoon reserveonderdelen, toch?",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-r2-q9",
+          "type": "ranking",
+          "prompt": "Zet deze vier bekende drankjes op uitvindingsjaar van OUDST (boven) naar NIEUWST (onder).",
+          "category": "🍹 Horeca & Historie",
+          "rankingItems": [
+            {
+              "id": "rank-1",
+              "text": "Coca-Cola (1886)"
+            },
+            {
+              "id": "rank-2",
+              "text": "Pepsi (1893)"
+            },
+            {
+              "id": "rank-3",
+              "text": "Fanta (1940)"
+            },
+            {
+              "id": "rank-4",
+              "text": "Red Bull (1987)"
+            }
+          ],
+          "correctOptionIds": [
+            "rank-1",
+            "rank-2",
+            "rank-3",
+            "rank-4"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r2-terrace-drinks.jpg"
+          },
+          "explanation": "1886 (Coca-Cola) → 1893 (Pepsi) → 1940 (Fanta) → 1987 (Red Bull in Oostenrijk)!",
+          "timeLimitSec": 40,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-r2-q10",
+          "type": "multiple_choice",
+          "prompt": "Waar komt het woord \"spam\" voor ongewenste reclame-mails oorspronkelijk vandaan?",
+          "category": "💻 ICT & Internet",
+          "options": [
+            {
+              "id": "a",
+              "text": "Afkorting van Send Public Automated Mail"
+            },
+            {
+              "id": "b",
+              "text": "Een Monty Python-sketch over ingeblikt vlees"
+            },
+            {
+              "id": "c",
+              "text": "Een foutcode op oude IBM-printers"
+            },
+            {
+              "id": "d",
+              "text": "De achternaam van een Amerikaanse marketeer"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r2-laptop-email.jpg"
+          },
+          "explanation": "In een Monty Python-sketch uit 1970 zingen Vikingen steeds harder \"Spam, spam, spam!\" tot elk normaal gesprek overstemd wordt — precies als je inbox!",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-r2-m2",
+          "type": "media_slide",
+          "prompt": "☕ Wielrenners in de horeca: deze strijder zegt wat iedereen denkt",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100132662_4f8c062a/"
+          },
+          "explanation": "Grote kans dat de horeca-ervaring aan tafel hier hard om moet knikken (8.100+ kudos op Dumpert!).",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-r2-q11",
+          "type": "multiple_choice",
+          "prompt": "Welk land drukte in 1946 tijdens hyperinflatie het hoogste bankbiljet ooit (100 triljoen / 20 nullen)?",
+          "category": "💸 Economie & Geld",
+          "options": [
+            {
+              "id": "a",
+              "text": "Zimbabwe"
+            },
+            {
+              "id": "b",
+              "text": "Duitsland"
+            },
+            {
+              "id": "c",
+              "text": "Hongarije"
+            },
+            {
+              "id": "d",
+              "text": "Venezuela"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r2-zimbabwe-decoy.jpg"
+          },
+          "explanation": "Hongarije! Het biljet van 100 miljoen B.-Pengő had 20 nullen — dat versloeg zelfs het beroemde 100 Trillion Dollar-biljet van Zimbabwe op de foto!",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-r2-q12",
+          "type": "multiple_choice",
+          "prompt": "Met welk revolutionair reisproduct brak modehuis Louis Vuitton in 1858 voor het eerst door?",
+          "category": "👜 Fashion & Design",
+          "options": [
+            {
+              "id": "a",
+              "text": "Waterdichte regenjassen"
+            },
+            {
+              "id": "b",
+              "text": "Platte, stapelbare reiskoffers"
+            },
+            {
+              "id": "c",
+              "text": "Leren paardenzadels"
+            },
+            {
+              "id": "d",
+              "text": "Zijden sjaals voor het hof"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r2-handbag-decoy.jpg"
+          },
+          "explanation": "Tot 1858 hadden koffers bolle deksels (voor regenwater op koetsen). Met de komst van treinen bedacht Vuitton platte, waterdichte én stapelbare koffers!",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        }
+      ]
+    },
+    {
+      "id": "round-3",
+      "title": "Ronde 3: Halverwege — Vuurwerk, Feiten & Fratsen",
+      "subtitle": "De inzet voor plek laatst, LEGO-records en camping-overlevers",
+      "questions": [
+        {
+          "id": "nyq26-r3-q1",
+          "type": "word_cloud",
+          "prompt": "Halverwege! Welke hilarische (onschuldige) taak of tegenprestatie moet de nummer LAATST morgen doen?",
+          "category": "🧹 Halftime-inzet",
+          "media": {
+            "imageUrl": "/uploads/nyq26-r3-dishes-punish.jpg"
+          },
+          "explanation": "250 punten voor iedereen! De leukste ludieke tegenprestatie voor de hekkensluiter wordt straks officieel vastgelegd.",
+          "timeLimitSec": 35,
+          "basePoints": 250,
+          "roundTitle": "Ronde 3: Halverwege — Vuurwerk, Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-r3-q2",
+          "type": "multiple_choice",
+          "prompt": "Welke bouwset werd in 2026 officieel de allergrootste LEGO-set ooit (12.060 steentjes)?",
+          "category": "🧱 LEGO & Records 2026",
+          "options": [
+            {
+              "id": "a",
+              "text": "Eiffeltoren"
+            },
+            {
+              "id": "b",
+              "text": "Wereldkaart"
+            },
+            {
+              "id": "c",
+              "text": "Sagrada Família"
+            },
+            {
+              "id": "d",
+              "text": "Titanic"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r3-lego-eiffel-decoy.jpg"
+          },
+          "explanation": "De LEGO Architecture Sagrada Família (21065) pakte met 12.060 steentjes het record af van de Wereldkaart (11.695) én de Eiffeltoren (10.001) op de foto!",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Vuurwerk, Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-r3-q3",
+          "type": "multiple_choice",
+          "prompt": "Welk land drinkt wereldwijd per inwoner gemiddeld de MEESTE koffie (ca. 12 kilo per jaar)?",
+          "category": "☕ Wereld & Horeca",
+          "options": [
+            {
+              "id": "a",
+              "text": "Italië"
+            },
+            {
+              "id": "b",
+              "text": "Colombia"
+            },
+            {
+              "id": "c",
+              "text": "Finland"
+            },
+            {
+              "id": "d",
+              "text": "Nederland"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r3-espresso-decoy.jpg"
+          },
+          "explanation": "Finland! Koffiepauzes (\"kahvitauko\") zijn er zelfs in veel CAO’s vastgelegd. De Italiaanse barista op de foto was een klassieke valkuil.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Vuurwerk, Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-r3-q4",
+          "type": "slider",
+          "prompt": "Hoeveel paar spitzen (balletschoenen) verslijt een fulltime professionele ballerina gemiddeld per JAAR?",
+          "category": "🩰 Dans & Cultuur",
+          "sliderConfig": {
+            "min": 10,
+            "max": 220,
+            "step": 5,
+            "correctValue": 110,
+            "tolerance": 20,
+            "unit": " paar"
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-r3-ballet-shoes.jpg"
+          },
+          "explanation": "Zo’n 100 tot 120 paar per jaar (2 tot 4 paar per week)! Door druk en sprongen worden de lijm en papier-maché al na één zware voorstelling te zacht.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Vuurwerk, Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-r3-m1",
+          "type": "media_slide",
+          "prompt": "🐴 \"Wat is jouw rol in de band?\" — PAARD",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100169027_5b187df5/"
+          },
+          "explanation": "Paardenliefhebbers én muzikanten in één klap van 18 seconden bediend.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 3: Halverwege — Vuurwerk, Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-r3-q5",
+          "type": "pin_image",
+          "prompt": "Pin op de kaart waar Billund ligt: het Deense dorp waar in 1932 LEGO werd opgericht!",
+          "category": "📍 Pin Europa",
+          "pinConfig": {
+            "targetX": 0.355,
+            "targetY": 0.462,
+            "radius": 0.065
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-map-europe.png"
+          },
+          "explanation": "Billund ligt midden-zuid op het Deense schiereiland Jutland — tegenwoordig een dorp van ~7.000 inwoners met een eigen vliegveld én LEGOLAND!",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Vuurwerk, Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-r3-q6",
+          "type": "true_false",
+          "prompt": "De \"Sparta Marsch\" uit 1909 is officieel het oudste nog gebruikte clublied van een Nederlandse voetbalclub.",
+          "category": "⚽ Voetbal-historie",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r3-sparta-vintage.jpg"
+          },
+          "explanation": "Waar! Jaap Blazer componeerde de mars in 1909 toen Sparta voor het eerst landskampioen werd — en \"Rood-Wit is onze glorie\" schalt nog steeds op Het Kasteel!",
+          "timeLimitSec": 20,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Vuurwerk, Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-r3-q7",
+          "type": "multiple_choice",
+          "prompt": "Waarvoor werd wondermiddel WD-40 in 1953 (pas op poging #40!) oorspronkelijk ontwikkeld?",
+          "category": "🛠️ Klussen & Uitvinding",
+          "options": [
+            {
+              "id": "a",
+              "text": "Roestpreventie voor nucleaire raketten"
+            },
+            {
+              "id": "b",
+              "text": "Smeermiddel voor naaimachines"
+            },
+            {
+              "id": "c",
+              "text": "Waterafstoter voor duikboten"
+            },
+            {
+              "id": "d",
+              "text": "Olie voor spoorwissels"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r3-rusty-chain-decoy.jpg"
+          },
+          "explanation": "Water Displacement, 40th formula! Bedacht door de Rocket Chemical Company in San Diego om de buitenhuid van Atlas-raketten tegen roest te beschermen.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Vuurwerk, Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-r3-q8",
+          "type": "player_ranking",
+          "prompt": "Top 3: Wie overleven een week op een primitieve camping zonder stroom of wifi het ALLERBEST?",
+          "category": "⛺ Groepsroast Top 3",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-r3-camping-tent.jpg"
+          },
+          "explanation": "Handig om te weten met wie je straks een tent wilt delen als de stroom uitvalt!",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Vuurwerk, Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-r3-q9",
+          "type": "open_text",
+          "prompt": "Hoe heet de fictieve staat (gebaseerd op Florida) waarin GTA VI (verschenen november 2026) zich afspeelt?",
+          "category": "🎮 Gaming 2026",
+          "acceptedAnswers": [
+            "Leonida",
+            "State of Leonida"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r3-miami-neon.jpg"
+          },
+          "explanation": "Leonida! Vice City is er de bruisende hoofdstad van — na ruim 13 jaar wachten lag GTA VI op 19 november 2026 eindelijk in de winkels.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Vuurwerk, Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-r3-q10",
+          "type": "multi_select",
+          "prompt": "Welke TWEE stellingen over kamperen in Europa kloppen echt?",
+          "category": "🏕️ Camping & Europa",
+          "options": [
+            {
+              "id": "a",
+              "text": "Frankrijk heeft in totaal de meeste campings van Europa"
+            },
+            {
+              "id": "b",
+              "text": "Nederland heeft de meeste campings per vierkante kilometer"
+            },
+            {
+              "id": "c",
+              "text": "Spanje heeft meer campings dan Frankrijk"
+            },
+            {
+              "id": "d",
+              "text": "Duitsland heeft het hoogste aantal campings per inwoner"
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r3-campsite-europe.jpg"
+          },
+          "explanation": "Frankrijk is absolute koploper (~7.400–8.000 campings), en ons kikkerlandje staat bovenaan qua dichtheid per vierkante kilometer!",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Vuurwerk, Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-r3-m2",
+          "type": "media_slide",
+          "prompt": "🚐 Einde vakantie, maar de caravan wil nog niet naar huis",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100163908_cc1515b4/"
+          },
+          "explanation": "Hopelijk rijdt niemand op de camping ooit op deze manier het terrein af.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 3: Halverwege — Vuurwerk, Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-r3-q11",
+          "type": "multiple_choice",
+          "prompt": "Uit de bast van welke boom werd de natuurlijke voorloper (salicine) van aspirine ontdekt?",
+          "category": "🌿 Natuur & Gezondheid",
+          "options": [
+            {
+              "id": "a",
+              "text": "De eik"
+            },
+            {
+              "id": "b",
+              "text": "De wilg"
+            },
+            {
+              "id": "c",
+              "text": "De berk"
+            },
+            {
+              "id": "d",
+              "text": "De eucalyptus"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r3-pharmacy-decoy.jpg"
+          },
+          "explanation": "De schietwilg (Salix alba)! Al in de Oudheid kauwde men op wilgenbast tegen pijn en koorts; in 1897 maakte Bayer er acetylsalicylzuur (Aspirine) van.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Vuurwerk, Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-r3-q12",
+          "type": "multiple_choice",
+          "prompt": "Welk wereldberoemd motor-icoon wordt hier langzaam scherp?",
+          "category": "🔍 Blur Reveal",
+          "options": [
+            {
+              "id": "a",
+              "text": "Indian Motorcycle"
+            },
+            {
+              "id": "b",
+              "text": "Harley-Davidson"
+            },
+            {
+              "id": "c",
+              "text": "Triumph"
+            },
+            {
+              "id": "d",
+              "text": "Ducati"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r3-harley-blur.jpg",
+            "blurReveal": true
+          },
+          "explanation": "Het legendarische Bar & Shield-embleem van Harley-Davidson — begonnen in 1903 in een houten schuurtje van 3 bij 4,5 meter!",
+          "timeLimitSec": 25,
+          "basePoints": 1200,
+          "roundTitle": "Ronde 3: Halverwege — Vuurwerk, Feiten & Fratsen"
+        }
+      ]
+    },
+    {
+      "id": "round-4",
+      "title": "Ronde 4: Op de Helling — Records & Achterklap",
+      "subtitle": "Zwaar hijswerk, onverwachte oorsprongen en 2026-sportverrassingen",
+      "questions": [
+        {
+          "id": "nyq26-r4-q1",
+          "type": "multiple_choice",
+          "prompt": "Hoeveel TON kan de Liebherr LTM 11200 (grootste mobiele telescoopkraan op wielen) maximaal hijsen?",
+          "category": "🏗️ Kranen & Megabouw",
+          "options": [
+            {
+              "id": "a",
+              "text": "450 ton"
+            },
+            {
+              "id": "b",
+              "text": "800 ton"
+            },
+            {
+              "id": "c",
+              "text": "1.200 ton"
+            },
+            {
+              "id": "d",
+              "text": "2.500 ton"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r4-small-crane-decoy.jpg"
+          },
+          "explanation": "Maar liefst 1.200 ton op 9 gestuurde assen (18 wielen) en met een giek van 100 meter! Voor het vervoer van zijn ballast zijn 15 tot 20 vrachtwagens nodig.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-r4-q2",
+          "type": "true_false",
+          "prompt": "Nederland eindigde in mei 2026 op het Eurovisie Songfestival in Wenen buiten de top 10.",
+          "category": "🎤 Eurovisie 2026",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "false"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r4-concert-stage-decoy.jpg"
+          },
+          "explanation": "Niet waar — gemeen instinkertje! Omroep AVROTROS boycotte het Songfestival in 2026, dus Nederland deed helemaal níét mee! Bulgarije (DARA) won in Wenen.",
+          "timeLimitSec": 20,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-r4-q3",
+          "type": "multiple_choice",
+          "prompt": "Waarom zit er sinds 1990/1991 standaard een klein gaatje in de bovenkant van een BIC-pendop?",
+          "category": "✏️ Productontwerp",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tegen het uitdrogen van de inkt"
+            },
+            {
+              "id": "b",
+              "text": "Zodat iemand bij inslikken nog lucht krijgt"
+            },
+            {
+              "id": "c",
+              "text": "Om luchtdruk in vliegtuigen te regelen"
+            },
+            {
+              "id": "d",
+              "text": "Zodat de dop niet vacuüm zuigt op de pen"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r4-bic-pen.jpg"
+          },
+          "explanation": "Een briljant stukje veiligheidsontwerp: als iemand per ongeluk een dop inslikt, houdt het gaatje de luchtweg minimaal open tot hulp arriveert.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-r4-q4",
+          "type": "slider",
+          "prompt": "Hoeveel toetsen (witte en zwarte bij elkaar) heeft een standaard grote piano of vleugel?",
+          "category": "🎹 Muziek & Instrumenten",
+          "sliderConfig": {
+            "min": 50,
+            "max": 120,
+            "step": 1,
+            "correctValue": 88,
+            "tolerance": 4,
+            "unit": " toetsen"
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-r4-piano-keys.jpg"
+          },
+          "explanation": "Precies 88 toetsen: 52 witte en 36 zwarte — sinds eind 19e eeuw de wereldwijde standaard door Steinway.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-r4-m1",
+          "type": "media_slide",
+          "prompt": "🧱 \"Ik wil deze LEGO-set terugbrengen, was wat te duur\"",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100150102_61fb65d3/"
+          },
+          "explanation": "Iedereen met een lichtelijk uit de hand gelopen hobby herkent dit gevoel.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-r4-q5",
+          "type": "multiple_choice",
+          "prompt": "Welk Frans automerk maakte al decennia koffie- en pepermolens voordat het in 1889 zijn eerste auto bouwde?",
+          "category": "🚗 Auto-historie",
+          "options": [
+            {
+              "id": "a",
+              "text": "Renault"
+            },
+            {
+              "id": "b",
+              "text": "Citroën"
+            },
+            {
+              "id": "c",
+              "text": "Peugeot"
+            },
+            {
+              "id": "d",
+              "text": "Bugatti"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r4-rally-car-decoy.jpg"
+          },
+          "explanation": "Peugeot! Al in 1840 maakten ze koffiemolens en vanaf 1874 de beroemde pepermolens — die ze trouwens vandaag de dag nog steeds verkopen.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-r4-q6",
+          "type": "open_text",
+          "prompt": "Hoe heet de Sovjet-doelman die in 1963 als enige keeper ooit de Ballon d’Or (Gouden Bal) won?",
+          "category": "🧤 Voetbal-records",
+          "acceptedAnswers": [
+            "Lev Jasjin",
+            "Jasjin",
+            "Lev Yashin",
+            "Yashin",
+            "Yasjin",
+            "Lev Yasjin"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r4-goalkeeper-decoy.jpg"
+          },
+          "explanation": "Lev Jasjin (\"De Zwarte Spin\")! Zelfs grootheden als Buffon, Casillas en Neuer wonnen hem nooit — de jaarlijkse keeperstrofee is naar hem vernoemd.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-r4-q7",
+          "type": "player_vote",
+          "prompt": "Wie start tijdens een borrel het meest vol passie een discussie over iets waar diegene 0% verstand van heeft?",
+          "category": "🗣️ Groepsroast",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-r4-arguing-table.jpg"
+          },
+          "explanation": "Zelfvertrouwen is het halve werk — al helpt feitenkennis soms ook een beetje.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-r4-q8",
+          "type": "ranking",
+          "prompt": "Zet deze vier mijlpalen in de juiste volgorde van OUDST (boven) naar NIEUWST (onder).",
+          "category": "⏳ Tijdlijn-check",
+          "rankingItems": [
+            {
+              "id": "rank-1",
+              "text": "Patent Levi’s spijkerbroek (1873)"
+            },
+            {
+              "id": "rank-2",
+              "text": "Eerste Harley-Davidson schuur (1903)"
+            },
+            {
+              "id": "rank-3",
+              "text": "Eerste barcode gescand in winkel (1974)"
+            },
+            {
+              "id": "rank-4",
+              "text": "Lancering eerste iPhone (2007)"
+            }
+          ],
+          "correctOptionIds": [
+            "rank-1",
+            "rank-2",
+            "rank-3",
+            "rank-4"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r4-clocks-vintage.jpg"
+          },
+          "explanation": "1873 (Levi’s) → 1903 (Harley-Davidson) → 1974 (eerste barcode) → 2007 (iPhone)!",
+          "timeLimitSec": 40,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-r4-q9",
+          "type": "multiple_choice",
+          "prompt": "Tegen welke Nederlander won Luke Littler op 3 januari 2026 de finale van het WK Darts (7–1)?",
+          "category": "🎯 Sport 2026",
+          "options": [
+            {
+              "id": "a",
+              "text": "Michael van Gerwen"
+            },
+            {
+              "id": "b",
+              "text": "Gian van Veen"
+            },
+            {
+              "id": "c",
+              "text": "Danny Noppert"
+            },
+            {
+              "id": "d",
+              "text": "Dirk van Duijvenbode"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r4-dartboard.jpg"
+          },
+          "explanation": "Gian van Veen! Hij haalde knap zijn eerste WK-finale in Ally Pally, maar Littler pakte overtuigend zijn tweede wereldtitel op rij.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-r4-q10",
+          "type": "multiple_choice",
+          "prompt": "Wat was op 26 juni 1974 in Ohio het allereerste product ter wereld dat met een barcode werd gescand?",
+          "category": "🛒 Logistiek & Retail",
+          "options": [
+            {
+              "id": "a",
+              "text": "Een blik tomatensoep"
+            },
+            {
+              "id": "b",
+              "text": "Een pakje kauwgom"
+            },
+            {
+              "id": "c",
+              "text": "Een fles cola"
+            },
+            {
+              "id": "d",
+              "text": "Een pak melk"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r4-shopping-cart-decoy.jpg"
+          },
+          "explanation": "Een tienpak Wrigley’s Juicy Fruit-kauwgom (67 cent)! Juist gekozen omdat iedereen dacht dat een barcode nooit leesbaar op zo’n klein pakje paste.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-r4-m2",
+          "type": "media_slide",
+          "prompt": "🔨 Klussen op z’n aller-professioneelst",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100157480_68fd8950/"
+          },
+          "explanation": "De echte vakmensen en bouwers aan tafel mogen nu heel even wegkijken.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-r4-q11",
+          "type": "multi_select",
+          "prompt": "Welke TWEE feiten over het menselijk lichaam zijn medisch gezien echt waar?",
+          "category": "🩺 Menselijk Lichaam",
+          "options": [
+            {
+              "id": "a",
+              "text": "De lever kan na gedeeltelijke verwijdering zelf weer aangroeien"
+            },
+            {
+              "id": "b",
+              "text": "Neus en oren lijken je hele leven door zwaartekracht iets te blijven groeien"
+            },
+            {
+              "id": "c",
+              "text": "Haar en nagels groeien na overlijden nog weken door"
+            },
+            {
+              "id": "d",
+              "text": "Mensen gebruiken normaal maar 10% van hun hersenen"
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r4-stethoscope.jpg"
+          },
+          "explanation": "De lever is uniek in regeneratie, en kraakbeen/huid van neus en oren rekt mee met de jaren. De andere twee zijn hardnekkige fabels!",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-r4-q12",
+          "type": "player_vote",
+          "prompt": "Wie maakt op het terras of bij een etentje altijd eerst foto’s van het eten voordat iemand mag aanvallen?",
+          "category": "📸 Groepsroast",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-r4-food-photo.jpg"
+          },
+          "explanation": "De telefoon eet immers altijd als eerste mee!",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        }
+      ]
+    },
+    {
+      "id": "round-5",
+      "title": "Ronde 5: Aftellen naar 2027 — De Finale",
+      "subtitle": "Alles op alles: Viking-tech, megapaarden en de laatste prijzen van 2026",
+      "questions": [
+        {
+          "id": "nyq26-r5-q1",
+          "type": "multiple_choice",
+          "prompt": "Naar welke historische figuur is de draadloze technologie \"Bluetooth\" vernoemd?",
+          "category": "📡 Tech & Historie",
+          "options": [
+            {
+              "id": "a",
+              "text": "Een 18e-eeuwse tandarts"
+            },
+            {
+              "id": "b",
+              "text": "Een 10e-eeuwse Vikingkoning"
+            },
+            {
+              "id": "c",
+              "text": "Een beroemde piraat"
+            },
+            {
+              "id": "d",
+              "text": "De hond van de uitvinder"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r5-earbuds-decoy.jpg"
+          },
+          "explanation": "De Deense Vikingkoning Harald Blauwtand (Blåtand), die Scandinavië verenigde! Het blauwe logo is zelfs de combinatie van zijn twee Vikingrunen (H + B).",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-r5-q2",
+          "type": "slider",
+          "prompt": "Hoe hoog (in CENTIMETERS schofthoogte) was Sampson, het grootste paard ooit gemeten (1850)?",
+          "category": "🐴 Paarden-records",
+          "sliderConfig": {
+            "min": 150,
+            "max": 260,
+            "step": 1,
+            "correctValue": 219,
+            "tolerance": 10,
+            "unit": " cm"
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-r5-shetland-decoy.jpg"
+          },
+          "explanation": "De Shire-ruin Sampson (bijnaam Mammoth) was maar liefst 219,7 cm hoog en woog ruim 1.500 kilo! De Shetlandpony op de foto helpt niet echt mee.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-r5-q3",
+          "type": "multiple_choice",
+          "prompt": "Onder welke naam werd Manchester United in 1878 opgericht door spoorwegarbeiders?",
+          "category": "⚽ Voetbal-historie",
+          "options": [
+            {
+              "id": "a",
+              "text": "Manchester Railway FC"
+            },
+            {
+              "id": "b",
+              "text": "Newton Heath LYR FC"
+            },
+            {
+              "id": "c",
+              "text": "Salford Red Devils"
+            },
+            {
+              "id": "d",
+              "text": "Lancashire United"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r5-manutd-stadium.jpg"
+          },
+          "explanation": "Newton Heath LYR FC (Lancashire and Yorkshire Railway)! Pas in 1902, na een redding van een faillissement, kreeg de club de naam Manchester United.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-r5-q4",
+          "type": "true_false",
+          "prompt": "In februari 2026 trad in Nederland het minderheidskabinet-Jetten aan (D66, VVD en CDA).",
+          "category": "🏛️ Nieuws 2026",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r5-binnenhof.jpg"
+          },
+          "explanation": "Waar! Na het regeerakkoord eind januari 2026 werd Rob Jetten in februari premier van het minderheidskabinet van D66, VVD en CDA.",
+          "timeLimitSec": 20,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-r5-m1",
+          "type": "media_slide",
+          "prompt": "💃 Hula oefenen met pa — puur natuurtalent",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100169082_e77cdd8d/"
+          },
+          "explanation": "Geen enkele professionele choreografie is tegen deze soepele heupen opgewassen.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-r5-q5",
+          "type": "pin_image",
+          "prompt": "Pin op de kaart waar Milwaukee (Wisconsin) ligt: de geboorteplaats van Harley-Davidson in 1903!",
+          "category": "📍 Pin de VS",
+          "pinConfig": {
+            "targetX": 0.635,
+            "targetY": 0.34,
+            "radius": 0.065
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-map-usa.png"
+          },
+          "explanation": "Milwaukee ligt aan de westoever van Lake Michigan in Wisconsin — net boven Chicago en de grens met Illinois!",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-r5-q6",
+          "type": "multiple_choice",
+          "prompt": "Hoe heette frisdrankmerk Pepsi oorspronkelijk toen apotheker Caleb Bradham het in 1893 bedacht?",
+          "category": "🥤 Horeca & Merken",
+          "options": [
+            {
+              "id": "a",
+              "text": "Cola-Pep"
+            },
+            {
+              "id": "b",
+              "text": "Brad’s Drink"
+            },
+            {
+              "id": "c",
+              "text": "Sweet Fizz"
+            },
+            {
+              "id": "d",
+              "text": "Carolina Tonic"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r5-coke-decoy.jpg"
+          },
+          "explanation": "Simpelweg \"Brad’s Drink\"! Pas vijf jaar later, in 1898, doopte hij het om tot Pepsi-Cola (naar het spijsverteringsenzym pepsine en de kolanoot).",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-r5-q7",
+          "type": "multi_select",
+          "prompt": "Welke DRIE grote sportfeiten uit 2026 kloppen helemaal?",
+          "category": "🏆 Sportjaar 2026",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tadej Pogačar won zijn 5e Tour de France"
+            },
+            {
+              "id": "b",
+              "text": "Spanje won de WK-finale 2026 met 1–0 van Argentinië"
+            },
+            {
+              "id": "c",
+              "text": "Kimi Antonelli werd de jongste F1-wereldkampioen ooit"
+            },
+            {
+              "id": "d",
+              "text": "Max Verstappen pakte de F1-wereldtitel van 2026"
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b",
+            "c"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r5-stadium-cheer.jpg"
+          },
+          "explanation": "Een bizar sportjaar: Pogačar evenaarde het Tour-record (5×), Spanje won het WK via Ferran Torres (106e min.) en de 20-jarige Antonelli versloeg Verstappen!",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-r5-q8",
+          "type": "open_text",
+          "prompt": "Welke beroemde bloem veroorzaakte in 1637 in Nederland de eerste grote financiële bubbel?",
+          "category": "🌷 Economie-historie",
+          "acceptedAnswers": [
+            "Tulp",
+            "Tulpen",
+            "De tulp",
+            "Tulpenbol",
+            "Semper Augustus"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r5-amsterdam-canal.jpg"
+          },
+          "explanation": "De tulp! Op de piek van de tulpomanie werd één zeldzame Semper Augustus-bol gewaardeerd op 10.000 gulden — evenveel als een Amsterdams grachtenpand.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-r5-q9",
+          "type": "multiple_choice",
+          "prompt": "Welk wereldrecord-bouwwerk van 828 meter hoog wordt hier langzaam scherp?",
+          "category": "🔍 Finale Blur Reveal",
+          "options": [
+            {
+              "id": "a",
+              "text": "Shanghai Tower"
+            },
+            {
+              "id": "b",
+              "text": "Burj Khalifa"
+            },
+            {
+              "id": "c",
+              "text": "Merdeka 118"
+            },
+            {
+              "id": "d",
+              "text": "Empire State Building"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r5-burj-blur.jpg",
+            "blurReveal": true
+          },
+          "explanation": "De Burj Khalifa in Dubai! Met 828 meter en 163 verdiepingen nog altijd het allerhoogste gebouw op aarde.",
+          "timeLimitSec": 25,
+          "basePoints": 1200,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-r5-q10",
+          "type": "ranking",
+          "prompt": "Zet deze vier beroemde bouwwerken van LAAGST (boven) naar HOOGST (onder).",
+          "category": "🏙️ Bouw & Hoogte",
+          "rankingItems": [
+            {
+              "id": "rank-1",
+              "text": "Domtoren Utrecht (112 m)"
+            },
+            {
+              "id": "rank-2",
+              "text": "Eiffeltoren Parijs (330 m)"
+            },
+            {
+              "id": "rank-3",
+              "text": "Empire State Building (443 m)"
+            },
+            {
+              "id": "rank-4",
+              "text": "Burj Khalifa Dubai (828 m)"
+            }
+          ],
+          "correctOptionIds": [
+            "rank-1",
+            "rank-2",
+            "rank-3",
+            "rank-4"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r5-skyscrapers.jpg"
+          },
+          "explanation": "112 m → 330 m → 443 m → 828 m. Zelfs met zeven Domtorens op elkaar kom je nog tekort voor de Burj Khalifa!",
+          "timeLimitSec": 40,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-r5-q11",
+          "type": "true_false",
+          "prompt": "Fanta werd in 1940 in Duitsland bedacht uit wei en appelpulp omdat er geen Coca-Cola-siroop meer aankwam.",
+          "category": "🍊 Drank-historie",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r5-fanta-decoy.jpg"
+          },
+          "explanation": "Waar! Door handelsblokkades in WOII improviseerde Coca-Cola GmbH een drankje uit restproducten. De feloranje smaak die we nu kennen kwam pas in 1955 uit Italië!",
+          "timeLimitSec": 20,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-r5-m2",
+          "type": "media_slide",
+          "prompt": "🎆 \"Oh oeps, dat zijn geen ijsfonteinen...\"",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100169760_57cabb0b/"
+          },
+          "explanation": "Waarschuwing voor straks om 00:00 uur: altijd even het etiket lezen voor je iets aansteekt!",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-r5-q12",
+          "type": "player_ranking",
+          "prompt": "Laatste stem van 2026! Wie zijn de Top 3 grootste sfeermakers om 2027 mee in te luiden?",
+          "category": "🥂 De Afsluiter",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-r5-champagne-toast.jpg"
+          },
+          "explanation": "Op een fantastisch 2027 met z’n allen — tijd voor de grote prijsuitreiking!",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        }
+      ]
+    }
+  ],
+  "rerollPool": {
+    "⚙️ Techniek, Wielen & Bouw": [
+      {
+        "id": "nyq26-rp-t1",
+        "type": "multiple_choice",
+        "prompt": "Welk Japans automerk heeft zijn naam (en sterrenlogo) ontleend aan het sterrenbeeld Zevengesternte?",
+        "category": "⚙️ Techniek, Wielen & Bouw",
+        "options": [
+          {
+            "id": "a",
+            "text": "Mazda"
+          },
+          {
+            "id": "b",
+            "text": "Subaru"
+          },
+          {
+            "id": "c",
+            "text": "Suzuki"
+          },
+          {
+            "id": "d",
+            "text": "Mitsubishi"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-subaru.jpg"
+        },
+        "explanation": "Subaru is de Japanse naam voor de Pleiaden (Zevengesternte) — de zes sterren in het logo staan voor de zes fuserende bedrijven.",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-t2",
+        "type": "true_false",
+        "prompt": "Een standaard Nederlandse rode metselbaksteen weegt gemiddeld rond de 2 kilo.",
+        "category": "⚙️ Techniek, Wielen & Bouw",
+        "options": [
+          {
+            "id": "true",
+            "text": "Waar"
+          },
+          {
+            "id": "false",
+            "text": "Niet waar"
+          }
+        ],
+        "correctOptionIds": [
+          "true"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-brick.jpg"
+        },
+        "explanation": "Waar! Een klassieke waalformaat baksteen weegt zo’n 1,8 tot 2,2 kilogram — dat voel je na een dagje sjouwen op de bouw.",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-t3",
+        "type": "slider",
+        "prompt": "Hoeveel KILOMETER lang is de Nederlandse Afsluitdijk ongeveer?",
+        "category": "⚙️ Techniek, Wielen & Bouw",
+        "sliderConfig": {
+          "min": 10,
+          "max": 60,
+          "step": 1,
+          "correctValue": 32,
+          "tolerance": 3,
+          "unit": " km"
+        },
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-afsluitdijk.jpg"
+        },
+        "explanation": "Precies 32 kilometer lang (en 90 meter breed), voltooid in 1932!",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-t4",
+        "type": "open_text",
+        "prompt": "Welk bekend geel-zwart gereedschapsmerk (opgericht 1924) is vernoemd naar uitvinder Raymond DeWalt?",
+        "category": "⚙️ Techniek, Wielen & Bouw",
+        "acceptedAnswers": [
+          "DeWalt",
+          "De Walt",
+          "Dewalt"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-drill.jpg"
+        },
+        "explanation": "DeWalt! Raymond DeWalt vond in 1922 de radiaalzaag uit en richtte in 1924 zijn beroemde gereedschapsmerk op.",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-t5",
+        "type": "multiple_choice",
+        "prompt": "Waar staat de afkorting \"ABS\" in het remsysteem van een auto of motor voor?",
+        "category": "⚙️ Techniek, Wielen & Bouw",
+        "options": [
+          {
+            "id": "a",
+            "text": "Automatische Banden Stabilisatie"
+          },
+          {
+            "id": "b",
+            "text": "Antiblokkeersysteem"
+          },
+          {
+            "id": "c",
+            "text": "Actieve Bocht Sensor"
+          },
+          {
+            "id": "d",
+            "text": "Achteras Balans Systeem"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-brakes.jpg"
+        },
+        "explanation": "Antiblokkeersysteem (Anti-lock Braking System): voorkomt dat je wielen blokkeren zodat je tijdens een noodstop nog kunt sturen.",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-t6",
+        "type": "multi_select",
+        "prompt": "Welke TWEE bekende automerken komen oorspronkelijk uit Zweden?",
+        "category": "⚙️ Techniek, Wielen & Bouw",
+        "options": [
+          {
+            "id": "a",
+            "text": "Volvo"
+          },
+          {
+            "id": "b",
+            "text": "Saab"
+          },
+          {
+            "id": "c",
+            "text": "Škoda"
+          },
+          {
+            "id": "d",
+            "text": "Opel"
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "b"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-sweden-car.jpg"
+        },
+        "explanation": "Volvo (Göteborg, 1927) en Saab (oorspronkelijk vliegtuigbouwer, 1937) zijn oer-Zweeds. Škoda is Tsjechisch en Opel Duits.",
+        "timeLimitSec": 25,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-t7",
+        "type": "ranking",
+        "prompt": "Zet deze voertuigen van LAAGSTE (boven) naar HOOGSTE (onder) wettelijke max. snelheid overdag op NL wegen.",
+        "category": "⚙️ Techniek, Wielen & Bouw",
+        "rankingItems": [
+          {
+            "id": "rank-1",
+            "text": "Brommobiel (45 km/u)"
+          },
+          {
+            "id": "rank-2",
+            "text": "Vrachtwagen (80 km/u)"
+          },
+          {
+            "id": "rank-3",
+            "text": "Auto met aanhanger (90 km/u)"
+          },
+          {
+            "id": "rank-4",
+            "text": "Personenauto snelweg overdag (100 km/u)"
+          }
+        ],
+        "correctOptionIds": [
+          "rank-1",
+          "rank-2",
+          "rank-3",
+          "rank-4"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-highway.jpg"
+        },
+        "explanation": "45 → 80 → 90 → 100 km/u! (En ’s avonds na 19:00 uur mag de personenauto op sommige stukken natuurlijk weer 120 of 130.)",
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-t8",
+        "type": "multiple_choice",
+        "prompt": "Van welk bouwmateriaal maakten de oude Romeinen de enorme koepel van het Pantheon (al 1.900 jaar intact)?",
+        "category": "⚙️ Techniek, Wielen & Bouw",
+        "options": [
+          {
+            "id": "a",
+            "text": "Gewapend staal"
+          },
+          {
+            "id": "b",
+            "text": "Romeins beton"
+          },
+          {
+            "id": "c",
+            "text": "Massief marmer"
+          },
+          {
+            "id": "d",
+            "text": "Gebakken kleisteen"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-pantheon.jpg"
+        },
+        "explanation": "Romeins beton met vulkanische as! Door kalkklontjes in het mengsel blijkt het materiaal scheurtjes zelfs deels \"zelf te helen\".",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      }
+    ],
+    "⚽ Sport, Spel & Records": [
+      {
+        "id": "nyq26-rp-s1",
+        "type": "multiple_choice",
+        "prompt": "Hoeveel punten is de rode bullseye (roos) precies in het midden van een dartbord waard?",
+        "category": "⚽ Sport, Spel & Records",
+        "options": [
+          {
+            "id": "a",
+            "text": "25 punten"
+          },
+          {
+            "id": "b",
+            "text": "50 punten"
+          },
+          {
+            "id": "c",
+            "text": "60 punten"
+          },
+          {
+            "id": "d",
+            "text": "100 punten"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-bullseye.jpg"
+        },
+        "explanation": "50 punten voor de rode bullseye (dubbel) en 25 punten voor de groene ring eromheen.",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-s2",
+        "type": "true_false",
+        "prompt": "Bij tennis is een \"bagel\" de officiële bijnaam voor het winnen of verliezen van een set met 6–0.",
+        "category": "⚽ Sport, Spel & Records",
+        "options": [
+          {
+            "id": "true",
+            "text": "Waar"
+          },
+          {
+            "id": "false",
+            "text": "Niet waar"
+          }
+        ],
+        "correctOptionIds": [
+          "true"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-tennis.jpg"
+        },
+        "explanation": "Waar! De nul lijkt op een ronde bagel. Een 6–1 set wordt in het Engels trouwens vaak een \"breadstick\" genoemd.",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-s3",
+        "type": "slider",
+        "prompt": "Hoeveel KILOMETER lang is een officiële marathon (afgerond op hele kilometers)?",
+        "category": "⚽ Sport, Spel & Records",
+        "sliderConfig": {
+          "min": 20,
+          "max": 60,
+          "step": 1,
+          "correctValue": 42,
+          "tolerance": 2,
+          "unit": " km"
+        },
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-marathon.jpg"
+        },
+        "explanation": "Exact 42,195 kilometer! Die gekke extra 195 meter kwamen er in 1908 in Londen bij zodat de start pal voor Windsor Castle kon liggen.",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-s4",
+        "type": "open_text",
+        "prompt": "Hoeveel landen deden in de zomer van 2026 voor het eerst in de historie mee aan het WK Voetbal?",
+        "category": "⚽ Sport, Spel & Records",
+        "acceptedAnswers": [
+          "48",
+          "achtenveertig",
+          "48 landen"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-worldcup.jpg"
+        },
+        "explanation": "Maar liefst 48 landen (voorheen altijd 32) speelden in totaal 104 wedstrijden in Noord-Amerika!",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-s5",
+        "type": "multiple_choice",
+        "prompt": "Welke kleur heeft de beroemde leiderstrui van het algemeen klassement in de Giro d’Italia?",
+        "category": "⚽ Sport, Spel & Records",
+        "options": [
+          {
+            "id": "a",
+            "text": "Geel"
+          },
+          {
+            "id": "b",
+            "text": "Rood"
+          },
+          {
+            "id": "c",
+            "text": "Roze"
+          },
+          {
+            "id": "d",
+            "text": "Blauw"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-giro.jpg"
+        },
+        "explanation": "Roze (\"Maglia Rosa\"), vernoemd naar het roze papier van de Italiaanse sportkrant La Gazzetta dello Sport!",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-s6",
+        "type": "multi_select",
+        "prompt": "Welke DRIE landen organiseerden samen het WK Voetbal van 2026?",
+        "category": "⚽ Sport, Spel & Records",
+        "options": [
+          {
+            "id": "a",
+            "text": "Verenigde Staten"
+          },
+          {
+            "id": "b",
+            "text": "Canada"
+          },
+          {
+            "id": "c",
+            "text": "Mexico"
+          },
+          {
+            "id": "d",
+            "text": "Costa Rica"
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "b",
+          "c"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-stadium-na.jpg"
+        },
+        "explanation": "De VS, Canada en Mexico — de allereerste keer dat drie landen samen een WK Voetbal organiseerden.",
+        "timeLimitSec": 25,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-s7",
+        "type": "ranking",
+        "prompt": "Zet deze vier sportballen van KLEINST (boven) naar GROOTST (onder) in diameter.",
+        "category": "⚽ Sport, Spel & Records",
+        "rankingItems": [
+          {
+            "id": "rank-1",
+            "text": "Tafeltennisbal (4 cm)"
+          },
+          {
+            "id": "rank-2",
+            "text": "Tennisbal (6,7 cm)"
+          },
+          {
+            "id": "rank-3",
+            "text": "Handbal (19 cm)"
+          },
+          {
+            "id": "rank-4",
+            "text": "Basketbal (24 cm)"
+          }
+        ],
+        "correctOptionIds": [
+          "rank-1",
+          "rank-2",
+          "rank-3",
+          "rank-4"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-sports-balls.jpg"
+        },
+        "explanation": "4 cm → 6,7 cm → 19 cm → 24 cm!",
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-s8",
+        "type": "multiple_choice",
+        "prompt": "Hoeveel spelers staan er bij een officiële basketbalwedstrijd per team tegelijk op het veld?",
+        "category": "⚽ Sport, Spel & Records",
+        "options": [
+          {
+            "id": "a",
+            "text": "5 spelers"
+          },
+          {
+            "id": "b",
+            "text": "6 spelers"
+          },
+          {
+            "id": "c",
+            "text": "7 spelers"
+          },
+          {
+            "id": "d",
+            "text": "8 spelers"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-basketball.jpg"
+        },
+        "explanation": "5 tegen 5 op het veld (met ruime wisselbanken langs de lijn).",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      }
+    ],
+    "🌍 Wereld, Natuur & Wetenschap": [
+      {
+        "id": "nyq26-rp-w1",
+        "type": "multiple_choice",
+        "prompt": "Tussen welke twee landen ligt de langste onbewaakte landgrens ter wereld (8.891 km)?",
+        "category": "🌍 Wereld, Natuur & Wetenschap",
+        "options": [
+          {
+            "id": "a",
+            "text": "Rusland en Kazachstan"
+          },
+          {
+            "id": "b",
+            "text": "Verenigde Staten en Canada"
+          },
+          {
+            "id": "c",
+            "text": "Argentinië en Chili"
+          },
+          {
+            "id": "d",
+            "text": "Brazilië en Peru"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-border-us-ca.jpg"
+        },
+        "explanation": "De VS en Canada delen 8.891 kilometer grens (inclusief Alaska) — dwars door bossen, meren en zelfs een bibliotheek!",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-w2",
+        "type": "true_false",
+        "prompt": "Een grote groep flamingo’s wordt in het Engels officieel een \"flamboyance\" genoemd.",
+        "category": "🌍 Wereld, Natuur & Wetenschap",
+        "options": [
+          {
+            "id": "true",
+            "text": "Waar"
+          },
+          {
+            "id": "false",
+            "text": "Niet waar"
+          }
+        ],
+        "correctOptionIds": [
+          "true"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-flamingos.jpg"
+        },
+        "explanation": "Waar! Net zoals een groep kraaien een \"murder\" heet en een groep uilen een \"parliament\".",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-w3",
+        "type": "slider",
+        "prompt": "Hoeveel MINUTEN doet zonlicht er ongeveer over om vanaf de zon de aarde te bereiken?",
+        "category": "🌍 Wereld, Natuur & Wetenschap",
+        "sliderConfig": {
+          "min": 1,
+          "max": 30,
+          "step": 1,
+          "correctValue": 8,
+          "tolerance": 1,
+          "unit": " min"
+        },
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-sun.jpg"
+        },
+        "explanation": "Ongeveer 8 minuten en 20 seconden! Als de zon plots uitging, merken we dat pas 8 minuten later.",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-w4",
+        "type": "open_text",
+        "prompt": "Wat is de officiële hoofdstad van Nieuw-Zeeland?",
+        "category": "🌍 Wereld, Natuur & Wetenschap",
+        "acceptedAnswers": [
+          "Wellington"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-auckland-decoy.jpg"
+        },
+        "explanation": "Wellington! Auckland (op de foto) is wel veel groter, maar Wellington op het zuidpuntje van het Noordereiland is de hoofdstad.",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-w5",
+        "type": "multiple_choice",
+        "prompt": "Welk dier is evolutionair gezien de dichtste levende verwant van het paard buiten de paardachtigen?",
+        "category": "🌍 Wereld, Natuur & Wetenschap",
+        "options": [
+          {
+            "id": "a",
+            "text": "De koe"
+          },
+          {
+            "id": "b",
+            "text": "De neushoorn"
+          },
+          {
+            "id": "c",
+            "text": "Het hert"
+          },
+          {
+            "id": "d",
+            "text": "De giraf"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-rhino.jpg"
+        },
+        "explanation": "De neushoorn (en de tapir)! Net als het paard behoren ze tot de onevenhoevigen — koeien en herten zijn juist evenhoevig.",
+        "timeLimitSec": 25,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-w6",
+        "type": "multi_select",
+        "prompt": "Welke DRIE landen liggen VOLLEDIG op het zuidelijk halfrond?",
+        "category": "🌍 Wereld, Natuur & Wetenschap",
+        "options": [
+          {
+            "id": "a",
+            "text": "Australië"
+          },
+          {
+            "id": "b",
+            "text": "Nieuw-Zeeland"
+          },
+          {
+            "id": "c",
+            "text": "Chili"
+          },
+          {
+            "id": "d",
+            "text": "Brazilië"
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "b",
+          "c"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-southern-hemisphere.jpg"
+        },
+        "explanation": "Instinker: de evenaar loopt dwars door het noorden van Brazilië, dus Brazilië ligt deels op het noordelijk halfrond!",
+        "timeLimitSec": 25,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-w7",
+        "type": "ranking",
+        "prompt": "Zet deze vier planeten vanaf de zon van DICHTSTBIJ (boven) naar VERST WEG (onder).",
+        "category": "🌍 Wereld, Natuur & Wetenschap",
+        "rankingItems": [
+          {
+            "id": "rank-1",
+            "text": "Mercurius"
+          },
+          {
+            "id": "rank-2",
+            "text": "Aarde"
+          },
+          {
+            "id": "rank-3",
+            "text": "Mars"
+          },
+          {
+            "id": "rank-4",
+            "text": "Jupiter"
+          }
+        ],
+        "correctOptionIds": [
+          "rank-1",
+          "rank-2",
+          "rank-3",
+          "rank-4"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-planets.jpg"
+        },
+        "explanation": "Mercurius → (Venus) → Aarde → Mars → Jupiter!",
+        "timeLimitSec": 25,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-w8",
+        "type": "multiple_choice",
+        "prompt": "Welk zoogdier is als enige ter wereld in staat om echt zelfstandig te vliegen (niet alleen zweven)?",
+        "category": "🌍 Wereld, Natuur & Wetenschap",
+        "options": [
+          {
+            "id": "a",
+            "text": "Vliegende eekhoorn"
+          },
+          {
+            "id": "b",
+            "text": "De vleermuis"
+          },
+          {
+            "id": "c",
+            "text": "Suikereekhoorn"
+          },
+          {
+            "id": "d",
+            "text": "Vliegende maki"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-bat.jpg"
+        },
+        "explanation": "Alleen vleermuizen kunnen actief vliegen met vleugelslag — vliegende eekhoorns zweven slechts tussen bomen.",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      }
+    ],
+    "🎬 Cultuur, Eten & 2026": [
+      {
+        "id": "nyq26-rp-c1",
+        "type": "multiple_choice",
+        "prompt": "Welke film won in 2026 de Oscar voor Beste Film tijdens de 98e Academy Awards?",
+        "category": "🎬 Cultuur, Eten & 2026",
+        "options": [
+          {
+            "id": "a",
+            "text": "One Battle After Another"
+          },
+          {
+            "id": "b",
+            "text": "Sinners"
+          },
+          {
+            "id": "c",
+            "text": "Marty Supreme"
+          },
+          {
+            "id": "d",
+            "text": "Avatar: Fire and Ash"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-oscar.jpg"
+        },
+        "explanation": "One Battle After Another van regisseur Paul Thomas Anderson ging er met de belangrijkste Oscar van 2026 vandoor!",
+        "timeLimitSec": 25,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-c2",
+        "type": "true_false",
+        "prompt": "In december 2026 stond \"Bohemian Rhapsody\" van Queen voor de 23e keer op nummer 1 in de Top 2000.",
+        "category": "🎬 Cultuur, Eten & 2026",
+        "options": [
+          {
+            "id": "true",
+            "text": "Waar"
+          },
+          {
+            "id": "false",
+            "text": "Niet waar"
+          }
+        ],
+        "correctOptionIds": [
+          "true"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-vinyl.jpg"
+        },
+        "explanation": "Waar! Gevolgd door Billy Joel (Piano Man) op 2 en Eagles (Hotel California) op 3.",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-c3",
+        "type": "slider",
+        "prompt": "Hoeveel kilocalorieën (kcal) bevat één gemiddelde naturel oliebol zonder poedersuiker ongeveer?",
+        "category": "🎬 Cultuur, Eten & 2026",
+        "sliderConfig": {
+          "min": 50,
+          "max": 400,
+          "step": 10,
+          "correctValue": 170,
+          "tolerance": 30,
+          "unit": " kcal"
+        },
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-oliebol-single.jpg"
+        },
+        "explanation": "Ongeveer 160 à 180 kcal — valt dus best mee, tot je er zes achter elkaar wegwerkt!",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-c4",
+        "type": "open_text",
+        "prompt": "Uit welk land komt het bekende, zoute gistextract-broodbeleg \"Vegemite\"?",
+        "category": "🎬 Cultuur, Eten & 2026",
+        "acceptedAnswers": [
+          "Australië",
+          "Australie",
+          "Australia"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-vegemite.jpg"
+        },
+        "explanation": "Australië! Gemaakt van overgebleven biergist — voor niet-Australiërs vaak even schrikken bij de eerste hap.",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-c5",
+        "type": "multiple_choice",
+        "prompt": "Waar staan de eerste twee letters \"I\" en \"K\" in de merknaam IKEA voor?",
+        "category": "🎬 Cultuur, Eten & 2026",
+        "options": [
+          {
+            "id": "a",
+            "text": "Interieur & Kwaliteit"
+          },
+          {
+            "id": "b",
+            "text": "De initialen van oprichter Ingvar Kamprad"
+          },
+          {
+            "id": "c",
+            "text": "Innovatie & Kopen"
+          },
+          {
+            "id": "d",
+            "text": "De stadjes Iggesund en Kalmar"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-ikea.jpg"
+        },
+        "explanation": "Ingvar Kamprad (en de E en A staan voor boerderij Elmtaryd en dorpje Agunnaryd waar hij opgroeide)!",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-c6",
+        "type": "multi_select",
+        "prompt": "Welke TWEE ingrediënten horen officieel NIET in een klassieke Romeinse pasta carbonara?",
+        "category": "🎬 Cultuur, Eten & 2026",
+        "options": [
+          {
+            "id": "a",
+            "text": "Room"
+          },
+          {
+            "id": "b",
+            "text": "Knoflook"
+          },
+          {
+            "id": "c",
+            "text": "Eigeel"
+          },
+          {
+            "id": "d",
+            "text": "Pecorino-kaas"
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "b"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-carbonara.jpg"
+        },
+        "explanation": "Italianen krijgen er rillingen van: échte carbonara maak je met guanciale, eigeel, pecorino en zwarte peper — géén room en géén knoflook!",
+        "timeLimitSec": 25,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-c7",
+        "type": "ranking",
+        "prompt": "Zet deze vier Nederlandse steden van MEEST (boven) naar MINST (onder) inwoners.",
+        "category": "🎬 Cultuur, Eten & 2026",
+        "rankingItems": [
+          {
+            "id": "rank-1",
+            "text": "Amsterdam"
+          },
+          {
+            "id": "rank-2",
+            "text": "Rotterdam"
+          },
+          {
+            "id": "rank-3",
+            "text": "Den Haag"
+          },
+          {
+            "id": "rank-4",
+            "text": "Utrecht"
+          }
+        ],
+        "correctOptionIds": [
+          "rank-1",
+          "rank-2",
+          "rank-3",
+          "rank-4"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-rotterdam.jpg"
+        },
+        "explanation": "Amsterdam (~935k) → Rotterdam (~670k) → Den Haag (~565k) → Utrecht (~375k)!",
+        "timeLimitSec": 25,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-rp-c8",
+        "type": "multiple_choice",
+        "prompt": "Welk bekend kantoorproduct ontstond in 1968 bij 3M uit een \"mislukte\" lijm die nauwelijks plakte?",
+        "category": "🎬 Cultuur, Eten & 2026",
+        "options": [
+          {
+            "id": "a",
+            "text": "Tipp-Ex"
+          },
+          {
+            "id": "b",
+            "text": "Post-it blaadjes"
+          },
+          {
+            "id": "c",
+            "text": "Ducttape"
+          },
+          {
+            "id": "d",
+            "text": "Pritt-stift"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-rp-postit.jpg"
+        },
+        "explanation": "Wetenschapper Spencer Silver zocht een supersterke lijm, maar maakte per ongeluk een zwakke, herbruikbare lijm — en Post-it was geboren!",
+        "timeLimitSec": 20,
+        "basePoints": 1000
+      }
+    ]
+  }
+}
