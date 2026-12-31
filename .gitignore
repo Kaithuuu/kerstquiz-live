@@ -12,12 +12,13 @@ server/data/ai-settings.json
 .env.*
 
 # Unrelated workspace / agent / video export files
-.agents/
-.claude/
-agent/
-brag-output/
-brag-output-*/
-skills-lock.json
+# Anchored so .tools/nodejs/node_modules/npm/node_modules/@npmcli/agent/ stays tracked.
+/.agents/
+/.claude/
+/agent/
+/brag-output/
+/brag-output-*/
+/skills-lock.json
 
 # OS / logs
 *.log
