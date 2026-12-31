@@ -1,0 +1,3134 @@
+{
+  "id": "grote-nieuwjaarsquiz-2026-v2",
+  "title": "De Grote Nieuwjaarsquiz 2026 (nieuwe versie)",
+  "description": "Vijf gemixte rondes vol waargebeurde onzin, misleidende foto’s, Dumpert-clips, groepsroasts en 2026-gekkigheid (ca. 1,5 uur, zonder drankspel-regels).",
+  "createdAt": "2026-12-31T13:51:27.000Z",
+  "updatedAt": "2026-12-31T13:51:27.000Z",
+  "settings": {
+    "defaultRerolls": 3,
+    "leaderboardInterval": 5,
+    "speedBonusEnabled": true,
+    "wordCloudBonusPoints": 250,
+    "powerUpsEnabled": true,
+    "powerUpDraftMode": "draft_3",
+    "theme": "pub_tavern",
+    "appleColorMode": "dark"
+  },
+  "rounds": [
+    {
+      "id": "round-1",
+      "title": "Ronde 1: De Eerste Knal & Warme Oliebollen",
+      "subtitle": "Opwarmen, ego-checks en direct het verkeerde been op",
+      "questions": [
+        {
+          "id": "nyq26-v2-voornemen",
+          "type": "word_cloud",
+          "prompt": "Welk goed voornemen voor 2027 sneuvelt bij jou vóór 3 januari? Eén woord!",
+          "category": "🎆 IJsbreker",
+          "explanation": "250 punten voor iedereen. Dat is meer dan je voornemen gaat opleveren.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-voornemen-q.jpg"
+          },
+          "timeLimitSec": 35,
+          "basePoints": 250,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-v2-r1-q2",
+          "type": "player_ranking",
+          "prompt": "Ego-check! Wie eindigen vanavond in de Top 3 van deze quiz?",
+          "category": "🏆 Voorspelling",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-top3-q.jpg"
+          },
+          "explanation": "De favorieten staan vast. Straks zien we wie zichzelf schromelijk heeft overschat.",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-v2-e1",
+          "type": "multiple_choice",
+          "prompt": "Nieuwjaarsnacht 2023: dieven stelen konijnen in Lelystad. Ruim een week later breken ze wéér in. Wat kwamen ze doen?",
+          "category": "🐰 Misdaad",
+          "options": [
+            {
+              "id": "a",
+              "text": "Een konijn ruilen voor een kleiner model"
+            },
+            {
+              "id": "b",
+              "text": "Een zak wortels halen"
+            },
+            {
+              "id": "c",
+              "text": "Het bijpassende hok halen"
+            },
+            {
+              "id": "d",
+              "text": "Hun eigen zaklamp ophalen"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ],
+          "explanation": "Lola ging terug, de kleinere Sneeuwvlokje ging mee. De kinderboerderij denkt dat Lola niet in het hok paste. Het bonnetje ontbrak.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-e1-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-v2-c4",
+          "type": "slider",
+          "prompt": "Zes artsen slikten voor de wetenschap een LEGO-hoofdje door. Na hoeveel uur kwam het er gemiddeld weer uit?",
+          "category": "🧱 LEGO",
+          "sliderConfig": {
+            "min": 0,
+            "max": 120,
+            "step": 1,
+            "correctValue": 41,
+            "tolerance": 10,
+            "unit": " uur"
+          },
+          "explanation": "Na 1,7 dag, dus zo'n 41 uur. De artsen zochten het zelf terug en noemden de meting de FART-score. Eén hoofdje is nooit gevonden.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-c4-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-v2-r4-m1",
+          "type": "media_slide",
+          "prompt": "🧱 \"Ik wil deze LEGO-set terugbrengen, was wat te duur\"",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100150102_61fb65d3/"
+          },
+          "explanation": "Iedereen met een lichtelijk uit de hand gelopen hobby herkent dit gevoel.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-v2-r1-q5",
+          "type": "multiple_choice",
+          "prompt": "Wat betekende het Oudgriekse woord \"scholè\" (waar ons woord \"school\" vandaan komt) oorspronkelijk?",
+          "category": "📚 Onderwijs & Taal",
+          "options": [
+            {
+              "id": "a",
+              "text": "Luisteren"
+            },
+            {
+              "id": "b",
+              "text": "Vrije tijd"
+            },
+            {
+              "id": "c",
+              "text": "Discipline"
+            },
+            {
+              "id": "d",
+              "text": "Boekenplank"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-schole-q.jpg"
+          },
+          "explanation": "Voor werk gebruikten de Grieken ‘ascholia’: géén vrije tijd. School was dus de pauze. Dat is onderweg ergens misgegaan.",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-v2-b5",
+          "type": "multiple_choice",
+          "prompt": "Een Zwitserse flitspaal betrapte iemand die 52 reed waar je 30 mag. In 2018 was het daar ook al raak. Wie was het?",
+          "category": "📸 Geflitst",
+          "options": [
+            {
+              "id": "a",
+              "text": "De pastoor op zijn e-bike"
+            },
+            {
+              "id": "b",
+              "text": "De burgemeester"
+            },
+            {
+              "id": "c",
+              "text": "De rijinstructeur"
+            },
+            {
+              "id": "d",
+              "text": "Een eend"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ],
+          "explanation": "Nee, geen Citroën. Een wilde eend, misschien wel dezelfde: zelfde datum, zelfde snelheid. De gemeente noemt hem een beruchte recidivist.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-b5-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-v2-b5-reveal",
+          "type": "media_slide",
+          "prompt": "Köniz, Zwitserland: 52 waar je 30 mag",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-b5-r.jpg"
+          },
+          "explanation": "Kenteken onleesbaar. Geen uitstaande boetes, wel een strafblad.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-v2-r1-q9",
+          "type": "player_vote",
+          "prompt": "Wie stuurt het vaakst een spraakbericht van 4 minuten in plaats van gewoon één zin te typen?",
+          "category": "🔥 Groepsroast",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-voice-q.jpg"
+          },
+          "explanation": "Zet hem op 2× en je hebt nog steeds geen idee waar het over ging.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-v2-c5",
+          "type": "open_text",
+          "prompt": "Controleurs bekeken in 2014 de camerabeveiliging van het Louvre. Het wachtwoord was één woord. Welk?",
+          "category": "🔐 ICT-rampen",
+          "acceptedAnswers": [
+            "Louvre",
+            "LOUVRE",
+            "louvre",
+            "Het Louvre",
+            "Le Louvre",
+            "Louvres",
+            "Louver",
+            "Loevre"
+          ],
+          "explanation": "Gewoon “Louvre”. Een ander beveiligingsprogramma was van het bedrijf Thales. Dat wachtwoord was “Thales”.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-c5-q.jpg"
+          },
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-v2-rectum",
+          "type": "pin_image",
+          "prompt": "Pin zo precies mogelijk waar in Nederland het dorpje Rectum ligt!",
+          "category": "📍 Pin Nederland",
+          "explanation": "Rectum ligt bij Wierden in Overijssel. Zo’n 370 inwoners, en sinds deze eeuw ook een eigen wijngaard.",
+          "pinConfig": {
+            "targetX": 0.82,
+            "targetY": 0.455,
+            "radius": 0.06
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-map-nl.png"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-v2-rectum-reveal",
+          "type": "media_slide",
+          "prompt": "Groeten uit Rectum (Overijssel)",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-rectum-r.jpg"
+          },
+          "explanation": "Leuk voor op de koelkast van je schoonmoeder.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-v2-d7",
+          "type": "true_false",
+          "prompt": "Het NK Tegenwindfietsen van 2023 werd afgelast omdat er te weinig wind stond.",
+          "category": "🚲 Hollandse sport",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "false"
+          ],
+          "explanation": "Het waaide te hard. Een deelnemer vond het klinken als een slechte grap. Het NK gaat pas door vanaf windkracht 7, maar dit was weer té veel tegenwind.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-d7-q.jpg"
+          },
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-v2-r1-m1",
+          "type": "media_slide",
+          "prompt": "🍩 Oliebollen eten voor gevorderden",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100166994_37ce94e9/"
+          },
+          "explanation": "Rustig kauwen mensen, het is nog lang geen twaalf uur.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        },
+        {
+          "id": "nyq26-v2-b13",
+          "type": "ranking",
+          "prompt": "Voor alles bestaat een snelheidsrecord. Zet deze voertuigen van TRAAGST (boven) naar SNELST (onder).",
+          "category": "🏁 Topsnelheid",
+          "rankingItems": [
+            {
+              "id": "rank-1",
+              "text": "Kliko met motor"
+            },
+            {
+              "id": "rank-2",
+              "text": "Klomp op wielen"
+            },
+            {
+              "id": "rank-3",
+              "text": "Bankstel op wielen"
+            },
+            {
+              "id": "rank-4",
+              "text": "Grasmaaier"
+            }
+          ],
+          "correctOptionIds": [
+            "rank-1",
+            "rank-2",
+            "rank-3",
+            "rank-4"
+          ],
+          "explanation": "Kliko 88 km/u, klomp 113, bankstel 163, grasmaaier 230. De klomp was van Klaas Kan Alles. Het bankstel had een salontafel met een fruitschaal.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-b13-q.jpg"
+          },
+          "timeLimitSec": 45,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 1: De Eerste Knal & Warme Oliebollen"
+        }
+      ]
+    },
+    {
+      "id": "round-2",
+      "title": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)",
+      "subtitle": "Zingende wegen, foute teamfoto’s en onbeschoft personeel",
+      "questions": [
+        {
+          "id": "nyq26-v2-b2",
+          "type": "multiple_choice",
+          "prompt": "In 2018 speelde een weg in Friesland het Friese volkslied als je eroverheen reed. Wat gingen automobilisten doen?",
+          "category": "🎵 Friese wegen",
+          "options": [
+            {
+              "id": "a",
+              "text": "Stapvoets rijden uit respect"
+            },
+            {
+              "id": "b",
+              "text": "Uitstappen om mee te zingen"
+            },
+            {
+              "id": "c",
+              "text": "Achteruitrijden"
+            },
+            {
+              "id": "d",
+              "text": "Er trouwfoto’s maken"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ],
+          "explanation": "Ze wilden horen of het ook achterstevoren klonk. Volgens de buurt probeerden taxi’s het ’s nachts op dubbele snelheid. Binnen een week was het stil.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-b2-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-v2-b2-reveal",
+          "type": "media_slide",
+          "prompt": "De zingende weg van Jelsum",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "embedUrl": "https://www.youtube.com/watch?v=Cofo6EAMN6Y"
+          },
+          "explanation": "Handen aan het stuur. En niet achteruit.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-v2-a3",
+          "type": "open_text",
+          "prompt": "In Krakau hielden mensen hun ramen dicht: er zat een eng beest in de boom. Het bleek iets van de bakker. Wat?",
+          "category": "🌳 Dierenalarm",
+          "acceptedAnswers": [
+            "croissant",
+            "een croissant",
+            "croisant",
+            "croissantje",
+            "crossaint",
+            "croisssant",
+            "croissants",
+            "kroissant",
+            "kwasson"
+          ],
+          "explanation": "Hij zat er al twee dagen. De dierenbescherming rukte uit en trof een beest zonder kop en zonder poten, maar wel met laagjes.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-a3-q.jpg"
+          },
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-v2-a3-reveal",
+          "type": "media_slide",
+          "prompt": "Het beest van Krakau",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-a3-r.jpg"
+          },
+          "explanation": "Niet aaien.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-v2-r2-q3",
+          "type": "multiple_choice",
+          "prompt": "Waar komt volgens de overlevering de bijnaam “Hog” van Harley-Davidson vandaan?",
+          "category": "🏍️ Motoren & Historie",
+          "options": [
+            {
+              "id": "a",
+              "text": "Een weddenschap op een boerderij"
+            },
+            {
+              "id": "b",
+              "text": "Het zware bromgeluid"
+            },
+            {
+              "id": "c",
+              "text": "Een echt varkentje als teammascotte"
+            },
+            {
+              "id": "d",
+              "text": "De bolle vorm van de tank"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-hog-q.jpg"
+          },
+          "explanation": "Ray Weishaar won in 1920 een race met een biggetje als mascotte. Een vakblad meldde vooraf dat hij het met Thanksgiving wilde opeten.",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-v2-hog-reveal",
+          "type": "media_slide",
+          "prompt": "Ray Weishaar en zijn mascotte",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-hog-r.jpg"
+          },
+          "explanation": "Het biggetje krijgt een flesje. De coureur mocht er zelf een halen.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-v2-r2-m1",
+          "type": "media_slide",
+          "prompt": "🏍️ Hillclimben met je Harley — puik plan!",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100168433_3c4e68e0/"
+          },
+          "explanation": "Even de vering testen op het hoogste niveau.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-v2-c2",
+          "type": "true_false",
+          "prompt": "Een Roemeen stond springlevend in de rechtszaal om te bewijzen dat hij niet dood was. De rechter gaf hem gelijk.",
+          "category": "⚖️ Rechtszaken",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "false"
+          ],
+          "explanation": "Zijn bezwaar kwam te laat, dus hij bleef dood. Pas maanden later mocht hij weer leven, van de rechtbank die hem zelf had doodverklaard.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-c2-q.jpg"
+          },
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-v2-r2-q4",
+          "type": "slider",
+          "prompt": "Hoeveel MAANDEN duurde de bouw van de Eiffeltoren?",
+          "category": "🏗️ Bouw & Records",
+          "sliderConfig": {
+            "min": 12,
+            "max": 96,
+            "step": 1,
+            "correctValue": 26,
+            "tolerance": 4,
+            "unit": " maanden"
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-r2-sagrada-decoy.jpg"
+          },
+          "explanation": "2 jaar, 2 maanden en 5 dagen. De liften waren nog niet klaar, dus bijna 30.000 bezoekers liepen eerst 1.710 treden omhoog.",
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-v2-d10",
+          "type": "multiple_choice",
+          "prompt": "Manchester United staat in 2001 met twaalf man op de teamfoto. Wie is de twaalfde?",
+          "category": "📸 Teamfoto",
+          "options": [
+            {
+              "id": "a",
+              "text": "De buschauffeur"
+            },
+            {
+              "id": "b",
+              "text": "Een werkloze fan"
+            },
+            {
+              "id": "c",
+              "text": "Een spits die net getekend had"
+            },
+            {
+              "id": "d",
+              "text": "Een reserve van Bayern München"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "explanation": "Karl Power trok gewoon het tenue aan en liep het veld op. Gary Neville had hem door en kreeg te horen: “Kop dicht Gary, ik doe dit voor Cantona.”",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-d10-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-v2-r2-q8",
+          "type": "player_vote",
+          "prompt": "Wie zegt bij een klus meteen \"ik doe het wel zonder handleiding\" en houdt uiteindelijk 6 schroeven over?",
+          "category": "🔧 Groepsroast",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-screws-q.jpg"
+          },
+          "explanation": "Ga vanavond nergens op zitten wat deze persoon in elkaar heeft gezet.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-v2-e3",
+          "type": "multiple_choice",
+          "prompt": "Een ober in Vancouver werd ontslagen omdat hij te onbeschoft was. Hoe verdedigde hij zich officieel?",
+          "category": "🍽️ Horeca",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hij was gewoon Frans"
+            },
+            {
+              "id": "b",
+              "text": "Aardig doen stond niet in zijn contract"
+            },
+            {
+              "id": "c",
+              "text": "De gasten vroegen erom"
+            },
+            {
+              "id": "d",
+              "text": "Zijn cursus klantgerichtheid was vol"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ],
+          "explanation": "Hij klaagde over discriminatie: Fransen zijn nu eenmaal ‘directer’. Vooral zijn collega’s hadden er last van. Het tribunaal vond het een zitting waard.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-e3-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-v2-e17",
+          "type": "player_vote",
+          "prompt": "Wie zegt op het terras ‘voor mij niks hoor’ en eet daarna jouw halve bittergarnituur op?",
+          "category": "🍟 Groepsvraag",
+          "explanation": "‘Niks’ is in dit geval zes stuks, plus de mosterd.",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-e17-q.jpg"
+          },
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-v2-r2-m2",
+          "type": "media_slide",
+          "prompt": "☕ Wielrenners in de horeca: deze strijder zegt wat iedereen denkt",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100132662_4f8c062a/"
+          },
+          "explanation": "Grote kans dat de horeca-ervaring aan tafel hier hard om moet knikken (8.100+ kudos op Dumpert!).",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-v2-a13",
+          "type": "multiple_choice",
+          "prompt": "18e eeuw: je vist een bewusteloze man uit de gracht. Wat deed je met het apparaat op de foto?",
+          "category": "🚑 Oude eerste hulp",
+          "options": [
+            {
+              "id": "a",
+              "text": "Warme lucht onder zijn kleren blazen"
+            },
+            {
+              "id": "b",
+              "text": "Brandewijn in zijn keel gieten"
+            },
+            {
+              "id": "c",
+              "text": "Het water uit zijn longen pompen"
+            },
+            {
+              "id": "d",
+              "text": "Tabaksrook in zijn kont blazen"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ],
+          "explanation": "Dat is zo’n honderd jaar gedaan. Het Reddingmuseum in Den Helder heeft het ding nog. Er bestond dus gelukkig een apparaat voor.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-a13-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-v2-a13-reveal",
+          "type": "media_slide",
+          "prompt": "Hoe het in de praktijk ging",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-a13-r.jpg"
+          },
+          "explanation": "Niet elke patiënt wachtte de behandeling af.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-v2-r2-q5",
+          "type": "true_false",
+          "prompt": "Een paard heeft een blinde vlek recht vóór zijn neus en kan een wortel pal voor zijn lippen niet zien.",
+          "category": "🐴 Paardenweetje",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r2-horse-nose.jpg"
+          },
+          "explanation": "Recht voor zijn neus en pal achter zijn staart ziet een paard niets. Bij één van die twee kanten merk je dat meteen.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-v2-d4",
+          "type": "multiple_choice",
+          "prompt": "Darter Wesley Harms verloor in 2018 met 10-2 van Gary Anderson. Waarover klaagde hij na afloop op tv?",
+          "category": "🎯 Darts",
+          "options": [
+            {
+              "id": "a",
+              "text": "Anderson telde hardop fout mee"
+            },
+            {
+              "id": "b",
+              "text": "Anderson zong tussen de worpen door"
+            },
+            {
+              "id": "c",
+              "text": "Anderson had scheten gelaten"
+            },
+            {
+              "id": "d",
+              "text": "Anderson had een walm aftershave op"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ],
+          "explanation": "Harms: “Het duurt twee avonden voor ik die lucht uit mijn neus heb.” Anderson ontkende voor 1010 procent. De zaak is nooit opgelost.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-d4-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        },
+        {
+          "id": "nyq26-v2-d4-reveal",
+          "type": "media_slide",
+          "prompt": "Gary Anderson geeft een verklaring af",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "embedUrl": "https://www.youtube.com/watch?v=U5MUYMb1Ef4"
+          },
+          "explanation": "Eén van deze twee darters liegt.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 2: Volle Kracht Vooruit (en Verkeerde Afslagen)"
+        }
+      ]
+    },
+    {
+      "id": "round-3",
+      "title": "Ronde 3: Halverwege — Feiten & Fratsen",
+      "subtitle": "De inzet voor plek laatst, vastgelopen caravans en een hamster met een vrachtwagen",
+      "questions": [
+        {
+          "id": "nyq26-v2-r3-q1",
+          "type": "word_cloud",
+          "prompt": "Halverwege! Welke hilarische (onschuldige) taak of tegenprestatie moet de nummer LAATST morgen doen?",
+          "category": "🧹 Halftime-inzet",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-punish-q.jpg"
+          },
+          "explanation": "250 punten voor iedereen. Behalve de nummer laatst heeft iedereen hier nu zin in.",
+          "timeLimitSec": 35,
+          "basePoints": 250,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-b4",
+          "type": "multiple_choice",
+          "prompt": "Juli 2026: caravan na caravan loopt vast op de gloednieuwe brug bij Molenhoek. Waarom was die brug zo smal?",
+          "category": "🚐 Vakantieleed",
+          "options": [
+            {
+              "id": "a",
+              "text": "Dat was precies de bedoeling"
+            },
+            {
+              "id": "b",
+              "text": "De tekening was in inches"
+            },
+            {
+              "id": "c",
+              "text": "De leuningen waren voor een andere brug"
+            },
+            {
+              "id": "d",
+              "text": "Het geld was halverwege op"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ],
+          "explanation": "Stalen buizen moesten vrachtwagens weren. Ze vingen caravans. De doorgang is twee meter breed en heet online inmiddels het velgenkerkhof.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-b4-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-r3-m2",
+          "type": "media_slide",
+          "prompt": "🚐 Einde vakantie, maar de caravan wil nog niet naar huis",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100163908_cc1515b4/"
+          },
+          "explanation": "Hopelijk rijdt niemand op de camping ooit op deze manier het terrein af.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-d1",
+          "type": "open_text",
+          "prompt": "1998: de mascotte van Wolverhampton, een wolf, gaat in de rust op de vuist met drie andere mascottes. Welke dieren?",
+          "category": "🐺 Mascottes",
+          "acceptedAnswers": [
+            "biggetjes",
+            "drie biggetjes",
+            "de drie biggetjes",
+            "3 biggetjes",
+            "biggen",
+            "drie biggen",
+            "varkens",
+            "drie varkens",
+            "varkentjes",
+            "drie varkentjes",
+            "de drie varkentjes",
+            "varken",
+            "big"
+          ],
+          "explanation": "De varkens reclameerden voor dubbel glas. De club liet weten er “volledig van overtuigd” te zijn dat de wolf niet begonnen was.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-d1-q.jpg"
+          },
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-d1-reveal",
+          "type": "media_slide",
+          "prompt": "Wolf tegen de drie biggetjes, 1998",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "embedUrl": "https://www.youtube.com/watch?v=wn8MmcLEXH8"
+          },
+          "explanation": "Hij blies niet eens eerst.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-b11",
+          "type": "slider",
+          "prompt": "De Britse filmkeuring moet elke film uitkijken. Uit protest stuurde iemand een film van drogende verf. Hoeveel uur duurde die?",
+          "category": "🎨 Schilderwerk",
+          "sliderConfig": {
+            "min": 1,
+            "max": 24,
+            "step": 1,
+            "correctValue": 10,
+            "tolerance": 2,
+            "unit": " uur"
+          },
+          "explanation": "607 minuten witte muur. De keurders zaten het uit en oordeelden: geschikt voor alle leeftijden.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-b11-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-a4",
+          "type": "multiple_choice",
+          "prompt": "Een Franse dorpsschool had in 2019 te weinig leerlingen en dreigde een klas kwijt te raken. Wat deden de ouders?",
+          "category": "🏫 Schoolzaken",
+          "options": [
+            {
+              "id": "a",
+              "text": "Ze schreven zichzelf in"
+            },
+            {
+              "id": "b",
+              "text": "Ze schreven een kudde schapen in"
+            },
+            {
+              "id": "c",
+              "text": "Ze zetten paspoppen in de bankjes"
+            },
+            {
+              "id": "d",
+              "text": "Ze leenden kinderen uit het buurdorp"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "explanation": "Vijftien stuks, compleet met geboortebewijs. Er is geen woord Frans uitgekomen.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-a4-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-a4-reveal",
+          "type": "media_slide",
+          "prompt": "Schoolfoto groep 4",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-a4-r.jpg"
+          },
+          "explanation": "Iedereen aanwezig. Eén bleef herkauwen.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-d2",
+          "type": "multiple_choice",
+          "prompt": "Er is een officieel NK Stokpaardrijden, met een reglement. Waarvoor krijg je strafpunten?",
+          "category": "🐴 Regels zijn regels",
+          "options": [
+            {
+              "id": "a",
+              "text": "Je stokpaard mist een oor"
+            },
+            {
+              "id": "b",
+              "text": "Je vergeet te hinniken"
+            },
+            {
+              "id": "c",
+              "text": "Je draagt een spijkerbroek"
+            },
+            {
+              "id": "d",
+              "text": "Je stokpaard weigert"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ],
+          "explanation": "Twee strafpunten, bij de tweede weigering vier. Of het aan jou ligt of aan het paard, laat het reglement van 2026 in het midden.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-d2-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-d2-reveal",
+          "type": "media_slide",
+          "prompt": "Topsport: hobbyhorsing",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-d2-r.jpg"
+          },
+          "explanation": "Het paard oogt ontspannen.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-r3-m1",
+          "type": "media_slide",
+          "prompt": "🐴 \"Wat is jouw rol in de band?\" — PAARD",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100169027_5b187df5/"
+          },
+          "explanation": "Paardenliefhebbers én muzikanten in één klap van 18 seconden bediend.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-r3-q8",
+          "type": "player_ranking",
+          "prompt": "Top 3: Wie overleven een week op een primitieve camping zonder stroom of wifi het ALLERBEST?",
+          "category": "⛺ Groepsroast Top 3",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-r3-camping-tent.jpg"
+          },
+          "explanation": "Handig om te weten naast wie je straks wilt staan als de stroom uitvalt.",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-b17",
+          "type": "player_vote",
+          "prompt": "Wie rijdt al drie weken met een brandend motorlampje en zegt: “Dat is gewoon de sensor”?",
+          "category": "🔧 Stem maar",
+          "explanation": "Dat was in maart ook al gewoon de sensor.",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-b17-q.jpg"
+          },
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-b8",
+          "type": "true_false",
+          "prompt": "Volvo liet ooit een hamster een echte vrachtwagen van 15 ton besturen.",
+          "category": "🚛 Vrachtwagens",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "true"
+          ],
+          "explanation": "Charlie, 175 gram, liep in een loopwiel op het stuur, achter een wortel aan. Een stuntman deed gas en rem. Charlie had dus geen rijbewijs nodig.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-b8-q.jpg"
+          },
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-b8-reveal",
+          "type": "media_slide",
+          "prompt": "Charlie, 175 gram, 15 ton",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "embedUrl": "https://www.youtube.com/watch?v=7N87uxyDQT0"
+          },
+          "explanation": "Werkt voor een wortel per dag. Transportplanners zijn geïnteresseerd.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-hell",
+          "type": "pin_image",
+          "prompt": "Pin zo precies mogelijk waar het Noorse dorp Hell ligt!",
+          "category": "📍 Pin Europa",
+          "explanation": "Hell ligt vlak bij Trondheim en heeft een eigen station. ’s Winters vriest het er gewoon. Al die dingen die je ooit beloofd hebt, moeten nu dus.",
+          "pinConfig": {
+            "targetX": 0.372,
+            "targetY": 0.255,
+            "radius": 0.06
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-map-europe.png"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-hell-reveal",
+          "type": "media_slide",
+          "prompt": "Station Hell, Noorwegen",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-hell-r.jpg"
+          },
+          "explanation": "“Gods-expedition” is ouderwets Noors voor goederenvervoer. Toch even slikken.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-c16",
+          "type": "multi_select",
+          "prompt": "Welke DRIE dingen lieten Amerikanen achter in een Uber, volgens de lijst van 2026?",
+          "category": "🚕 Vergeten spullen",
+          "options": [
+            {
+              "id": "a",
+              "text": "Een pakje levende vlinders"
+            },
+            {
+              "id": "b",
+              "text": "Een enkelband"
+            },
+            {
+              "id": "c",
+              "text": "Een vaatwasser"
+            },
+            {
+              "id": "d",
+              "text": "Een grafsteen"
+            }
+          ],
+          "correctOptionIds": [
+            "a",
+            "b",
+            "c"
+          ],
+          "explanation": "De grafsteen lag in 2020 in een Nederlandse Uber, in een kartonnen doos. De eigenaar van de enkelband heeft vermoedelijk geen haast.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-c16-q.jpg"
+          },
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-c11",
+          "type": "multiple_choice",
+          "prompt": "Een bankovervaller in Chaam moest zijn buit terugbetalen. Welke kosten mocht hij van de rechter aftrekken?",
+          "category": "🏦 Rechtszaken",
+          "options": [
+            {
+              "id": "a",
+              "text": "De huur van de vluchtauto"
+            },
+            {
+              "id": "b",
+              "text": "Zijn parkeerkaartje"
+            },
+            {
+              "id": "c",
+              "text": "Zijn bivakmuts"
+            },
+            {
+              "id": "d",
+              "text": "Zijn pistool"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ],
+          "explanation": "€ 2.000 voor het pistool ging van zijn buit van € 6.600 af. “Klinkt een beetje raar, maar zo is de wet”, zei justitie. Vier jaar cel was niet aftrekbaar.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-c11-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-d11",
+          "type": "multiple_choice",
+          "prompt": "Een filmkomedie over een oliedomme toekomst zocht in 2004 de stomste schoenen die er waren. Welke werden het?",
+          "category": "👟 Mode",
+          "options": [
+            {
+              "id": "a",
+              "text": "Uggs"
+            },
+            {
+              "id": "b",
+              "text": "Crocs"
+            },
+            {
+              "id": "c",
+              "text": "Moonboots"
+            },
+            {
+              "id": "d",
+              "text": "Schoenen met losse tenen"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "explanation": "Regisseur: en als die dingen nou populair worden? Kostuumafdeling: dat gaat nooit gebeuren. Bij de première zat Crocs al op de beurs.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-d11-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        },
+        {
+          "id": "nyq26-v2-d11-reveal",
+          "type": "media_slide",
+          "prompt": "Kijk nu even onder de tafel",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-d11-r.jpg"
+          },
+          "explanation": "Wie Crocs draagt, mag blijven zitten. Uit medelijden.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 3: Halverwege — Feiten & Fratsen"
+        }
+      ]
+    },
+    {
+      "id": "round-4",
+      "title": "Ronde 4: Op de Helling — Records & Achterklap",
+      "subtitle": "Zwaar hijswerk, spookambtenaren en apparaten die de politie bellen",
+      "questions": [
+        {
+          "id": "nyq26-v2-r4-q2",
+          "type": "true_false",
+          "prompt": "Nederland werd in mei 2026 zeventiende op het Eurovisie Songfestival in Wenen.",
+          "category": "🎤 Eurovisie 2026",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "false"
+          ],
+          "media": {
+            "imageUrl": "/uploads/nyq26-r4-concert-stage-decoy.jpg"
+          },
+          "explanation": "Nederland deed helemaal niet mee. Bulgarije won, met een nummer dat ‘Bangaranga’ heet. Zeventiende worden was dus best knap geweest.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-c1",
+          "type": "multiple_choice",
+          "prompt": "Een Spaanse ambtenaar kwam minstens zes jaar niet op zijn werk. Hoe kwamen ze daar eindelijk achter?",
+          "category": "🪑 Kantoorleven",
+          "options": [
+            {
+              "id": "a",
+              "text": "Hij zou een onderscheiding krijgen"
+            },
+            {
+              "id": "b",
+              "text": "Zijn kalender hing nog op 2004"
+            },
+            {
+              "id": "c",
+              "text": "Hij vroeg om loonsverhoging"
+            },
+            {
+              "id": "d",
+              "text": "Zijn toegangspas was verlopen"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ],
+          "explanation": "Een plaquette voor 20 jaar trouwe dienst. De directeur met het kantoor tegenover hem had hem al jaren niet gezien. Boete: € 27.000.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-c1-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-c3",
+          "type": "multiple_choice",
+          "prompt": "Op video sloopt een beer het interieur van een Rolls-Royce. Waarom rook dat voor de verzekering naar fraude?",
+          "category": "🐻 Verzekeringsclaims",
+          "options": [
+            {
+              "id": "a",
+              "text": "De beer droeg een halsband"
+            },
+            {
+              "id": "b",
+              "text": "De beer deed het portier netjes dicht"
+            },
+            {
+              "id": "c",
+              "text": "De beer was een mens in een berenpak"
+            },
+            {
+              "id": "d",
+              "text": "De beer liep zo naar zijn trainer"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ],
+          "explanation": "“Duidelijk een mens in een berenpak”, was de conclusie. De claims waren samen bijna $ 142.000. Het berenpak lag nog gewoon thuis bij de verdachten.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-c3-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-c3-reveal",
+          "type": "media_slide",
+          "prompt": "Bewijsstuk A: de beer",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "embedUrl": "https://www.youtube.com/watch?v=NhLW3--eAG8"
+          },
+          "explanation": "Eén berenpak, lichte gebruikssporen.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-b7",
+          "type": "multiple_choice",
+          "prompt": "In Frankrijk houden ze een 24-uursrace voor grasmaaiers. Wat kregen de winnaars een keer mee naar huis?",
+          "category": "🌱 Grasmaaiersport",
+          "options": [
+            {
+              "id": "a",
+              "text": "Een levende kalkoen"
+            },
+            {
+              "id": "b",
+              "text": "Een jaar gratis kunstmest"
+            },
+            {
+              "id": "c",
+              "text": "Een vergulde heggenschaar"
+            },
+            {
+              "id": "d",
+              "text": "Hun gewicht in graszaad"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ],
+          "explanation": "Hij heette Bernard. Een ander jaar was het een levende eend, in 2024 een parelhoen. Bij de Engelse race is er nul prijzengeld, maar hoef je ook niets te voeren.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-b7-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-b7-reveal",
+          "type": "media_slide",
+          "prompt": "Eerste prijs: Bernard",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-b7-r.jpg"
+          },
+          "explanation": "Vond er zelf minder aan.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-r1-m2",
+          "type": "media_slide",
+          "prompt": "🌿 \"Maar het gras moet gemaaid worden!\"",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100169346_4027956a/"
+          },
+          "explanation": "Elke grasmaaier-kenner in de kamer krijgt hier spontaan hartkloppingen van.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-r4-q7",
+          "type": "player_vote",
+          "prompt": "Wie start tijdens een borrel het meest vol passie een discussie over iets waar diegene 0% verstand van heeft?",
+          "category": "🗣️ Groepsroast",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-argue-q.jpg"
+          },
+          "explanation": "Zelfvertrouwen is het halve werk. De andere helft was feitenkennis geweest.",
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-d3",
+          "type": "slider",
+          "prompt": "Mei 2026: amateurclub WVF moet 67 km rijden om een duel af te maken. Hoeveel SECONDEN moesten er nog gespeeld worden?",
+          "category": "⚽ Voetbal 2026",
+          "sliderConfig": {
+            "min": 5,
+            "max": 300,
+            "step": 1,
+            "correctValue": 42,
+            "tolerance": 20,
+            "unit": " seconden"
+          },
+          "explanation": "De scheids was een rode kaart vergeten. Tegenstander ATC mocht beginnen met een vrije trap, die compleet mislukte. Daarna kon WVF weer naar huis.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-d3-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-e2",
+          "type": "open_text",
+          "prompt": "Weurt, 2026: zeven politieauto’s rukken uit voor een inbreker. Hij heeft knipperende lampjes. Wat was het?",
+          "category": "🚨 Nieuws 2026",
+          "acceptedAnswers": [
+            "robotstofzuiger",
+            "robot stofzuiger",
+            "stofzuigrobot",
+            "stofzuiger robot",
+            "stofzuiger",
+            "een robotstofzuiger",
+            "een stofzuiger",
+            "robotzuiger",
+            "roomba",
+            "zuigrobot",
+            "dweilrobot"
+          ],
+          "explanation": "Hij deed gewoon zijn vaste ronde. Agenten doorzochten daarna nog het hele huis. Dat was wel gestofzuigd.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-e2-q.jpg"
+          },
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-e2-reveal",
+          "type": "media_slide",
+          "prompt": "De verdachte",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-e2-r.jpg"
+          },
+          "explanation": "Werkte volledig mee en is inmiddels weer opgeladen.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-b1",
+          "type": "multiple_choice",
+          "prompt": "IJsselstein, 2014: de kraan voor een huwelijksaanzoek valt op het huis van de buren. Er komt een tweede kraan. En toen?",
+          "category": "🏗️ Bouwblunder",
+          "options": [
+            {
+              "id": "a",
+              "text": "Die bracht alsnog de ring naar boven"
+            },
+            {
+              "id": "b",
+              "text": "Die kreeg een parkeerbon"
+            },
+            {
+              "id": "c",
+              "text": "Die maakte het gat nog groter"
+            },
+            {
+              "id": "d",
+              "text": "Die zakte weg in de voortuin"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ],
+          "explanation": "Bij het bergen viel de kraan nóg een keer op het huis. Niemand gewond. Zij zei ja. De buren is niets gevraagd.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-b1-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-b1-reveal",
+          "type": "media_slide",
+          "prompt": "Zo ongeveer dus (dit is een andere kraan)",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-b1-r.jpg"
+          },
+          "explanation": "Een ring in een doosje was ook goed geweest.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-r4-m2",
+          "type": "media_slide",
+          "prompt": "🔨 Klussen op z’n aller-professioneelst",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100157480_68fd8950/"
+          },
+          "explanation": "De echte vakmensen en bouwers aan tafel mogen nu heel even wegkijken.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-b6",
+          "type": "multiple_choice",
+          "prompt": "Ford wil weten of een autostoel tien jaar meegaat. Wie of wat gaat er 7.500 keer op zitten?",
+          "category": "🚗 Autofabriek",
+          "options": [
+            {
+              "id": "a",
+              "text": "Een ploeg oud-taxichauffeurs"
+            },
+            {
+              "id": "b",
+              "text": "Een zwetende robotkont"
+            },
+            {
+              "id": "c",
+              "text": "Een opgestopte joggingbroek"
+            },
+            {
+              "id": "d",
+              "text": "Een stagiair met een teller"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "explanation": "Hij heet Robutt. 36 graden, bijna een halve liter nepzweet, drie dagen lang op en neer. Hij klaagt nooit over zijn rug.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-b6-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-b6-reveal",
+          "type": "media_slide",
+          "prompt": "Robutt aan het werk",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "embedUrl": "https://www.youtube.com/watch?v=1imWlr_PiPA"
+          },
+          "explanation": "Collega van de maand, tien jaar op rij.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-d12",
+          "type": "ranking",
+          "prompt": "Allemaal echt bedacht door dure modemerken. Zet van GOEDKOOPST (boven) naar DUURST (onder).",
+          "category": "👜 Dure rommel",
+          "rankingItems": [
+            {
+              "id": "rank-1",
+              "text": "Paperclip van Prada"
+            },
+            {
+              "id": "rank-2",
+              "text": "Vuilniszak van Balenciaga"
+            },
+            {
+              "id": "rank-3",
+              "text": "Rol plakband van Balenciaga"
+            },
+            {
+              "id": "rank-4",
+              "text": "Tasje zo klein als een zoutkorrel"
+            }
+          ],
+          "correctOptionIds": [
+            "rank-1",
+            "rank-2",
+            "rank-3",
+            "rank-4"
+          ],
+          "explanation": "185, 1790, zo'n 3300 en 63.750 dollar. Bij het tasje zat een microscoop, anders weet je niet of je het bij je hebt.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-d12-q.jpg"
+          },
+          "timeLimitSec": 45,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-c8",
+          "type": "multiple_choice",
+          "prompt": "In een dorp in Wales viel anderhalf jaar lang elke ochtend om 7 uur het internet uit. Wat was de oorzaak?",
+          "category": "📡 ICT-rampen",
+          "options": [
+            {
+              "id": "a",
+              "text": "De melkrobot van één boer"
+            },
+            {
+              "id": "b",
+              "text": "Een schaap dat zich schuurde aan de kabelkast"
+            },
+            {
+              "id": "c",
+              "text": "De broodrooster van de pub"
+            },
+            {
+              "id": "d",
+              "text": "De oude tv van één bewoner"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ],
+          "explanation": "Die ging om 7 uur aan en stoorde het hele dorp. Er waren al nieuwe kabels gelegd. De eigenaar schaamde zich dood en zette hem nooit meer aan.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-c8-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-c8-reveal",
+          "type": "media_slide",
+          "prompt": "De dader",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-c8-r.jpg"
+          },
+          "explanation": "Heb je hem al uit en weer aan gezet?",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        },
+        {
+          "id": "nyq26-v2-blur",
+          "type": "multiple_choice",
+          "prompt": "Wat wordt hier langzaam scherp?",
+          "category": "🔍 Blur Reveal",
+          "explanation": "Een komondor, een Hongaarse herdershond. Na een wasbeurt is hij soms twee dagen nat. Net als een dweil.",
+          "options": [
+            {
+              "id": "a",
+              "text": "Een herdershond"
+            },
+            {
+              "id": "b",
+              "text": "Een dweil die aan vervanging toe is"
+            },
+            {
+              "id": "c",
+              "text": "Een alpaca die net wakker is"
+            },
+            {
+              "id": "d",
+              "text": "Een pruik uit 1750"
+            }
+          ],
+          "correctOptionIds": [
+            "a"
+          ],
+          "media": {
+            "blurReveal": true,
+            "imageUrl": "/uploads/nyq26-v2-blur-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 4: Op de Helling — Records & Achterklap"
+        }
+      ]
+    },
+    {
+      "id": "round-5",
+      "title": "Ronde 5: Aftellen naar 2027 — De Finale",
+      "subtitle": "Verliefde slakken, weduwes met baardgroei en de laatste punten van 2026",
+      "questions": [
+        {
+          "id": "nyq26-v2-e11",
+          "type": "true_false",
+          "prompt": "De nieuwjaarsduik is ooit bedacht door Unox, om in januari meer rookworst te verkopen.",
+          "category": "🌊 Nieuwjaar",
+          "options": [
+            {
+              "id": "true",
+              "text": "Waar"
+            },
+            {
+              "id": "false",
+              "text": "Niet waar"
+            }
+          ],
+          "correctOptionIds": [
+            "false"
+          ],
+          "explanation": "Een zwemleraar begon ermee in 1960. Hij probeerde het eerst met kerst uit, of niemand er een hartaanval van kreeg. Unox kwam pas tientallen jaren later.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-e11-q.jpg"
+          },
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-e14",
+          "type": "open_text",
+          "prompt": "De Hoge Raad moest in 2012 beslissen over één scheldwoord tegen een agent. Er zit een insect in. Welk woord?",
+          "category": "👮 Rechtspraak",
+          "acceptedAnswers": [
+            "mierenneuker",
+            "mierenneukers",
+            "mierenneuken",
+            "mieren neuker",
+            "mierenneuke",
+            "miereneuker",
+            "mierennneuker",
+            "een mierenneuker"
+          ],
+          "explanation": "Oordeel van de hoogste rechters: op zichzelf geen belediging. De man was boos omdat de agent zijn blikje bier had weggegooid.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-e14-q.jpg"
+          },
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-e4",
+          "type": "slider",
+          "prompt": "Een man in Wenen liet in 2020 expres een enorme scheet naast een paar agenten. Hoeveel euro was de eerste boete?",
+          "category": "💨 Rechtspraak",
+          "sliderConfig": {
+            "min": 0,
+            "max": 1000,
+            "step": 50,
+            "correctValue": 500,
+            "tolerance": 100,
+            "unit": " euro"
+          },
+          "explanation": "Volgens de rechter is een scheet geen meningsuiting, want er zit geen boodschap in. De boete ging wel omlaag naar 100 euro.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-e4-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-a15",
+          "type": "multiple_choice",
+          "prompt": "Parijs, 1850: een uitvinder toont zijn draadloze telegraaf. Waar werkte die volgens hem op?",
+          "category": "📡 Uitvindingen",
+          "options": [
+            {
+              "id": "a",
+              "text": "Een tweeling onder hypnose"
+            },
+            {
+              "id": "b",
+              "text": "Kikkers die elkaar antwoorden"
+            },
+            {
+              "id": "c",
+              "text": "Verliefde slakken"
+            },
+            {
+              "id": "d",
+              "text": "Duiven met heimwee"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ],
+          "explanation": "Slakken die hadden gepaard, zouden elkaar voor altijd aanvoelen, op elke afstand. Toen iemand een echte test eiste, was de uitvinder verdwenen.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-a15-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-a15-reveal",
+          "type": "media_slide",
+          "prompt": "Bericht verzonden",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-a15-r.jpg"
+          },
+          "explanation": "Bezorging: dinsdag.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-boring",
+          "type": "pin_image",
+          "prompt": "Pin waar in de VS het plaatsje Boring ligt!",
+          "category": "📍 Pin de VS",
+          "explanation": "Boring ligt in Oregon. Het heeft een vriendschapsband met het Schotse dorp Dull. Later mocht ook het Australische Bland meedoen.",
+          "pinConfig": {
+            "targetX": 0.081,
+            "targetY": 0.147,
+            "radius": 0.07
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-map-usa.png"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-boring-reveal",
+          "type": "media_slide",
+          "prompt": "Dull, Schotland. Goed bevriend met Boring",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-boring-r.jpg"
+          },
+          "explanation": "Elk jaar op 9 augustus viert Boring de officiële Boring & Dull Day. Mis het niet.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-d13",
+          "type": "open_text",
+          "prompt": "Feyenoord-keeper Eddy Treijtel raakte in 1970 bij Sparta met een doeltrap een dier in de lucht. Welk dier?",
+          "category": "🏰 Rotterdamse derby",
+          "acceptedAnswers": [
+            "meeuw",
+            "een meeuw",
+            "de meeuw",
+            "zeemeeuw",
+            "een zeemeeuw",
+            "meeuwen"
+          ],
+          "explanation": "Feyenoord heeft de meeuw opgezet in het museum staan. Sparta ook. Er was er maar één, en beide clubs zeggen al jaren dat zij de echte hebben.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-d13-q.jpg"
+          },
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-d13-reveal",
+          "type": "media_slide",
+          "prompt": "Familie van het slachtoffer",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-d13-r.jpg"
+          },
+          "explanation": "Eist nog steeds een strafschop.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-d16",
+          "type": "multiple_choice",
+          "prompt": "In 2023 won een Canadese een Engelse wedstrijd terwijl ze bewusteloos was. Wat was het voor wedstrijd?",
+          "category": "🧀 Rare kampioenen",
+          "options": [
+            {
+              "id": "a",
+              "text": "Tegen elkaars schenen schoppen"
+            },
+            {
+              "id": "b",
+              "text": "Teenworstelen"
+            },
+            {
+              "id": "c",
+              "text": "Snorkelen door een moeras"
+            },
+            {
+              "id": "d",
+              "text": "Een heuvel af achter een kaas aan"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ],
+          "explanation": "Ze rolde zo over de finish en hoorde in de ehbo-tent dat ze had gewonnen. In 2026 won Niels Wennemars er een race. Die was wel bij kennis.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-d16-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-d16-reveal",
+          "type": "media_slide",
+          "prompt": "Winnen zonder erbij te zijn",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "embedUrl": "https://www.youtube.com/watch?v=8RzPlGX4myA"
+          },
+          "explanation": "Deze mensen doen dit voor één kaas.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-d6",
+          "type": "multiple_choice",
+          "prompt": "Peru, WK 2026: agenten vallen verkleed binnen bij een voetbalgek die drugs zou verkopen. Als wat?",
+          "category": "👮 WK 2026",
+          "options": [
+            {
+              "id": "a",
+              "text": "Als scheidsrechter en grensrechters"
+            },
+            {
+              "id": "b",
+              "text": "Als WK-mascottes"
+            },
+            {
+              "id": "c",
+              "text": "Als Messi en Ronaldo"
+            },
+            {
+              "id": "d",
+              "text": "Als pizzabezorgers"
+            }
+          ],
+          "correctOptionIds": [
+            "b"
+          ],
+          "explanation": "Een adelaar en een eland ramden met een moker de deur open. Dezelfde politie deed eerder al arrestaties als de Grinch en als capibara.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-d6-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-d6-reveal",
+          "type": "media_slide",
+          "prompt": "Politie Peru, afdeling mascottes",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "embedUrl": "https://www.youtube.com/watch?v=TZQkWyK1ECo"
+          },
+          "explanation": "U heeft het recht om te zwijgen. En om op de foto te gaan.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-r5-m1",
+          "type": "media_slide",
+          "prompt": "💃 Hula oefenen met pa — puur natuurtalent",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100169082_e77cdd8d/"
+          },
+          "explanation": "Geen enkele professionele choreografie is tegen deze soepele heupen opgewassen.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-e15",
+          "type": "multiple_choice",
+          "prompt": "In Ecuador houden mannen op 31 december in jurk en pruik auto’s aan om geld te vragen. Wat stellen ze voor?",
+          "category": "👗 Oudjaar elders",
+          "options": [
+            {
+              "id": "a",
+              "text": "De schoonmoeder die niet was uitgenodigd"
+            },
+            {
+              "id": "b",
+              "text": "De buurvrouw die klaagt over vuurwerk"
+            },
+            {
+              "id": "c",
+              "text": "De weduwe van het oude jaar"
+            },
+            {
+              "id": "d",
+              "text": "De bruid van het nieuwe jaar"
+            }
+          ],
+          "correctOptionIds": [
+            "c"
+          ],
+          "explanation": "Hun man, het oude jaar, wordt om middernacht als pop verbrand. De weduwe collecteert vast voor de uitvaart.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-e15-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-e15-reveal",
+          "type": "media_slide",
+          "prompt": "De echtgenoot, kort na middernacht",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-e15-r.jpg"
+          },
+          "explanation": "Gecondoleerd met 2026.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-e16",
+          "type": "multiple_choice",
+          "prompt": "Dorpsclub De Oliebol uit Vledder jat rond oudjaar graag iets groots. Wat namen ze in 2024 mee uit Harderwijk?",
+          "category": "🎆 Oudejaarsstunt",
+          "options": [
+            {
+              "id": "a",
+              "text": "De kerstboom van de burgemeester"
+            },
+            {
+              "id": "b",
+              "text": "Een complete viskraam"
+            },
+            {
+              "id": "c",
+              "text": "De slagbomen van het Dolfinarium"
+            },
+            {
+              "id": "d",
+              "text": "Een gorilla en een olifant"
+            }
+          ],
+          "correctOptionIds": [
+            "d"
+          ],
+          "explanation": "Stalen beelden van ruim duizend kilo per stuk. De leeuw wilden ze ook, maar die moesten ze afzetten bij het politiebureau.",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-e16-q.jpg"
+          },
+          "timeLimitSec": 30,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-e16-reveal",
+          "type": "media_slide",
+          "prompt": "Vermist in Harderwijk",
+          "category": "📸 Bewijsmateriaal",
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-e16-r.jpg"
+          },
+          "explanation": "Ruim duizend kilo, kijkt boos. Tips naar De Oliebol, Vledder.",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-e18",
+          "type": "player_vote",
+          "prompt": "Wie staat straks om 00.01 uur met één sterretje in de hand te roepen dat iedereen naar achteren moet?",
+          "category": "🎇 Groepsvraag",
+          "explanation": "Het sterretje is dan al een minuut uit.",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-e18-q.jpg"
+          },
+          "timeLimitSec": 25,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-r5-m2",
+          "type": "media_slide",
+          "prompt": "🎆 \"Oh oeps, dat zijn geen ijsfonteinen...\"",
+          "category": "🎬 Dumpert-clip",
+          "media": {
+            "embedUrl": "https://www.dumpert.nl/embed/100169760_57cabb0b/"
+          },
+          "explanation": "Waarschuwing voor straks om 00:00 uur: altijd even het etiket lezen voor je iets aansteekt!",
+          "timeLimitSec": 0,
+          "basePoints": 0,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        },
+        {
+          "id": "nyq26-v2-r5-q12",
+          "type": "player_ranking",
+          "prompt": "Laatste stem van 2026! Wie zijn de Top 3 grootste sfeermakers om 2027 mee in te luiden?",
+          "category": "🥂 De Afsluiter",
+          "playerVoteConfig": {
+            "scoringMode": "consensus",
+            "allowSelfVote": false
+          },
+          "media": {
+            "imageUrl": "/uploads/nyq26-v2-party-q.jpg"
+          },
+          "explanation": "Op een mooi 2027 met z’n allen. Tijd voor de prijsuitreiking!",
+          "timeLimitSec": 35,
+          "basePoints": 1000,
+          "roundTitle": "Ronde 5: Aftellen naar 2027 — De Finale"
+        }
+      ]
+    }
+  ],
+  "rerollPool": {
+    "⚙️ Techniek, Wielen & Bouw": [
+      {
+        "id": "nyq26-v2-b3",
+        "type": "multiple_choice",
+        "prompt": "Een Brit raakte in 2010 voor drie jaar zijn rijbewijs kwijt door dronken rijden. Waar zat hij in?",
+        "category": "⚙️ Techniek, Wielen & Bouw",
+        "options": [
+          {
+            "id": "a",
+            "text": "Een winkelwagen met brommermotor"
+          },
+          {
+            "id": "b",
+            "text": "Een Barbie-auto"
+          },
+          {
+            "id": "c",
+            "text": "Een zitmaaier met koplampen"
+          },
+          {
+            "id": "d",
+            "text": "De scootmobiel van zijn oma"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "Topsnelheid: 6 km/u. Zijn uitleg: “Je moet een slangenmens zijn om erin te komen, en dan kom je er niet meer uit.”",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-b3-q.jpg"
+        },
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-b12",
+        "type": "slider",
+        "prompt": "Hoe vaak per DAG ging de Velsertunnel in 2015 gemiddeld dicht omdat er een te hoge vrachtwagen aankwam?",
+        "category": "⚙️ Techniek, Wielen & Bouw",
+        "sliderConfig": {
+          "min": 0,
+          "max": 60,
+          "step": 1,
+          "correctValue": 24,
+          "tolerance": 6,
+          "unit": " keer per dag"
+        },
+        "explanation": "8.677 keer in een jaar. Er kwam een proef met een bord waarop chauffeurs hun eigen vrachtwagen zien. Dat hielp.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-b12-q.jpg"
+        },
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-b14",
+        "type": "open_text",
+        "prompt": "Las Vegas, 2019: een man rijdt alleen op de carpoolstrook. “Telt hij achterin dan niet mee?” Wie lag daar?",
+        "category": "⚙️ Techniek, Wielen & Bouw",
+        "acceptedAnswers": [
+          "lijk",
+          "een lijk",
+          "dode",
+          "een dode",
+          "dode man",
+          "een dode man",
+          "overledene",
+          "een overledene",
+          "dood iemand",
+          "een dood persoon",
+          "dood persoon",
+          "dooie",
+          "een dooie",
+          "iemand die dood is",
+          "dode persoon",
+          "een dode persoon",
+          "corpse",
+          "de overledene",
+          "het lijk",
+          "de dode",
+          "lichaam",
+          "een lichaam",
+          "dood lichaam",
+          "een dood lichaam",
+          "stoffelijk overschot",
+          "een stoffelijk overschot",
+          "overleden persoon",
+          "een overleden persoon",
+          "overleden man",
+          "een overleden man",
+          "een dode vrouw",
+          "dode vrouw",
+          "doden"
+        ],
+        "explanation": "Hij reed in een lijkwagen en kwam weg met een waarschuwing. De politie liet daarna weten: passagiers moeten in leven zijn.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-b14-q.jpg"
+        },
+        "timeLimitSec": 35,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-b15",
+        "type": "open_text",
+        "prompt": "Harley wilde zijn motorgeluid als merk laten vastleggen. Welk Engels woord voor eten hoor je erin? Zeg het drie keer snel.",
+        "category": "⚙️ Techniek, Wielen & Bouw",
+        "acceptedAnswers": [
+          "potato",
+          "potatoes",
+          "potato potato potato",
+          "potato-potato-potato",
+          "aardappel",
+          "aardappels",
+          "aardappelen",
+          "pieper",
+          "piepers",
+          "potatoe",
+          "patato",
+          "een aardappel",
+          "a potato"
+        ],
+        "explanation": "Potato-potato-potato. Honda, Yamaha en andere merken maakten bezwaar en na zes jaar gaf Harley het op. Hun motoren konden ook aardappel zeggen.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-b15-q.jpg"
+        },
+        "timeLimitSec": 35,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-c10",
+        "type": "multiple_choice",
+        "prompt": "Brussel was de bouwplannen van zijn autotunnels kwijt. Wat was er volgens een oud-topambtenaar mee gebeurd?",
+        "category": "⚙️ Techniek, Wielen & Bouw",
+        "options": [
+          {
+            "id": "a",
+            "text": "Opgegeten door muizen"
+          },
+          {
+            "id": "b",
+            "text": "Meegemetseld in de tunnelwand"
+          },
+          {
+            "id": "c",
+            "text": "Meegenomen door een boze architect"
+          },
+          {
+            "id": "d",
+            "text": "Verkocht als oud papier"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "De dienst zat tijdelijk in een hotel, dus de plannen lagen in een brugpijler. Twintig jaar later dacht iemand er weer aan. De muizen waren eerder.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-c10-q.jpg"
+        },
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-e12",
+        "type": "true_false",
+        "prompt": "Dronken op je paard naar huis? Dat telt in Nederland niet als rijden onder invloed.",
+        "category": "⚙️ Techniek, Wielen & Bouw",
+        "options": [
+          {
+            "id": "true",
+            "text": "Waar"
+          },
+          {
+            "id": "false",
+            "text": "Niet waar"
+          }
+        ],
+        "correctOptionIds": [
+          "true"
+        ],
+        "explanation": "Een paard is voor de wet geen voertuig, een paard met wagen wel. De ruiter kan een boete krijgen voor openbare dronkenschap. Het paard niet.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-e12-q.jpg"
+        },
+        "timeLimitSec": 25,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-r3-q7",
+        "type": "multiple_choice",
+        "prompt": "Waarvoor werd WD-40 in de jaren 50 als allereerste gebruikt?",
+        "category": "⚙️ Techniek, Wielen & Bouw",
+        "options": [
+          {
+            "id": "a",
+            "text": "Naaimachines soepel laten lopen"
+          },
+          {
+            "id": "b",
+            "text": "Kernraketten beschermen tegen roest"
+          },
+          {
+            "id": "c",
+            "text": "Duikboten waterdicht houden"
+          },
+          {
+            "id": "d",
+            "text": "Spoorwissels smeren"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-wd40-q.jpg"
+        },
+        "explanation": "De naam betekent: waterverdrijver, 40e formule. Personeel smokkelde bussen mee naar huis. Daarna kwam het pas in de winkel, voor mensen zonder raket.",
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-r4-q5",
+        "type": "multiple_choice",
+        "prompt": "Welk Frans automerk maakte al decennia koffie- en pepermolens voordat het in 1889 zijn eerste auto bouwde?",
+        "category": "⚙️ Techniek, Wielen & Bouw",
+        "options": [
+          {
+            "id": "a",
+            "text": "Citroën"
+          },
+          {
+            "id": "b",
+            "text": "Renault"
+          },
+          {
+            "id": "c",
+            "text": "Peugeot"
+          },
+          {
+            "id": "d",
+            "text": "Bugatti"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-peugeot-q.jpg"
+        },
+        "explanation": "De eerste Peugeot uit 1889 had drie wielen, reed op stoom en bleef steken op vier stuks. De pepermolen verkopen ze nog steeds.",
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      }
+    ],
+    "⚽ Sport, Spel & Records": [
+      {
+        "id": "nyq26-v2-d5",
+        "type": "multiple_choice",
+        "prompt": "WK 2026: een vrouw wordt in een drankwinkel in Boston uitgejoeld door een groep Schotse fans. Wat kocht ze?",
+        "category": "⚽ Sport, Spel & Records",
+        "options": [
+          {
+            "id": "a",
+            "text": "Twee flesjes water"
+          },
+          {
+            "id": "b",
+            "text": "Het laatste blikje Budweiser"
+          },
+          {
+            "id": "c",
+            "text": "Een fles Engelse gin"
+          },
+          {
+            "id": "d",
+            "text": "Een krat alcoholvrij bier"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Het was een snikhete dag. In het proeflokaal van biermerk Sam Adams dronken de Schotten vier keer zoveel als in een normaal feestweekend, tot het op was.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-d5-q.jpg"
+        },
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-d9",
+        "type": "multiple_choice",
+        "prompt": "De AI-camera van een Schotse voetbalclub hoorde de bal te volgen, maar filmde steeds iets anders. Wat?",
+        "category": "⚽ Sport, Spel & Records",
+        "options": [
+          {
+            "id": "a",
+            "text": "Een meeuw op de middenstip"
+          },
+          {
+            "id": "b",
+            "text": "De witte schoenen van de keeper"
+          },
+          {
+            "id": "c",
+            "text": "De frietkraam achter het doel"
+          },
+          {
+            "id": "d",
+            "text": "Het kale hoofd van de grensrechter"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "Fans hadden betaald voor de stream en misten de aanloop naar een doelpunt. Hun tip aan de club: geef die man een pet.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-d9-q.jpg"
+        },
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-d15",
+        "type": "multi_select",
+        "prompt": "Op het WK Wormen Lokken moet je zo veel mogelijk wormen uit het gras krijgen. Welke TWEE dingen zijn verboden?",
+        "category": "⚽ Sport, Spel & Records",
+        "options": [
+          {
+            "id": "a",
+            "text": "De grond laten trillen met een hooivork"
+          },
+          {
+            "id": "b",
+            "text": "Water op het gras gieten"
+          },
+          {
+            "id": "c",
+            "text": "Graven"
+          },
+          {
+            "id": "d",
+            "text": "Muziek maken voor de wormen"
+          }
+        ],
+        "correctOptionIds": [
+          "b",
+          "c"
+        ],
+        "explanation": "Water valt onder doping. Muziek mag wel: er is al hobo gespeeld. Het record staat op 567 wormen, op naam van een meisje van tien.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-d15-q.jpg"
+        },
+        "timeLimitSec": 35,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-c14",
+        "type": "multiple_choice",
+        "prompt": "Twee agenten in Los Angeles negeerden een overval en werden ontslagen. Waar waren ze mee bezig?",
+        "category": "⚽ Sport, Spel & Records",
+        "options": [
+          {
+            "id": "a",
+            "text": "Ruzie maken over de radiozender"
+          },
+          {
+            "id": "b",
+            "text": "Een dutje doen achter de supermarkt"
+          },
+          {
+            "id": "c",
+            "text": "In de rij staan voor gratis donuts"
+          },
+          {
+            "id": "d",
+            "text": "Een Snorlax vangen in Pokémon Go"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "Hun eigen dienstauto nam alles op. Na de oproep klonk “Aw, screw it” en daarna twintig minuten overleg over Pokémon Go.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-c14-q.jpg"
+        },
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-r5-q2",
+        "type": "slider",
+        "prompt": "Hoe hoog (in CENTIMETERS schofthoogte) was Sampson, het grootste paard ooit gemeten (1850)?",
+        "category": "⚽ Sport, Spel & Records",
+        "sliderConfig": {
+          "min": 150,
+          "max": 260,
+          "step": 1,
+          "correctValue": 219,
+          "tolerance": 10,
+          "unit": " cm"
+        },
+        "media": {
+          "imageUrl": "/uploads/nyq26-r5-shetland-decoy.jpg"
+        },
+        "explanation": "2,19 meter, gemeten bij de schoft. Het hoofd is dan nog niet meegeteld. Ze noemden hem later Mammoth, voor wie het nog niet had gezien.",
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-a10",
+        "type": "ranking",
+        "prompt": "Voor welk dier is ooit het meest betaald? Zet van DUURST (boven) naar GOEDKOOPST (onder).",
+        "category": "⚽ Sport, Spel & Records",
+        "rankingItems": [
+          {
+            "id": "rank-1",
+            "text": "Een renpaard"
+          },
+          {
+            "id": "rank-2",
+            "text": "Een koe"
+          },
+          {
+            "id": "rank-3",
+            "text": "Een postduif"
+          },
+          {
+            "id": "rank-4",
+            "text": "Een schaap"
+          }
+        ],
+        "correctOptionIds": [
+          "rank-1",
+          "rank-2",
+          "rank-3",
+          "rank-4"
+        ],
+        "explanation": "Paard: naar verluidt 60 miljoen dollar of meer. Koe: minstens 4 miljoen. Duif New Kim: 1,6 miljoen euro. Schaap: 4 ton. De duif was al met pensioen.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-a10-q.jpg"
+        },
+        "timeLimitSec": 45,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-c9",
+        "type": "true_false",
+        "prompt": "Volgens een Amerikaanse rechter zijn de X-Men officieel mensen.",
+        "category": "⚽ Sport, Spel & Records",
+        "options": [
+          {
+            "id": "true",
+            "text": "Waar"
+          },
+          {
+            "id": "false",
+            "text": "Niet waar"
+          }
+        ],
+        "correctOptionIds": [
+          "false"
+        ],
+        "explanation": "Op poppen van mensen zat 12% invoertaks, op ander speelgoed 6,8%. Dus pleitte hun eigen speelgoedfabrikant dat de X-Men geen mensen zijn. En won.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-c9-q.jpg"
+        },
+        "timeLimitSec": 25,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-c7",
+        "type": "slider",
+        "prompt": "Bij Athene gaven 324 mensen hun zwembad op bij de belasting. Hoeveel zwembaden telde de fiscus op satellietfoto's?",
+        "category": "⚽ Sport, Spel & Records",
+        "sliderConfig": {
+          "min": 0,
+          "max": 25000,
+          "step": 100,
+          "correctValue": 17000,
+          "tolerance": 2500,
+          "unit": " zwembaden"
+        },
+        "explanation": "Het waren er 16.974. Daarna gingen er camouflagenetten en nepgras overheen.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-c7-q.jpg"
+        },
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      }
+    ],
+    "🌍 Wereld, Natuur & Wetenschap": [
+      {
+        "id": "nyq26-v2-a1",
+        "type": "multiple_choice",
+        "prompt": "Een Duitse ezel zette zijn tanden in een sportwagen van € 300.000. Wat was volgens de politie misschien zijn motief?",
+        "category": "🌍 Wereld, Natuur & Wetenschap",
+        "options": [
+          {
+            "id": "a",
+            "text": "Hij zag zijn spiegelbeeld in de lak"
+          },
+          {
+            "id": "b",
+            "text": "Hij zag de auto aan voor een wortel"
+          },
+          {
+            "id": "c",
+            "text": "De motor klonk als een rivaal"
+          },
+          {
+            "id": "d",
+            "text": "De bumper smaakte naar strooizout"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "De McLaren was feloranje. De eigenaren van ezel Vitus moesten van de rechter ruim € 5.000 betalen. Voor een wortel is dat aan de prijs.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-a1-q.jpg"
+        },
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-a2",
+        "type": "multiple_choice",
+        "prompt": "Geit Billy was korporaal in het Britse leger. Waarom werd hij in 2006 gedegradeerd?",
+        "category": "🌍 Wereld, Natuur & Wetenschap",
+        "options": [
+          {
+            "id": "a",
+            "text": "Hij ging de trommelaars te lijf"
+          },
+          {
+            "id": "b",
+            "text": "Hij at de vlag van het regiment op"
+          },
+          {
+            "id": "c",
+            "text": "Hij beet een generaal in zijn bil"
+          },
+          {
+            "id": "d",
+            "text": "Hij poepte tijdens het volkslied"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "Hij wilde kopstoten uitdelen. Lagere soldaten hoefden hem niet meer te groeten. Na drie maanden kreeg hij zijn rang terug: hij had nagedacht over zijn gedrag.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-a2-q.jpg"
+        },
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-a7",
+        "type": "true_false",
+        "prompt": "Zeg in een ziekenhuis nooit ‘lekker rustig vandaag’. Uit onderzoek blijkt: dan wordt het echt drukker.",
+        "category": "🌍 Wereld, Natuur & Wetenschap",
+        "options": [
+          {
+            "id": "true",
+            "text": "Waar"
+          },
+          {
+            "id": "false",
+            "text": "Niet waar"
+          }
+        ],
+        "correctOptionIds": [
+          "false"
+        ],
+        "explanation": "61 dagen lang is geloot of iemand het moest zeggen. Het maakte niets uit. Zeg het toch maar niet hardop tegen een verpleegkundige.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-a7-q.jpg"
+        },
+        "timeLimitSec": 25,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-a8",
+        "type": "slider",
+        "prompt": "Een olifant heeft een blaas van 18 liter. Hoeveel seconden staat hij ongeveer te plassen?",
+        "category": "🌍 Wereld, Natuur & Wetenschap",
+        "sliderConfig": {
+          "min": 5,
+          "max": 180,
+          "step": 1,
+          "correctValue": 21,
+          "tolerance": 10,
+          "unit": " seconden"
+        },
+        "explanation": "Bijna alle zoogdieren boven de 3 kilo doen er zo’n 21 seconden over. Goed voor een Ig Nobelprijs. Iemand stond dus te klokken.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-a8-q.jpg"
+        },
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-a11",
+        "type": "open_text",
+        "prompt": "Vroeger keek de dokter in een flesje plas om te zien wat je mankeerde. Welke platte bijnaam had zo’n dokter? (1 woord)",
+        "category": "🌍 Wereld, Natuur & Wetenschap",
+        "acceptedAnswers": [
+          "piskijker",
+          "pis kijker",
+          "pis-kijker",
+          "pisskijker",
+          "de piskijker",
+          "een piskijker",
+          "piskijkers",
+          "pieskijker",
+          "plaskijker",
+          "pisbekijker",
+          "piskijkert"
+        ],
+        "explanation": "Jan Steen schilderde er een. De man tuurt heel deskundig naar het flesje en heeft zijn schoenen aan de verkeerde voeten.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-a11-q.jpg"
+        },
+        "timeLimitSec": 35,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-a12",
+        "type": "multi_select",
+        "prompt": "Eind 2017 stuurde de Nederlandse politie TWEE soorten dieren met ontslag. Welke TWEE?",
+        "category": "🌍 Wereld, Natuur & Wetenschap",
+        "options": [
+          {
+            "id": "a",
+            "text": "Roofvogels die drones vangen"
+          },
+          {
+            "id": "b",
+            "text": "Bijen die bommen vinden"
+          },
+          {
+            "id": "c",
+            "text": "Ratten die vuurwerk ruiken"
+          },
+          {
+            "id": "d",
+            "text": "Varkens die drugs zoeken"
+          }
+        ],
+        "correctOptionIds": [
+          "a",
+          "c"
+        ],
+        "explanation": "De ratten bleken onvoldoende inzetbaar. De roofvogels waren te duur en deden misschien iets anders dan afgesproken. De honden mochten blijven.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-a12-q.jpg"
+        },
+        "timeLimitSec": 35,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-a14",
+        "type": "multiple_choice",
+        "prompt": "Wetenschappers gaven Duitse studenten in Maastricht alcohol. Wat konden ze daarna beter?",
+        "category": "🌍 Wereld, Natuur & Wetenschap",
+        "options": [
+          {
+            "id": "a",
+            "text": "Fietsen zonder handen"
+          },
+          {
+            "id": "b",
+            "text": "Moppen vertellen"
+          },
+          {
+            "id": "c",
+            "text": "Nederlands praten"
+          },
+          {
+            "id": "d",
+            "text": "Kaarten"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "Vooral hun uitspraak werd beter, na de alcohol van bijna een halve liter bier. Zelf merkten ze er niets van. Goed voor een Ig Nobelprijs in 2025.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-a14-q.jpg"
+        },
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-a16",
+        "type": "multiple_choice",
+        "prompt": "Rotterdam, augustus 2026: de politie sluit een arrestant op. Wat bleek hij bij zich te hebben?",
+        "category": "🌍 Wereld, Natuur & Wetenschap",
+        "options": [
+          {
+            "id": "a",
+            "text": "Een hangbuikzwijn aan een riem"
+          },
+          {
+            "id": "b",
+            "text": "Een toekan"
+          },
+          {
+            "id": "c",
+            "text": "Een compleet wespennest"
+          },
+          {
+            "id": "d",
+            "text": "Een emmer levende krabben"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "explanation": "Hij ontsnapte en vloog door de intakeruimte. De toekan dus. De man ging gewoon volgens plan de cel in.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-a16-q.jpg"
+        },
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      }
+    ],
+    "🎬 Cultuur, Eten & 2026": [
+      {
+        "id": "nyq26-v2-e6",
+        "type": "multiple_choice",
+        "prompt": "Drie jongens uit Schagen kregen begin 2026 samen € 870 boete. Wat hadden ze gedaan?",
+        "category": "🎬 Cultuur, Eten & 2026",
+        "options": [
+          {
+            "id": "a",
+            "text": "Een slee achter een brommer gehangen"
+          },
+          {
+            "id": "b",
+            "text": "Een sneeuwpop op een parkeerplek gezet"
+          },
+          {
+            "id": "c",
+            "text": "Een politieauto ingesneeuwd"
+          },
+          {
+            "id": "d",
+            "text": "Een sneeuwbal over de weg gerold"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "explanation": "290 euro per persoon, voor een bal van ongeveer een meter. Eén jongen stapte naar de rechter en verloor. De bal was toen al gesmolten.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-e6-q.jpg"
+        },
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-e10",
+        "type": "slider",
+        "prompt": "In Dinner for One struikelt een steeds zattere butler over de kop van een tijgervel. Hoe vaak?",
+        "category": "🎬 Cultuur, Eten & 2026",
+        "sliderConfig": {
+          "min": 0,
+          "max": 25,
+          "step": 1,
+          "correctValue": 11,
+          "tolerance": 2,
+          "unit": " keer"
+        },
+        "explanation": "Elf keer in 18 minuten. Hij drinkt voor vier gasten die allang dood zijn, en per ongeluk ook uit de bloemenvaas.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-e10-q.jpg"
+        },
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-e5",
+        "type": "ranking",
+        "prompt": "Zet deze fietsboetes uit 2026 op volgorde: van GOEDKOOPST (boven) naar DUURST (onder).",
+        "category": "🎬 Cultuur, Eten & 2026",
+        "rankingItems": [
+          {
+            "id": "rank-1",
+            "text": "Dwars door een begrafenisstoet fietsen"
+          },
+          {
+            "id": "rank-2",
+            "text": "Fietsen zonder verlichting"
+          },
+          {
+            "id": "rank-3",
+            "text": "Door rood fietsen"
+          },
+          {
+            "id": "rank-4",
+            "text": "Fietsen op de snelweg"
+          }
+        ],
+        "correctOptionIds": [
+          "rank-1",
+          "rank-2",
+          "rank-3",
+          "rank-4"
+        ],
+        "explanation": "Begrafenisstoet 50 euro, geen licht 75, door rood 120, snelweg 200. Dwars door een uitvaart is dus de voordeligste optie.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-e5-q.jpg"
+        },
+        "timeLimitSec": 45,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-c6",
+        "type": "open_text",
+        "prompt": "Een Canadese boer kreeg een contract via sms en antwoordde met één emoji. Dat kostte hem 82.000 dollar. Welke emoji?",
+        "category": "🎬 Cultuur, Eten & 2026",
+        "acceptedAnswers": [
+          "duim omhoog",
+          "duimpje omhoog",
+          "duim",
+          "duimpje",
+          "een duim",
+          "een duimpje",
+          "👍",
+          "thumbs up",
+          "thumbs-up",
+          "thumb up",
+          "duimpje op",
+          "like"
+        ],
+        "explanation": "Zijn duim omhoog telde als handtekening, vond de rechter. De boer bedoelde alleen: “ontvangen”. Het vlaszaad kwam nooit.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-c6-q.jpg"
+        },
+        "timeLimitSec": 35,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-c12",
+        "type": "multiple_choice",
+        "prompt": "Domino's in Japan wilde pizza's laten bezorgen door rendieren. Dat mislukte. Wat kwam ervoor in de plaats?",
+        "category": "🎬 Cultuur, Eten & 2026",
+        "options": [
+          {
+            "id": "a",
+            "text": "Scooters verkleed als rendier"
+          },
+          {
+            "id": "b",
+            "text": "Bezorgers op langlaufski's"
+          },
+          {
+            "id": "c",
+            "text": "Drones met een rode neus"
+          },
+          {
+            "id": "d",
+            "text": "Sledehonden met een pizzatas"
+          }
+        ],
+        "correctOptionIds": [
+          "a"
+        ],
+        "explanation": "De rendieren stopten niet bij de klant en schudden de pizza's uit de tas. De scooters kregen een gewei én een pluizig staartje.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-c12-q.jpg"
+        },
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-c13",
+        "type": "multiple_choice",
+        "prompt": "Een medewerkster van McDonald's in Lemmer werd op staande voet ontslagen. Wat had ze een collega gegeven?",
+        "category": "🎬 Cultuur, Eten & 2026",
+        "options": [
+          {
+            "id": "a",
+            "text": "Een mislukt softijsje"
+          },
+          {
+            "id": "b",
+            "text": "Een speeltje uit een Happy Meal"
+          },
+          {
+            "id": "c",
+            "text": "Een plakje kaas"
+          },
+          {
+            "id": "d",
+            "text": "Zes bakjes frietsaus"
+          }
+        ],
+        "correctOptionIds": [
+          "c"
+        ],
+        "explanation": "Een schriftelijke waarschuwing was genoeg geweest, vond de rechter. Ze kreeg ruim € 4.000 mee. De collega die de kaas opat, werd niet ontslagen.",
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-c13-q.jpg"
+        },
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-r5-q6",
+        "type": "multiple_choice",
+        "prompt": "Hoe heette frisdrankmerk Pepsi oorspronkelijk toen apotheker Caleb Bradham het in 1893 bedacht?",
+        "category": "🎬 Cultuur, Eten & 2026",
+        "options": [
+          {
+            "id": "a",
+            "text": "Sweet Fizz"
+          },
+          {
+            "id": "b",
+            "text": "Carolina Tonic"
+          },
+          {
+            "id": "c",
+            "text": "Cola-Pep"
+          },
+          {
+            "id": "d",
+            "text": "Brad’s Drink"
+          }
+        ],
+        "correctOptionIds": [
+          "d"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-v2-brad-q.jpg"
+        },
+        "explanation": "In 1898 werd het Pepsi-Cola, waarschijnlijk naar ‘dyspepsie’: maagklachten. Een frisdrank vernoemd naar buikpijn. Het verkocht nog ook.",
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      },
+      {
+        "id": "nyq26-v2-r2-q11",
+        "type": "multiple_choice",
+        "prompt": "Welk land bracht in 1946 het hoogste bankbiljet ooit in omloop: 100 triljoen, een 1 met 20 nullen?",
+        "category": "🎬 Cultuur, Eten & 2026",
+        "options": [
+          {
+            "id": "a",
+            "text": "Duitsland"
+          },
+          {
+            "id": "b",
+            "text": "Hongarije"
+          },
+          {
+            "id": "c",
+            "text": "Venezuela"
+          },
+          {
+            "id": "d",
+            "text": "Zimbabwe"
+          }
+        ],
+        "correctOptionIds": [
+          "b"
+        ],
+        "media": {
+          "imageUrl": "/uploads/nyq26-r2-zimbabwe-decoy.jpg"
+        },
+        "explanation": "Een 1 met 20 nullen, en je kreeg er omgerekend ongeveer 20 dollarcent voor. Er was al een biljet met 21 nullen gedrukt, maar dat ging nooit de kassa in.",
+        "timeLimitSec": 30,
+        "basePoints": 1000
+      }
+    ]
+  }
+}

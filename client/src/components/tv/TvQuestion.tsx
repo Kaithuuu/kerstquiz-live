@@ -261,9 +261,14 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
 
   // One line per player, otherwise 25 names run off the bottom of the screen
   const manyPlayers = state.players.length > 15;
+  const hasPhoto = Boolean(q.media?.imageUrl) && !isMediaSlide;
+  // Wide answer grids need the full width; the other types leave room beside them
+  const photoBeside =
+    hasPhoto &&
+    ['open_text', 'word_cloud', 'slider', 'ranking', 'true_false'].includes(q.type);
 
   return (
-    <div className="mx-auto flex min-h-full w-full max-w-7xl flex-col justify-between gap-4 overflow-y-auto px-6 py-3 lg:px-10">
+    <div className="mx-auto flex h-full w-full max-w-7xl flex-col justify-between gap-4 overflow-y-auto px-6 py-3 lg:px-10">
       {/* Timer + Status Row + Single GPU scaleX Progress Bar */}
       {isMediaSlide ? (
         <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -313,7 +318,9 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
             />
           )}
 
-          <h2 className="font-display text-2xl font-extrabold leading-tight text-theme-primary md:text-4xl lg:text-5xl">
+          <h2 className={`font-display text-2xl font-extrabold leading-tight text-theme-primary md:text-4xl ${
+              hasPhoto && q.prompt.length > 60 ? '' : 'lg:text-5xl'
+            }`}>
             {q.prompt}
           </h2>
 
@@ -345,9 +352,9 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
       </BlurFade>
 
       {/* Content Area: Optional Media + Type-specific Live Display */}
-      <div className="flex flex-1 flex-col items-center justify-center gap-5 min-h-0">
+      <div className={`flex flex-1 flex-col items-center justify-center gap-5 ${photoBeside ? 'md:flex-row' : ''}`}>
         {isMediaSlide && resolvedEmbed && (
-          <div className={`w-full overflow-hidden p-2 shadow-2xl ${panelCardClass} ${resolvedEmbed.kind === 'spotify' ? 'max-w-xl' : 'max-w-4xl'}`}>
+          <div className={`w-full overflow-hidden p-2 shadow-2xl ${panelCardClass} ${resolvedEmbed.kind === 'spotify' ? 'max-w-xl' : 'relative min-h-[14rem] max-h-[33rem] max-w-4xl flex-1'}`}>
             <iframe
               key={`${q.id}-${resolvedEmbed.url}`}
               ref={iframeRef}
@@ -356,7 +363,7 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
               className={
                 resolvedEmbed.kind === 'spotify'
                   ? 'h-[352px] w-full rounded-xl'
-                  : 'aspect-video w-full rounded-xl bg-black'
+                  : 'absolute inset-0 h-full w-full rounded-xl bg-black p-2'
               }
               allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
               allowFullScreen
@@ -385,7 +392,7 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
             className={`relative flex w-full items-center justify-center overflow-hidden p-2 shadow-2xl ${
               isMediaSlide
                 ? 'max-h-[55vh] max-w-4xl'
-                : 'max-h-[13.125rem] max-w-2xl md:max-h-[16.25rem]'
+                : `min-h-[6rem] flex-1 ${photoBeside ? 'self-stretch md:min-w-[45%]' : 'max-h-[24rem] max-w-4xl'}`
             } ${panelCardClass}`}
           >
             <BlurRevealImage
@@ -397,8 +404,10 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
               isPaused={state.isPaused}
               pausedRemainingMs={state.pausedRemainingMs}
               totalMs={resolvedTotalMs}
-              className={`w-auto rounded-2xl object-contain transition-[filter] duration-150 ease-linear ${
-                isMediaSlide ? 'max-h-[52vh]' : 'max-h-[11.875rem] md:max-h-[15rem]'
+              className={`object-contain transition-[filter] duration-150 ease-linear ${
+                isMediaSlide
+                  ? 'max-h-[52vh] w-auto rounded-2xl'
+                  : 'absolute inset-0 h-full w-full p-2'
               }`}
             />
             {q.media.blurReveal && (
@@ -431,7 +440,7 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
                     transition={{
                       delay: prefersReducedMotion ? 0 : idx * 0.06,
                     }}
-                    className={`flex items-center gap-4 rounded-2xl border p-4 md:p-5 ${style.card}`}
+                    className={`flex items-center gap-4 rounded-2xl border ${hasPhoto ? 'px-4 py-2 md:px-5' : 'p-4 md:p-5'} ${style.card}`}
                   >
                     <span
                       className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-2xl font-black ${style.badge}`}
@@ -675,8 +684,8 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
                 : '🏆 Kies jouw 🥇 #1, 🥈 #2 en 🥉 #3 op je telefoon!'}
             </p>
             <div
-              className={`grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 ${
-                manyPlayers ? 'gap-1.5' : 'gap-3'
+              className={`grid grid-cols-2 sm:grid-cols-3 ${
+                manyPlayers ? 'gap-1.5 md:grid-cols-6' : 'gap-3 md:grid-cols-5'
               }`}
             >
               {state.players.map((p) => {
