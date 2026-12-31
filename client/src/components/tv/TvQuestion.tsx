@@ -12,7 +12,7 @@ import {
   Cloud,
 } from 'lucide-react';
 import type { PublicGameState } from '@shared/types';
-import { QUESTION_TYPE_LABELS } from '../../lib/labels';
+import { QUESTION_TYPE_SHORT_LABELS } from '../../lib/labels';
 import { resolveEmbedUrl } from '../../lib/mediaEmbed';
 import { useTheme } from '../../theme';
 import { BlurFade, BorderBeam, MagicCard, NumberTicker } from '../magic';
@@ -206,7 +206,7 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
           isLightMode
         )}`}
       >
-        {QUESTION_TYPE_LABELS[q.type] ?? q.type}
+        {QUESTION_TYPE_SHORT_LABELS[q.type] ?? q.type}
       </span>
       {state.currentSlotRerollCount > 0 && (
         <motion.span
@@ -266,6 +266,11 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
   const photoBeside =
     hasPhoto &&
     ['open_text', 'word_cloud', 'slider', 'ranking', 'true_false'].includes(q.type);
+
+  // Picture beside the answers: a TV can't scroll, so stacking them cuts answers off
+  const hasSidePicture =
+    !isMediaSlide && Boolean(q.media?.imageUrl) && q.type !== 'pin_image';
+  const isPlayerVote = q.type === 'player_vote' || q.type === 'player_ranking';
 
   return (
     <div className="mx-auto flex h-full w-full max-w-7xl flex-col justify-between gap-4 overflow-y-auto px-6 py-3 lg:px-10">
@@ -389,7 +394,7 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
         {/* Non-pin_image Question Image (with optional stepped Blur-Reveal) */}
         {q.media?.imageUrl && q.type !== 'pin_image' && (
           <div
-            className={`relative flex w-full items-center justify-center overflow-hidden p-2 shadow-2xl ${
+            className={`relative flex items-center justify-center overflow-hidden ${
               isMediaSlide
                 ? 'max-h-[55vh] max-w-4xl'
                 : `min-h-[6rem] flex-1 ${photoBeside ? 'self-stretch md:min-w-[45%]' : 'max-h-[24rem] max-w-4xl'}`
@@ -655,7 +660,7 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
                   isPaused={state.isPaused}
                   pausedRemainingMs={state.pausedRemainingMs}
                   totalMs={resolvedTotalMs}
-                  className="block h-auto max-h-[16.25rem] w-auto max-w-full transition-[filter] duration-150 ease-linear md:max-h-[22.5rem]"
+                  className="block h-auto max-h-[16.25rem] w-auto max-w-full transition-[filter] duration-150 ease-linear md:max-h-[19rem]"
                 />
                 <div
                   className={`absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-1.5 text-xs sm:text-sm font-bold ${pillBlurClass} ${getTvTonePillClass(
@@ -676,8 +681,8 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
           </div>
         )}
 
-        {(q.type === 'player_vote' || q.type === 'player_ranking') && (
-          <div className={`w-full max-w-5xl p-5 md:p-6 ${panelCardClass}`}>
+        {isPlayerVote && (
+          <div className={`w-full max-w-5xl ${manyPlayers ? 'p-3' : 'p-5 md:p-6'} ${panelCardClass}`}>
             <p className="mb-4 text-center text-lg font-bold text-theme-accent">
               {q.type === 'player_vote'
                 ? '🗳️ Stem op jouw verdachte op je telefoon!'

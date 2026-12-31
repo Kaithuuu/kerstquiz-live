@@ -22,18 +22,18 @@ export function HowToPlay({ open, onClose, settings }: HowToPlayProps) {
 
   const rule = (icon: string, title: string, text: ReactNode) => (
     <li
-      className={`flex gap-3 rounded-2xl p-3.5 ${getPlayerSubtleWellClass(
+      className={`flex items-start gap-2.5 rounded-2xl p-2.5 ${getPlayerSubtleWellClass(
         isLightMode
       )}`}
     >
-      <span aria-hidden="true" className="text-3xl leading-none">
+      <span aria-hidden="true" className="text-2xl leading-none">
         {icon}
       </span>
       <div className="min-w-0 flex-1">
-        <h2 className="text-lg font-extrabold leading-snug text-theme-accent">
+        <h2 className="text-base font-extrabold leading-snug text-theme-accent">
           {title}
         </h2>
-        <p className="mt-0.5 text-base leading-snug text-theme-primary">
+        <p className="mt-0.5 text-sm leading-snug text-theme-primary">
           {text}
         </p>
       </div>
@@ -47,42 +47,40 @@ export function HowToPlay({ open, onClose, settings }: HowToPlayProps) {
       title="Zo werkt de quiz"
       variant="sheet"
     >
-      <ul className="space-y-2.5">
+      <ul className="space-y-2">
         {rule(
           '👆',
           'Tik op je antwoord',
           <>
-            De vraag staat op de TV én op je telefoon. Zie je een knop{' '}
-            <strong>Verstuur</strong>? Tik daar dan ook op.
+            Zie je een knop <strong>Verstuur</strong>? Tik daar dan ook op.
           </>
         )}
         {settings.speedBonusEnabled
           ? rule(
               '⏱️',
               'Snel én goed = meer punten',
-              'Hoe sneller je goed antwoordt, hoe meer punten je krijgt.'
+              'Hoe sneller je goed antwoordt, hoe meer punten.'
             )
           : rule(
               '⭐',
               'Goed = punten',
-              'Neem rustig de tijd: sneller antwoorden levert niets extra’s op.'
+              'Neem rustig de tijd: snelheid telt niet extra.'
             )}
         {settings.defaultRerolls > 0 &&
           rule(
             '🎲',
             'Dobbelsteen = andere vraag',
             <>
-              Vraag niks voor jou? Geef <strong>iedereen</strong> een andere. Je
-              krijgt {diceLabel(settings.defaultRerolls)} voor de hele quiz.
+              Geef <strong>iedereen</strong> een andere vraag ({diceLabel(settings.defaultRerolls)} totaal).
             </>
           )}
         {settings.powerUpsEnabled !== false &&
           rule(
             '⚡',
-            'Power-up = geheim extraatje',
+            'Power-up = extraatje',
             <>
-              Kies elke ronde één kaart, zoals {exampleCard.name}. Tik bij een
-              vraag op <strong>Gebruik</strong>. Dat kan één keer per ronde.
+              Kies elke ronde één kaart (zoals {exampleCard.name}) en tik op{' '}
+              <strong>Gebruik</strong>.
             </>
           )}
       </ul>
@@ -90,16 +88,16 @@ export function HowToPlay({ open, onClose, settings }: HowToPlayProps) {
       <button
         type="button"
         onClick={onClose}
-        className={`mt-3 w-full min-h-[56px] rounded-2xl px-5 py-3 text-lg font-extrabold ${getPlayerPrimaryCtaClass(
+        className={`mt-3 w-full min-h-[52px] rounded-2xl px-5 py-3 text-lg font-extrabold ${getPlayerPrimaryCtaClass(
           themeId,
           isLightMode
         )}`}
       >
         Ik snap het!
       </button>
-      <div className="mt-2 flex items-center justify-between gap-3">
-        <p className="text-sm text-theme-secondary">
-          Nog eens lezen? Tik bovenaan op het vraagteken.
+      <div className="mt-2 flex items-center justify-between gap-2">
+        <p className="text-xs text-theme-secondary">
+          Teruglezen? Tik bovenaan op <strong>?</strong>.
         </p>
         <PlayerTactileToggle showLabel />
       </div>

@@ -36,7 +36,7 @@ const DARK_OPTION_STYLES = [
   'from-emerald-700/90 to-teal-900/90 border-emerald-400/50 hover:border-emerald-300',
   'from-amber-600/90 to-orange-800/90 border-amber-300/50 hover:border-amber-200',
   'from-sky-700/90 to-indigo-900/90 border-sky-400/50 hover:border-sky-300',
-  'from-purple-700/90 to-fuchsia-900/90 border-purple-400/50 hover:border-purple-300',
+  'from-pink-800/90 to-rose-950/90 border-pink-400/50 hover:border-pink-300',
   'from-teal-700/90 to-cyan-900/90 border-teal-400/50 hover:border-teal-300',
 ];
 
@@ -94,9 +94,8 @@ export function QuestionInputs({
   // Slider state
   const sliderCfg = question.sliderConfig;
   const initialSliderVal = useMemo(() => {
-    if (!sliderCfg) return 0;
-    const mid = (sliderCfg.min + sliderCfg.max) / 2;
-    return snapToStep(mid, sliderCfg.min, sliderCfg.max, sliderCfg.step);
+    // Not the midpoint: that is often the right answer, so sending it untouched scored
+    return sliderCfg?.min ?? 0;
   }, [sliderCfg]);
   const [sliderVal, setSliderVal] = useState<number>(initialSliderVal);
 
@@ -162,6 +161,9 @@ export function QuestionInputs({
   };
 
   const primaryCtaCls = getPlayerPrimaryCtaClass(themeId, isLightMode);
+  const disabledSubmitCls = isLightMode
+    ? 'border border-black/15 bg-slate-200 text-slate-600 shadow-none'
+    : 'border border-[var(--border-subtle)] bg-theme-surface text-theme-muted shadow-none';
 
   // 1. Multiple choice
   if (question.type === 'multiple_choice') {
@@ -214,17 +216,17 @@ export function QuestionInputs({
               themeId={themeId}
               appleMode={appleColorMode}
               aria-pressed={isChosen}
-              disabled={isLocked || isEliminated}
-              onClick={() => submitWithTactile({ optionId: opt.id })}
+              disabled={disabled || isEliminated}
+              onClick={() => {
+                if (!isChosen) submitWithTactile({ optionId: opt.id });
+              }}
               className={`relative flex w-full min-w-0 items-center rounded-2xl border-2 text-left transition-colors ${
                 useCompactGrid
                   ? 'min-h-[62px] gap-2.5 px-3 py-3'
                   : 'min-h-[72px] gap-3.5 px-4 py-3.5'
               } ${tileAppearanceCls} ${
-                dimmed ? 'opacity-30 grayscale-[45%]' : ''
-              } ${isEliminated ? 'line-through pointer-events-none' : ''} ${
-                isLocked && !isChosen ? 'cursor-default' : ''
-              }`}
+                dimmed ? 'opacity-50' : ''
+              } ${isEliminated ? 'line-through pointer-events-none' : ''}`}
             >
               <span
                 className={`flex shrink-0 items-center justify-center rounded-xl font-display font-extrabold ${
@@ -329,7 +331,11 @@ export function QuestionInputs({
         </div>
 
         {!submittedPayload && (
-          <div className="sticky bottom-2 z-20 pt-2">
+          <div
+            className={
+              selectedIds.length > 0 ? 'sticky bottom-2 z-20 pt-2' : 'pt-2'
+            }
+          >
             <SakugaButton
               type="button"
               sakugaPreset="submit"
@@ -337,7 +343,9 @@ export function QuestionInputs({
               appleMode={appleColorMode}
               disabled={isLocked || selectedIds.length === 0}
               onClick={() => submitWithTactile({ optionIds: selectedIds })}
-              className={`w-full min-h-[54px] rounded-2xl px-5 py-3.5 text-base font-extrabold transition disabled:cursor-not-allowed disabled:opacity-70 ${primaryCtaCls}`}
+              className={`w-full min-h-[54px] rounded-2xl px-5 py-3.5 text-base font-extrabold transition disabled:cursor-not-allowed ${
+                selectedIds.length > 0 ? primaryCtaCls : disabledSubmitCls
+              }`}
             >
               {selectedIds.length > 0
                 ? `Verstuur keuze (${selectedIds.length})`
@@ -360,8 +368,10 @@ export function QuestionInputs({
           themeId={themeId}
           appleMode={appleColorMode}
           aria-pressed={chosenBool === true}
-          disabled={isLocked}
-          onClick={() => submitWithTactile({ booleanValue: true })}
+          disabled={disabled}
+          onClick={() => {
+            if (chosenBool !== true) submitWithTactile({ booleanValue: true });
+          }}
           className={`flex min-h-[120px] flex-col items-center justify-center gap-2 rounded-3xl border-2 bg-gradient-to-br p-4 text-white shadow-lg transition-all ${
             isLightMode
               ? 'from-[#34C759] to-[#248A3D]'
@@ -370,7 +380,7 @@ export function QuestionInputs({
             chosenBool === true
               ? 'border-theme-accent ring-4 ring-theme-accent scale-[1.02]'
               : 'border-emerald-400/55'
-          } ${chosenBool === false ? 'opacity-35' : ''}`}
+          } ${chosenBool === false ? 'opacity-55' : ''}`}
         >
           <span className="text-3xl">✅</span>
           <span className="font-display text-xl font-extrabold tracking-wide">
@@ -384,8 +394,10 @@ export function QuestionInputs({
           themeId={themeId}
           appleMode={appleColorMode}
           aria-pressed={chosenBool === false}
-          disabled={isLocked}
-          onClick={() => submitWithTactile({ booleanValue: false })}
+          disabled={disabled}
+          onClick={() => {
+            if (chosenBool !== false) submitWithTactile({ booleanValue: false });
+          }}
           className={`flex min-h-[120px] flex-col items-center justify-center gap-2 rounded-3xl border-2 bg-gradient-to-br p-4 text-white shadow-lg transition-all ${
             isLightMode
               ? 'from-[#FF3B30] to-[#D70015]'
@@ -394,7 +406,7 @@ export function QuestionInputs({
             chosenBool === false
               ? 'border-theme-accent ring-4 ring-theme-accent scale-[1.02]'
               : 'border-rose-400/55'
-          } ${chosenBool === true ? 'opacity-35' : ''}`}
+          } ${chosenBool === true ? 'opacity-55' : ''}`}
         >
           <span className="text-3xl">❌</span>
           <span className="font-display text-xl font-extrabold tracking-wide">
@@ -749,7 +761,11 @@ export function QuestionInputs({
                   orderedIds: rankedItems.map((item) => item.id),
                 })
               }
-              className={`w-full min-h-[54px] rounded-2xl px-5 py-3.5 text-base font-extrabold transition disabled:opacity-70 ${primaryCtaCls}`}
+              className={`w-full min-h-[54px] rounded-2xl px-5 py-3.5 text-base font-extrabold transition ${
+                rankedItems.length > 0 && !isLocked
+                  ? primaryCtaCls
+                  : disabledSubmitCls
+              }`}
             >
               Verstuur volgorde
             </SakugaButton>
@@ -978,7 +994,7 @@ export function QuestionInputs({
         )}
 
         {!submittedPayload && (
-          <div className="sticky bottom-2 z-20 pt-2">
+          <div className={pinCoords ? 'sticky bottom-2 z-20 pt-2' : 'pt-2'}>
             <SakugaButton
               type="button"
               sakugaPreset="lock_in"
@@ -986,7 +1002,9 @@ export function QuestionInputs({
               appleMode={appleColorMode}
               disabled={isLocked || !pinCoords}
               onClick={() => pinCoords && submitWithTactile({ pin: pinCoords })}
-              className={`w-full min-h-[54px] rounded-2xl px-5 py-3.5 text-base font-extrabold transition disabled:cursor-not-allowed disabled:opacity-70 ${primaryCtaCls}`}
+              className={`w-full min-h-[54px] rounded-2xl px-5 py-3.5 text-base font-extrabold transition disabled:cursor-not-allowed ${
+                pinCoords ? primaryCtaCls : disabledSubmitCls
+              }`}
             >
               {pinCoords ? 'Verstuur pin' : 'Tik eerst op de afbeelding'}
             </SakugaButton>
@@ -1020,7 +1038,7 @@ export function QuestionInputs({
         />
 
         {!submittedPayload && (
-          <div className="sticky bottom-2 z-20 pt-2">
+          <div className={votedPlayerId ? 'sticky bottom-2 z-20 pt-2' : 'pt-2'}>
             <SakugaButton
               type="button"
               sakugaPreset="submit"
@@ -1030,7 +1048,9 @@ export function QuestionInputs({
               onClick={() =>
                 votedPlayerId && submitWithTactile({ votedPlayerId })
               }
-              className={`w-full min-h-[52px] rounded-2xl px-5 py-3 text-base font-extrabold transition disabled:cursor-not-allowed disabled:opacity-70 ${primaryCtaCls}`}
+              className={`w-full min-h-[52px] rounded-2xl px-5 py-3 text-base font-extrabold transition disabled:cursor-not-allowed ${
+                votedPlayerId ? primaryCtaCls : disabledSubmitCls
+              }`}
             >
               {chosenName
                 ? `✅ Stem op ${chosenName}`
@@ -1067,7 +1087,13 @@ export function QuestionInputs({
         />
 
         {!submittedPayload && (
-          <div className="sticky bottom-2 z-20 pt-2">
+          <div
+            className={
+              rankedPlayerIds.length >= needed
+                ? 'sticky bottom-2 z-20 pt-2'
+                : 'pt-2'
+            }
+          >
             <SakugaButton
               type="button"
               sakugaPreset="submit"
@@ -1075,7 +1101,11 @@ export function QuestionInputs({
               appleMode={appleColorMode}
               disabled={isLocked || rankedPlayerIds.length < needed}
               onClick={() => submitWithTactile({ rankedPlayerIds })}
-              className={`w-full min-h-[52px] rounded-2xl px-5 py-3 text-base font-extrabold transition disabled:cursor-not-allowed disabled:opacity-70 ${primaryCtaCls}`}
+              className={`w-full min-h-[52px] rounded-2xl px-5 py-3 text-base font-extrabold transition disabled:cursor-not-allowed ${
+                rankedPlayerIds.length >= needed
+                  ? primaryCtaCls
+                  : disabledSubmitCls
+              }`}
             >
               {rankedPlayerIds.length >= needed
                 ? '✅ Verstuur top 3'

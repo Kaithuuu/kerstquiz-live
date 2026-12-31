@@ -597,19 +597,19 @@
           "rankingItems": [
             {
               "id": "rank-1",
-              "text": "Coca-Cola (1886)"
+              "text": "Coca-Cola"
             },
             {
               "id": "rank-2",
-              "text": "Pepsi (1893)"
+              "text": "Pepsi"
             },
             {
               "id": "rank-3",
-              "text": "Fanta (1940)"
+              "text": "Fanta"
             },
             {
               "id": "rank-4",
-              "text": "Red Bull (1987)"
+              "text": "Red Bull"
             }
           ],
           "correctOptionIds": [
@@ -1307,19 +1307,19 @@
           "rankingItems": [
             {
               "id": "rank-1",
-              "text": "Patent Levi’s spijkerbroek (1873)"
+              "text": "Patent Levi’s spijkerbroek"
             },
             {
               "id": "rank-2",
-              "text": "Eerste Harley-Davidson schuur (1903)"
+              "text": "Eerste Harley-Davidson schuur"
             },
             {
               "id": "rank-3",
-              "text": "Eerste barcode gescand in winkel (1974)"
+              "text": "Eerste barcode gescand in winkel"
             },
             {
               "id": "rank-4",
-              "text": "Lancering eerste iPhone (2007)"
+              "text": "Lancering eerste iPhone"
             }
           ],
           "correctOptionIds": [
@@ -1755,19 +1755,19 @@
           "rankingItems": [
             {
               "id": "rank-1",
-              "text": "Domtoren Utrecht (112 m)"
+              "text": "Domtoren Utrecht"
             },
             {
               "id": "rank-2",
-              "text": "Eiffeltoren Parijs (330 m)"
+              "text": "Eiffeltoren Parijs"
             },
             {
               "id": "rank-3",
-              "text": "Empire State Building (443 m)"
+              "text": "Empire State Building"
             },
             {
               "id": "rank-4",
-              "text": "Burj Khalifa Dubai (828 m)"
+              "text": "Burj Khalifa Dubai"
             }
           ],
           "correctOptionIds": [
@@ -2015,19 +2015,19 @@
         "rankingItems": [
           {
             "id": "rank-1",
-            "text": "Brommobiel (45 km/u)"
+            "text": "Brommobiel"
           },
           {
             "id": "rank-2",
-            "text": "Vrachtwagen (80 km/u)"
+            "text": "Vrachtwagen"
           },
           {
             "id": "rank-3",
-            "text": "Auto met aanhanger (90 km/u)"
+            "text": "Auto met aanhanger"
           },
           {
             "id": "rank-4",
-            "text": "Personenauto snelweg overdag (100 km/u)"
+            "text": "Personenauto snelweg overdag"
           }
         ],
         "correctOptionIds": [
@@ -2249,19 +2249,19 @@
         "rankingItems": [
           {
             "id": "rank-1",
-            "text": "Tafeltennisbal (4 cm)"
+            "text": "Tafeltennisbal"
           },
           {
             "id": "rank-2",
-            "text": "Tennisbal (6,7 cm)"
+            "text": "Tennisbal"
           },
           {
             "id": "rank-3",
-            "text": "Handbal (19 cm)"
+            "text": "Handbal"
           },
           {
             "id": "rank-4",
-            "text": "Basketbal (24 cm)"
+            "text": "Basketbal"
           }
         ],
         "correctOptionIds": [

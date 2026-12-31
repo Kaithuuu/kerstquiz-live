@@ -93,12 +93,12 @@ function buildAmbientLoops(
 
     if (isMobile) {
       entries.push({
-        layer: 'front',
+        layer: 'back',
         fx: createFx(EFFECT_MODULES['fire/torch'], {
-          x: w - 16,
-          y: Math.round(h * 0.28),
+          x: w - 10,
+          y: Math.round(h * 0.62),
           palette: pal.ambientPrimary,
-          light: 0.7,
+          light: 0.6,
           seed: 7,
         }),
       });

@@ -76,10 +76,17 @@ export const AnimatedLeaderboard = memo(function AnimatedLeaderboard({
     triggerSakuga('streak', 'center', themeId, appleColorMode);
   }, [ambientFxEnabled, maxStreak, themeId, appleColorMode]);
 
+  const useTwoColumns = sorted.length > (compact ? 5 : 6);
+  const useDenseRows = useTwoColumns || compact;
+
   return (
-    <div className="mx-auto flex min-h-full w-full max-w-5xl flex-col justify-center gap-4 overflow-y-auto px-6 py-3">
+    <div className="mx-auto flex min-h-full w-full max-w-6xl flex-col justify-center gap-3 px-6 py-2">
       <BlurFade duration={0.35} className="text-center">
-        <h2 className="font-display text-3xl font-extrabold text-theme-primary theme-text-glow md:text-5xl">
+        <h2
+          className={`font-display font-extrabold text-theme-primary theme-text-glow ${
+            useDenseRows ? 'text-2xl md:text-4xl' : 'text-3xl md:text-5xl'
+          }`}
+        >
           {!compact && themeId !== 'apple_studio' && themeId !== 'pub_chalkboard' ? (
             <SparklesText sparklesCount={6} colors={sparkleColors}>
               {title}
@@ -89,16 +96,22 @@ export const AnimatedLeaderboard = memo(function AnimatedLeaderboard({
           )}
         </h2>
         {resolvedSubtitle && (
-          <p className="mt-1 text-base text-theme-secondary">
+          <p className="mt-0.5 text-sm md:text-base text-theme-secondary">
             {resolvedSubtitle}
           </p>
         )}
       </BlurFade>
 
       <div
-        className={`flex flex-col gap-2.5 overflow-y-auto pr-1 ${
-          compact ? 'max-h-[21.25rem]' : 'max-h-[32.5rem]'
-        }`}
+        className={
+          useTwoColumns
+            ? `grid grid-cols-1 md:grid-cols-2 ${
+                compact && sorted.length > 14 ? 'xl:grid-cols-3' : ''
+              } gap-2 overflow-y-auto pr-1`
+            : `flex flex-col gap-2.5 overflow-y-auto pr-1 ${
+                compact ? 'max-h-[21.25rem]' : 'max-h-[32.5rem]'
+              }`
+        }
       >
         {sorted.map((player, idx) => {
           const rankDelta =
@@ -116,20 +129,38 @@ export const AnimatedLeaderboard = memo(function AnimatedLeaderboard({
               : `#${player.rank}`;
 
           const rowInner = (
-            <div className="flex items-center justify-between gap-4 px-4 py-3">
-              <div className="flex min-w-0 items-center gap-3.5">
+            <div
+              className={`flex items-center justify-between ${
+                useDenseRows ? 'gap-2.5 px-3 py-1.5' : 'gap-4 px-4 py-3'
+              }`}
+            >
+              <div
+                className={`flex min-w-0 items-center ${
+                  useDenseRows ? 'gap-2.5' : 'gap-3.5'
+                }`}
+              >
                 {/* Rank & Delta */}
-                <div className="flex w-16 shrink-0 flex-col items-center">
+                <div
+                  className={`flex shrink-0 flex-col items-center ${
+                    useDenseRows ? 'w-11' : 'w-16'
+                  }`}
+                >
                   <span
                     className={`font-extrabold tabular-nums ${
-                      isTop3 ? 'text-2xl' : 'text-lg text-theme-secondary'
+                      isTop3
+                        ? useDenseRows
+                          ? 'text-xl'
+                          : 'text-2xl'
+                        : useDenseRows
+                        ? 'text-sm text-theme-secondary'
+                        : 'text-lg text-theme-secondary'
                     }`}
                   >
                     {rankIcon}
                   </span>
                   {player.previousRank !== null && rankDelta !== 0 && (
                     <span
-                      className={`text-xs sm:text-sm font-extrabold tabular-nums ${
+                      className={`text-xs font-extrabold tabular-nums ${
                         rankDelta > 0
                           ? isLightMode
                             ? 'text-emerald-700'
@@ -146,33 +177,37 @@ export const AnimatedLeaderboard = memo(function AnimatedLeaderboard({
 
                 <AvatarBadge
                   avatar={player.avatar}
-                  size={compact ? 'sm' : 'md'}
+                  size={useDenseRows ? 'sm' : 'md'}
                 />
 
                 <div className="min-w-0">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <span className="truncate text-lg font-extrabold text-theme-primary md:text-xl">
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <span
+                      className={`truncate font-extrabold text-theme-primary ${
+                        useDenseRows ? 'text-base md:text-lg' : 'text-lg md:text-xl'
+                      }`}
+                    >
                       {player.name}
                     </span>
 
                     {player.streak >= 3 && (
                       <span
-                        className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs sm:text-sm font-extrabold ${getTvTonePillClass(
+                        className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-xs font-extrabold ${getTvTonePillClass(
                           'orange',
                           isLightMode
                         )} ${prefersReducedMotion ? '' : 'animate-pulse'}`}
                       >
                         <Flame
-                          className={`h-3.5 w-3.5 ${
+                          className={`h-3 w-3 ${
                             isLightMode ? 'text-orange-600' : 'text-orange-400'
                           }`}
                           aria-hidden="true"
                         />
-                        Op dreef ({player.streak})
+                        {useDenseRows ? `${player.streak}×` : `Op dreef (${player.streak})`}
                       </span>
                     )}
 
-                    {isBiggestClimber && (
+                    {isBiggestClimber && !useDenseRows && (
                       <span
                         className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-xs sm:text-sm font-extrabold ${getTvTonePillClass(
                           'sky',
@@ -188,21 +223,25 @@ export const AnimatedLeaderboard = memo(function AnimatedLeaderboard({
               </div>
 
               {/* Right: Rerolls + Score */}
-              <div className="flex shrink-0 items-center gap-3">
-                <span
-                  className={`hidden rounded-full border px-3 py-1 text-xs sm:text-sm font-bold tabular-nums sm:inline-flex ${getTvTonePillClass(
-                    'sky',
-                    isLightMode
-                  )}`}
-                >
-                  🎲 ×{player.rerollsLeft}
-                </span>
-                <div className="min-w-[100px] text-right">
+              <div className="flex shrink-0 items-center gap-2">
+                {!useDenseRows && (
+                  <span
+                    className={`hidden rounded-full border px-3 py-1 text-xs sm:text-sm font-bold tabular-nums sm:inline-flex ${getTvTonePillClass(
+                      'sky',
+                      isLightMode
+                    )}`}
+                  >
+                    🎲 ×{player.rerollsLeft}
+                  </span>
+                )}
+                <div className={`${useDenseRows ? 'min-w-[74px]' : 'min-w-[100px]'} text-right`}>
                   <NumberTicker
                     value={player.score}
-                    className="text-xl font-black text-theme-accent md:text-2xl"
+                    className={`font-black text-theme-accent ${
+                      useDenseRows ? 'text-lg md:text-xl' : 'text-xl md:text-2xl'
+                    }`}
                   />
-                  <span className="ml-1 text-xs sm:text-sm font-semibold text-theme-muted">
+                  <span className="ml-1 text-xs font-semibold text-theme-muted">
                     pt
                   </span>
                 </div>

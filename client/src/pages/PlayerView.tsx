@@ -140,6 +140,61 @@ function getCorrectAnswerSummary(
   return null;
 }
 
+function getPlayerAnswerSummary(
+  payload: AnswerPayload | undefined,
+  reveal: PublicGameState['revealData'],
+  gameState: PublicGameState
+): string | null {
+  const q = gameState.question;
+  if (!payload || !reveal || !q) return null;
+
+  if (reveal.type === 'multiple_choice' && payload.optionId) {
+    return (q.options ?? []).find((o) => o.id === payload.optionId)?.text ?? null;
+  }
+
+  if (reveal.type === 'multi_select' && payload.optionIds?.length) {
+    const ids = new Set(payload.optionIds);
+    const texts = (q.options ?? []).filter((o) => ids.has(o.id)).map((o) => o.text);
+    return texts.length > 0 ? texts.join(', ') : null;
+  }
+
+  if (reveal.type === 'true_false' && typeof payload.booleanValue === 'boolean') {
+    return payload.booleanValue ? 'WAAR' : 'NIET WAAR';
+  }
+
+  if ((reveal.type === 'open_text' || reveal.type === 'word_cloud') && payload.text) {
+    return payload.text;
+  }
+
+  if (reveal.type === 'slider' && typeof payload.numberValue === 'number') {
+    const unit = q.sliderConfig?.unit ? ` ${q.sliderConfig.unit}` : '';
+    return `${payload.numberValue}${unit}`;
+  }
+
+  if (reveal.type === 'ranking' && payload.orderedIds?.length) {
+    const byId = new Map(
+      (q.rankingItems ?? q.options ?? []).map((it) => [it.id, it.text])
+    );
+    const texts = payload.orderedIds.map((id) => byId.get(id)).filter(Boolean);
+    return texts.length > 0 ? texts.map((t, i) => `${i + 1}. ${t}`).join(' → ') : null;
+  }
+
+  if (reveal.type === 'player_vote' && payload.votedPlayerId) {
+    return gameState.players.find((p) => p.id === payload.votedPlayerId)?.name ?? null;
+  }
+
+  if (reveal.type === 'player_ranking' && payload.rankedPlayerIds?.length) {
+    const names = payload.rankedPlayerIds
+      .map((id) => gameState.players.find((p) => p.id === id)?.name)
+      .filter(Boolean);
+    return names.length > 0
+      ? names.map((n, i) => `${['🥇', '🥈', '🥉'][i] ?? `${i + 1}.`} ${n}`).join(' • ')
+      : null;
+  }
+
+  return null;
+}
+
 export function PlayerView() {
   const {
     themeId,
@@ -427,14 +482,19 @@ export function PlayerView() {
     [gameState]
   );
 
+  // Every new question or phase starts at the top, not where the last one was scrolled to
+  useEffect(() => {
+    window.scrollTo(0, 0);
+  }, [gameState?.phase, gameState?.question?.id]);
+
   // Close lobby-only dialogs/forms if phase advances
   useEffect(() => {
     if (gameState?.phase && gameState.phase !== 'LOBBY') {
       setEditingProfile(false);
       setSwitchConfirmOpen(false);
+      // Don't leave the rules sheet covering the round intro, power-up draft, or active question
+      setHowToOpen(false);
     }
-    // The clock is running: don't let the explanation cover the question
-    if (gameState?.phase === 'QUESTION_ACTIVE') setHowToOpen(false);
   }, [gameState?.phase]);
 
   const currentPlayer: Player | null = useMemo(() => {
@@ -550,6 +610,19 @@ export function PlayerView() {
     const q = gameState?.question;
     if (!q) return;
 
+    const previousPayload = submittedByQuestionId[q.id];
+    const rollbackPayload = () => {
+      setSubmittedByQuestionId((prev) => {
+        const copy = { ...prev };
+        if (previousPayload) {
+          copy[q.id] = previousPayload;
+        } else {
+          delete copy[q.id];
+        }
+        return copy;
+      });
+    };
+
     // Optimistically record payload so taps feel instant
     setSubmittingQuestionId(q.id);
     setSubmittedByQuestionId((prev) => ({ ...prev, [q.id]: payload }));
@@ -559,11 +632,7 @@ export function PlayerView() {
         .timeout(5000)
         .emitWithAck('player:submit_answer', { questionId: q.id, payload });
       if (!res.ok) {
-        setSubmittedByQuestionId((prev) => {
-          const copy = { ...prev };
-          delete copy[q.id];
-          return copy;
-        });
+        rollbackPayload();
         playerTactileAudio.trigger('wrong', themeId);
         pushToast(
           res.error || 'Antwoord kon niet worden opgeslagen.',
@@ -571,11 +640,7 @@ export function PlayerView() {
         );
       }
     } catch {
-      setSubmittedByQuestionId((prev) => {
-        const copy = { ...prev };
-        delete copy[q.id];
-        return copy;
-      });
+      rollbackPayload();
       playerTactileAudio.trigger('wrong', themeId);
       pushToast(
         'Antwoord niet bevestigd (timeout). Probeer opnieuw.',
@@ -938,7 +1003,9 @@ export function PlayerView() {
                   )}
                 </div>
                 <div className="text-sm font-semibold text-theme-muted">
-                  Plaats {currentPlayer.rank || '—'}
+                  {phase === 'FINALE_AWARDS' || phase === 'FINALE_PODIUM'
+                    ? 'Finale bezig...'
+                    : `Plaats ${currentPlayer.rank || '—'}`}
                 </div>
               </div>
             </div>
@@ -1409,39 +1476,15 @@ export function PlayerView() {
                   {question.prompt}
                 </h2>
 
-                {question.media?.imageUrl &&
-                  question.type !== 'pin_image' &&
-                  (question.media.blurReveal ? (
-                    <p
-                      className={`mt-2.5 rounded-xl px-3 py-2 text-sm font-semibold ${getPlayerSubtleWellClass(
-                        isLightMode
-                      )}`}
-                    >
-                      📺 Kijk naar het grote scherm — de afbeelding wordt
-                      langzaam scherp!
-                    </p>
-                  ) : (
-                    <img
-                      src={question.media.imageUrl}
-                      alt="Vraag afbeelding"
-                      className={`mt-3 max-h-48 w-full rounded-2xl object-contain ${
-                        isLightMode ? 'bg-black/[0.04]' : 'bg-black/25'
-                      }`}
-                    />
-                  ))}
+                {/* Picture stays on the TV: here it would push the answers off screen */}
+                {question.media?.imageUrl && question.type !== 'pin_image' && (
+                  <p className="mt-2 text-sm font-semibold text-theme-secondary">
+                    {question.media.blurReveal
+                      ? '📺 Kijk op de TV: de foto wordt langzaam scherp!'
+                      : '📺 Foto op de TV'}
+                  </p>
+                )}
               </div>
-
-              {/* Strategic Round Power-Up Bar */}
-              <PowerUpBar
-                powerUpState={powerUpState}
-                question={question}
-                players={gameState.players}
-                currentPlayerId={currentPlayer.id}
-                hasSubmittedAnswer={hasAnswered}
-                disabled={gameState.isPaused || powerUpBusy}
-                onActivate={handleActivatePowerUp}
-                onCancel={handleCancelPowerUp}
-              />
 
               {/* Answer confirmation banner when already answered (not via spy_copy) */}
               {hasAnswered &&
@@ -1459,9 +1502,10 @@ export function PlayerView() {
                       ✅ Antwoord verstuurd!
                     </p>
                     <p className="mt-0.5 text-sm opacity-90">
-                      Even wachten op de andere spelers... (
-                      {gameState.answeredPlayerIds.length}/
-                      {gameState.players.length})
+                      {question.type === 'multiple_choice' ||
+                      question.type === 'true_false'
+                        ? `Je kunt nog wisselen zolang de klok loopt (${gameState.answeredPlayerIds.length}/${gameState.players.length})`
+                        : `Even wachten op de andere spelers... (${gameState.answeredPlayerIds.length}/${gameState.players.length})`}
                     </p>
                   </div>
                 )}
@@ -1504,6 +1548,18 @@ export function PlayerView() {
                   />
                 )
               )}
+
+              {/* Strategic Round Power-Up Bar */}
+              <PowerUpBar
+                powerUpState={powerUpState}
+                question={question}
+                players={gameState.players}
+                currentPlayerId={currentPlayer.id}
+                hasSubmittedAnswer={hasAnswered}
+                disabled={gameState.isPaused || powerUpBusy}
+                onActivate={handleActivatePowerUp}
+                onCancel={handleCancelPowerUp}
+              />
 
               {/* Reroll Button */}
               <div className="pt-1">
@@ -1597,6 +1653,9 @@ function RevealCard({
   );
   const correctSummary = reveal
     ? getCorrectAnswerSummary(reveal, gameState)
+    : null;
+  const myAnswerSummary = myRecord
+    ? getPlayerAnswerSummary(myRecord.payload, reveal, gameState)
     : null;
 
   const isWordCloud = reveal?.type === 'word_cloud';
@@ -1793,13 +1852,33 @@ function RevealCard({
         </div>
       )}
 
-      {(correctSummary || reveal?.explanation) && (
+      {(myAnswerSummary || correctSummary || reveal?.explanation) && (
         <div
-          className={`space-y-2 p-4 ${getPlayerCardClass(
+          className={`space-y-2.5 p-4 ${getPlayerCardClass(
             themeId,
             isLightMode
           )}`}
         >
+          {myAnswerSummary && !isCorrect && (
+            <div>
+              <div
+                className={`text-sm font-bold tracking-wide ${
+                  gotPoints
+                    ? isLightMode
+                      ? 'text-amber-700'
+                      : 'text-amber-300'
+                    : isLightMode
+                    ? 'text-rose-700'
+                    : 'text-rose-300'
+                }`}
+              >
+                Jouw antwoord
+              </div>
+              <div className="mt-0.5 text-base font-bold text-theme-primary">
+                {myAnswerSummary}
+              </div>
+            </div>
+          )}
           {correctSummary && (
             <div>
               <div
@@ -1972,6 +2051,10 @@ function FinaleCard({
   const isRedLantern =
     gameState.lastPlacePlayer?.id === currentPlayer.id &&
     gameState.players.length > 1;
+  const displayedAwards =
+    gameState.phase === 'FINALE_RESULTS' && isRedLantern
+      ? myAwards.filter((a) => a.id !== 'red_lantern')
+      : myAwards;
 
   const isRevealedOnPodium =
     (gameState.phase === 'FINALE_RESULTS' && currentPlayer.rank <= 3) ||
@@ -2161,7 +2244,7 @@ function FinaleCard({
       </MagicCard>
       </div>
 
-      {/* Rode Lantaarn spotlight */}
+      {/* De Grootste Verliezer spotlight */}
       {gameState.phase === 'FINALE_RESULTS' && isRedLantern && (
         <div
           className={`rounded-3xl border-2 p-5 text-center shadow-lg ${
@@ -2176,7 +2259,7 @@ function FinaleCard({
               isLightMode ? 'text-rose-800' : 'text-rose-200'
             }`}
           >
-            De Rode Lantaarn!
+            De Grootste Verliezer!
           </h3>
           <p className="mt-1 text-base">
             Je sluit de rij af, maar je zat er het gezelligst bij! Proost! 🥂
@@ -2185,12 +2268,12 @@ function FinaleCard({
       )}
 
       {/* Won Awards */}
-      {myAwards.length > 0 && (
+      {displayedAwards.length > 0 && (
         <div className="space-y-2.5">
           <h3 className="text-sm font-extrabold tracking-wide text-theme-accent">
             Jouw Gewonnen Awards
           </h3>
-          {myAwards.map((award) => (
+          {displayedAwards.map((award) => (
             <div
               key={award.id}
               className={`flex items-center gap-3.5 border border-theme-accent/45 p-4 ${getPlayerCardClass(

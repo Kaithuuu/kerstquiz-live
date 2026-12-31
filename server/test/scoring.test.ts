@@ -391,8 +391,8 @@ describe('gradeAnswer across all 8 QuestionTypes', () => {
   });
 });
 
-describe('computeFamilyAwards & Rode Lantaarn', () => {
-  it('computes all family awards and identifies lastPlacePlayer (Rode Lantaarn)', () => {
+describe('computeFamilyAwards & De Grootste Verliezer', () => {
+  it('computes all family awards and identifies lastPlacePlayer (De Grootste Verliezer)', () => {
     const pFast = makePlayer({
       id: 'fast',
       name: 'Opa Piet',
@@ -442,7 +442,7 @@ describe('computeFamilyAwards & Rode Lantaarn', () => {
 
     const redLantern = awards.find((a) => a.id === 'red_lantern');
     expect(redLantern).toBeDefined();
-    expect(redLantern?.title).toBe('De Rode Lantaarn');
+    expect(redLantern?.title).toBe('De Grootste Verliezer');
     expect(redLantern?.winnerPlayerId).toBe('last');
   });
 
