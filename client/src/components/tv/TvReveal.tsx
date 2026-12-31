@@ -579,68 +579,83 @@ export const TvReveal = memo(function TvReveal({ state, ambientFxEnabled = true 
               </>
             )}
 
-            {/* Clamped & Edge-Aware Player Pins */}
-            {reveal.gradedAnswers.map((ga, idx) => {
-              if (!ga.payload.pin) return null;
-              const rawX = ga.payload.pin.x;
-              const rawY = ga.payload.pin.y;
-              const clampedX = Math.max(0.05, Math.min(0.95, rawX));
-              const clampedY = Math.max(0.06, Math.min(0.92, rawY));
-              const nearLeft = clampedX < 0.14;
-              const nearRight = clampedX > 0.86;
-              const nearBottom = clampedY > 0.82;
-
-              const labelXClass = nearLeft
-                ? 'left-0'
-                : nearRight
-                ? 'right-0'
-                : 'left-1/2 -translate-x-1/2';
-              const labelYClass = nearBottom
-                ? 'bottom-full mb-1'
-                : 'top-full mt-1';
-
-              return (
-                <div
-                  key={ga.playerId}
-                  style={{
-                    left: `${clampedX * 100}%`,
-                    top: `${clampedY * 100}%`,
-                  }}
-                  className="pointer-events-none absolute -translate-x-1/2 -translate-y-1/2"
-                >
-                  <motion.div
-                    initial={
-                      prefersReducedMotion ? false : { scale: 0, y: -12 }
-                    }
-                    animate={{ scale: 1, y: 0 }}
-                    transition={{
-                      delay: prefersReducedMotion ? 0 : 0.12 + idx * 0.06,
-                      type: 'spring',
-                    }}
-                    // Own layer: 25 springing pins would otherwise repaint the photo every frame
-                    style={{ willChange: 'transform' }}
-                    className="relative flex items-center justify-center"
-                  >
-                    <AvatarBadge
-                      avatar={ga.avatar}
-                      size="xs"
-                      className={
-                        ga.isCorrect ? 'ring-emerald-400' : 'ring-rose-400'
-                      }
-                    />
-                    <span
-                      className={`absolute whitespace-nowrap rounded border px-1.5 py-0.5 text-xs sm:text-sm font-bold shadow ${labelXClass} ${labelYClass} ${
-                        isLightMode
-                          ? 'border-black/10 bg-white/95 text-[#1D1D1F]'
-                          : 'border-[var(--border-subtle)] bg-theme-deep/92 text-theme-primary'
-                      }`}
-                    >
-                      {ga.playerName} (+{ga.pointsAwarded})
-                    </span>
-                  </motion.div>
-                </div>
+            {/* Clamped & Edge-Aware Player Pins (label only closest 3 to prevent overlap) */}
+            {(() => {
+              const pinned = reveal.gradedAnswers.filter((ga) => Boolean(ga.payload.pin));
+              const topPinIds = new Set(
+                [...pinned]
+                  .sort((a, b) => b.pointsAwarded - a.pointsAwarded)
+                  .slice(0, 3)
+                  .map((ga) => ga.playerId)
               );
-            })}
+
+              return pinned.map((ga, idx) => {
+                if (!ga.payload.pin) return null;
+                const showLabel = topPinIds.has(ga.playerId);
+                const rawX = ga.payload.pin.x;
+                const rawY = ga.payload.pin.y;
+                const clampedX = Math.max(0.05, Math.min(0.95, rawX));
+                const clampedY = Math.max(0.06, Math.min(0.92, rawY));
+                const nearLeft = clampedX < 0.14;
+                const nearRight = clampedX > 0.86;
+                const nearBottom = clampedY > 0.82;
+
+                const labelXClass = nearLeft
+                  ? 'left-0'
+                  : nearRight
+                  ? 'right-0'
+                  : 'left-1/2 -translate-x-1/2';
+                const labelYClass = nearBottom
+                  ? 'bottom-full mb-1'
+                  : 'top-full mt-1';
+
+                return (
+                  <div
+                    key={ga.playerId}
+                    style={{
+                      left: `${clampedX * 100}%`,
+                      top: `${clampedY * 100}%`,
+                    }}
+                    className={`pointer-events-none absolute -translate-x-1/2 -translate-y-1/2 ${
+                      showLabel ? 'z-10' : ''
+                    }`}
+                  >
+                    <motion.div
+                      initial={
+                        prefersReducedMotion ? false : { scale: 0, y: -12 }
+                      }
+                      animate={{ scale: 1, y: 0 }}
+                      transition={{
+                        delay: prefersReducedMotion ? 0 : 0.12 + idx * 0.06,
+                        type: 'spring',
+                      }}
+                      // Own layer: 25 springing pins would otherwise repaint the photo every frame
+                      style={{ willChange: 'transform' }}
+                      className="relative flex items-center justify-center"
+                    >
+                      <AvatarBadge
+                        avatar={ga.avatar}
+                        size="xs"
+                        className={
+                          ga.isCorrect ? 'ring-emerald-400' : 'ring-rose-400'
+                        }
+                      />
+                      {showLabel && (
+                        <span
+                          className={`absolute whitespace-nowrap rounded border px-1.5 py-0.5 text-xs sm:text-sm font-bold shadow ${labelXClass} ${labelYClass} ${
+                            isLightMode
+                              ? 'border-black/10 bg-white/95 text-[#1D1D1F]'
+                              : 'border-[var(--border-subtle)] bg-theme-deep/92 text-theme-primary'
+                          }`}
+                        >
+                          {ga.playerName} (+{ga.pointsAwarded})
+                        </span>
+                      )}
+                    </motion.div>
+                  </div>
+                );
+              });
+            })()}
           </div>
         )}
 

@@ -89,7 +89,7 @@ export function ModalDialog({
       onMouseDown={handleMouseDown}
       onClick={handleClick}
       onCancel={handleCancel}
-      className={`${positionClass} border border-[var(--border-strong)] bg-theme-card p-0 text-theme-primary shadow-glass backdrop-blur-xl`}
+      className={`${positionClass} max-h-[90dvh] overflow-y-auto border border-[var(--border-strong)] bg-theme-card p-0 text-theme-primary shadow-glass backdrop-blur-xl`}
     >
       <div className="p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">

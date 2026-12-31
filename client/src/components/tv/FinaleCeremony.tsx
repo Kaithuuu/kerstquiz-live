@@ -417,7 +417,7 @@ export function FinaleCeremony({
     );
   }
 
-  // Step 3: FINALE_RESULTS -> Rode Lantaarn Spotlight + Full Ranked Scoreboard
+  // Step 3: FINALE_RESULTS -> De Grootste Verliezer Spotlight + Full Ranked Scoreboard
   const lantern = state.lastPlacePlayer;
 
   return (
@@ -453,10 +453,10 @@ export function FinaleCeremony({
                     isLightMode
                   )}`}
                 >
-                  Rode Lantaarn Spotlight
+                  De Grootste Verliezer Spotlight
                 </span>
                 <h3 className="mt-1 font-display text-2xl font-black text-theme-primary">
-                  De Rode Lantaarn gaat naar {lantern.name}!
+                  De Grootste Verliezer is {lantern.name}!
                 </h3>
                 <p
                   className={`text-sm font-medium ${
@@ -490,7 +490,11 @@ export function FinaleCeremony({
       <div className="flex-1 min-h-0">
         <AnimatedLeaderboard
           players={state.players}
-          title={`${theme.badgeEmoji} ${tvCopy.finaleResultsTitle}`}
+          title={`${theme.badgeEmoji} ${
+            state.quizTitle?.trim()
+              ? `Eindstand ${state.quizTitle.trim()}`
+              : tvCopy.finaleResultsTitle
+          }`}
           subtitle={tvCopy.finaleResultsSubtitle}
           compact
           ambientFxEnabled={ambientFxEnabled}

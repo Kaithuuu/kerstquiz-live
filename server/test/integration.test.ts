@@ -278,4 +278,64 @@ describe('Server HTTP + Socket.IO integration', () => {
       hostSocket.disconnect();
     }
   });
+
+  it('rejects duplicate player names and allows changing an answer while active', () => {
+    const q = {
+      id: 'q-change',
+      type: 'multiple_choice' as const,
+      prompt: 'Proost!',
+      timeLimitSec: 30,
+      basePoints: 1000,
+      options: [
+        { id: 'a', text: 'A' },
+        { id: 'b', text: 'B' },
+      ],
+      correctOptionIds: ['b'],
+    };
+    const quiz = {
+      id: 'change-quiz',
+      title: 'Nieuwjaarstest',
+      settings: {
+        defaultRerolls: 1,
+        speedBonusEnabled: true,
+        streakBonusEnabled: false,
+        leaderboardEveryNQuestions: 1,
+        autoReveal: false,
+        powerUpsEnabled: false,
+      },
+      rounds: [{ id: 'r1', title: 'R1', questions: [q] }],
+      rerollPool: {},
+    };
+
+    server.gameManager.setQuiz(quiz, false);
+    server.gameManager.resetGame(false);
+
+    const { player: p1 } = server.gameManager.joinPlayer({
+      name: 'Jan',
+      avatar: { kind: 'preset', value: 'tavern_pint' },
+    });
+    expect(() =>
+      server.gameManager.joinPlayer({
+        name: 'jan',
+        avatar: { kind: 'preset', value: 'tavern_pint' },
+      })
+    ).toThrow(/al in gebruik/i);
+
+    server.gameManager.joinPlayer({
+      name: 'Piet',
+      avatar: { kind: 'preset', value: 'tavern_pint' },
+    });
+
+    server.gameManager.startGame();
+    server.gameManager.startQuestion();
+
+    expect(server.gameManager.submitAnswer(p1.id, 'q-change', { optionId: 'a' }).accepted).toBe(true);
+    expect(server.gameManager.submitAnswer(p1.id, 'q-change', { optionId: 'b' }).accepted).toBe(true);
+
+    server.gameManager.endQuestion();
+    const state = server.gameManager.getPublicState();
+    const p1Grade = state.revealData?.gradedAnswers.find((g) => g.playerId === p1.id);
+    expect(p1Grade?.payload.optionId).toBe('b');
+    expect(p1Grade?.isCorrect).toBe(true);
+  });
 });

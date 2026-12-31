@@ -398,7 +398,7 @@ export function gradeAnswer(
 }
 
 /**
- * Computes fun family awards and identifies the last-place ("Rode Lantaarn") player.
+ * Computes fun family awards and identifies the last-place ("De Grootste Verliezer") player.
  */
 export function computeFamilyAwards(players: Player[]): {
   awards: FamilyAward[];
@@ -427,7 +427,7 @@ export function computeFamilyAwards(players: Player[]): {
     const avgSec = (fastest.totalAnswerTimeMs / fastest.correctCount / 1000).toFixed(1);
     awards.push({
       id: 'speed_demon',
-      title: 'De Bliksem-Elf',
+      title: 'De Bliksemflits',
       subtitle: 'Razendsnel op de knop voordat de bel klinkt',
       icon: '⚡',
       winnerPlayerId: fastest.id,
@@ -445,9 +445,9 @@ export function computeFamilyAwards(players: Player[]): {
     )[0];
     awards.push({
       id: 'streak_king',
-      title: 'De Vuurbal',
-      subtitle: 'Niet te stoppen — kerstreeks in vuur en vlam',
-      icon: '🔥',
+      title: 'De Vuurpijl',
+      subtitle: 'Niet te stoppen — een knallende reeks vol vuurwerk!',
+      icon: '🎆',
       winnerPlayerId: streakKing.id,
       winnerName: streakKing.name,
       winnerAvatar: streakKing.avatar,
@@ -463,7 +463,7 @@ export function computeFamilyAwards(players: Player[]): {
     )[0];
     awards.push({
       id: 'chaos_elf',
-      title: 'De Chaos-Elf',
+      title: 'De Knaller',
       subtitle: 'Hield van verrassingen en gooide de vragen om',
       icon: '🎲',
       winnerPlayerId: chaosElf.id,
@@ -484,7 +484,7 @@ export function computeFamilyAwards(players: Player[]): {
     const pct = Math.round((sniper.sliderPrecisionSum / sniper.sliderCount) * 100);
     awards.push({
       id: 'precision_reindeer',
-      title: 'Het Precisie-Rendier',
+      title: 'De Scherpschutter',
       subtitle: 'Schatte afstanden en getallen griezelig nauwkeurig in',
       icon: '🎯',
       winnerPlayerId: sniper.id,
@@ -502,8 +502,8 @@ export function computeFamilyAwards(players: Player[]): {
     )[0];
     awards.push({
       id: 'christmas_genius',
-      title: 'De Kerst-Professor',
-      subtitle: 'Wist op bijna elke kerstvraag het juiste antwoord',
+      title: 'De Quiz-Professor',
+      subtitle: 'Wist op bijna elke vraag het juiste antwoord',
       icon: '🧠',
       winnerPlayerId: brainiac.id,
       winnerName: brainiac.name,
@@ -512,12 +512,12 @@ export function computeFamilyAwards(players: Player[]): {
     });
   }
 
-  // 6. Rode Lantaarn (last place)
+  // 6. De Grootste Verliezer (last place)
   if (lastPlacePlayer && players.length > 1) {
     awards.push({
       id: 'red_lantern',
-      title: 'De Rode Lantaarn',
-      subtitle: 'Zat er gezellig bij voor de glühwein en de sfeer!',
+      title: 'De Grootste Verliezer',
+      subtitle: 'Zat er gezellig bij voor de oliebollen en de sfeer!',
       icon: '🏮',
       winnerPlayerId: lastPlacePlayer.id,
       winnerName: lastPlacePlayer.name,

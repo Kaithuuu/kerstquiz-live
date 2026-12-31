@@ -12,7 +12,7 @@ import {
   Cloud,
 } from 'lucide-react';
 import type { PublicGameState } from '@shared/types';
-import { QUESTION_TYPE_LABELS } from '../../lib/labels';
+import { QUESTION_TYPE_SHORT_LABELS } from '../../lib/labels';
 import { resolveEmbedUrl } from '../../lib/mediaEmbed';
 import { useTheme } from '../../theme';
 import { BlurFade, BorderBeam, MagicCard, NumberTicker } from '../magic';
@@ -206,7 +206,7 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
           isLightMode
         )}`}
       >
-        {QUESTION_TYPE_LABELS[q.type] ?? q.type}
+        {QUESTION_TYPE_SHORT_LABELS[q.type] ?? q.type}
       </span>
       {state.currentSlotRerollCount > 0 && (
         <motion.span
@@ -262,8 +262,13 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
   // One line per player, otherwise 25 names run off the bottom of the screen
   const manyPlayers = state.players.length > 15;
 
+  // Picture beside the answers: a TV can't scroll, so stacking them cuts answers off
+  const hasSidePicture =
+    !isMediaSlide && Boolean(q.media?.imageUrl) && q.type !== 'pin_image';
+  const isPlayerVote = q.type === 'player_vote' || q.type === 'player_ranking';
+
   return (
-    <div className="mx-auto flex min-h-full w-full max-w-7xl flex-col justify-between gap-4 overflow-y-auto px-6 py-3 lg:px-10">
+    <div className="mx-auto flex h-full w-full max-w-7xl flex-col justify-between gap-4 overflow-y-auto px-6 py-3 lg:px-10">
       {/* Timer + Status Row + Single GPU scaleX Progress Bar */}
       {isMediaSlide ? (
         <div className="flex flex-wrap items-center gap-2 pt-1">
@@ -345,9 +350,13 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
       </BlurFade>
 
       {/* Content Area: Optional Media + Type-specific Live Display */}
-      <div className="flex flex-1 flex-col items-center justify-center gap-5 min-h-0">
+      <div
+        className={`flex min-h-0 flex-1 items-center justify-center gap-5 ${
+          hasSidePicture ? '' : 'flex-col'
+        }`}
+      >
         {isMediaSlide && resolvedEmbed && (
-          <div className={`w-full overflow-hidden p-2 shadow-2xl ${panelCardClass} ${resolvedEmbed.kind === 'spotify' ? 'max-w-xl' : 'max-w-4xl'}`}>
+          <div className={`overflow-hidden p-2 shadow-2xl ${panelCardClass} ${resolvedEmbed.kind === 'spotify' ? 'w-full max-w-xl' : 'min-h-0 max-w-full flex-1'}`}>
             <iframe
               key={`${q.id}-${resolvedEmbed.url}`}
               ref={iframeRef}
@@ -356,7 +365,7 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
               className={
                 resolvedEmbed.kind === 'spotify'
                   ? 'h-[352px] w-full rounded-xl'
-                  : 'aspect-video w-full rounded-xl bg-black'
+                  : 'aspect-video h-full max-w-full rounded-xl bg-black'
               }
               allow="autoplay; fullscreen; picture-in-picture; encrypted-media"
               allowFullScreen
@@ -382,11 +391,11 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
         {/* Non-pin_image Question Image (with optional stepped Blur-Reveal) */}
         {q.media?.imageUrl && q.type !== 'pin_image' && (
           <div
-            className={`relative flex w-full items-center justify-center overflow-hidden p-2 shadow-2xl ${
+            className={`relative flex items-center justify-center overflow-hidden ${
               isMediaSlide
-                ? 'max-h-[55vh] max-w-4xl'
-                : 'max-h-[13.125rem] max-w-2xl md:max-h-[16.25rem]'
-            } ${panelCardClass}`}
+                ? `max-h-[55vh] w-full max-w-4xl p-2 shadow-2xl ${panelCardClass}`
+                : `shrink-0 self-stretch ${isPlayerVote ? 'w-1/4' : 'w-2/5'}`
+            }`}
           >
             <BlurRevealImage
               src={q.media.imageUrl}
@@ -398,7 +407,7 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
               pausedRemainingMs={state.pausedRemainingMs}
               totalMs={resolvedTotalMs}
               className={`w-auto rounded-2xl object-contain transition-[filter] duration-150 ease-linear ${
-                isMediaSlide ? 'max-h-[52vh]' : 'max-h-[11.875rem] md:max-h-[15rem]'
+                isMediaSlide ? 'max-h-[52vh]' : 'max-h-full max-w-full'
               }`}
             />
             {q.media.blurReveal && (
@@ -646,7 +655,7 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
                   isPaused={state.isPaused}
                   pausedRemainingMs={state.pausedRemainingMs}
                   totalMs={resolvedTotalMs}
-                  className="block h-auto max-h-[16.25rem] w-auto max-w-full transition-[filter] duration-150 ease-linear md:max-h-[22.5rem]"
+                  className="block h-auto max-h-[16.25rem] w-auto max-w-full transition-[filter] duration-150 ease-linear md:max-h-[19rem]"
                 />
                 <div
                   className={`absolute bottom-3 left-1/2 inline-flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-1.5 text-xs sm:text-sm font-bold ${pillBlurClass} ${getTvTonePillClass(
@@ -667,8 +676,8 @@ export const TvQuestion = memo(function TvQuestion({ state, totalMs }: TvQuestio
           </div>
         )}
 
-        {(q.type === 'player_vote' || q.type === 'player_ranking') && (
-          <div className={`w-full max-w-5xl p-5 md:p-6 ${panelCardClass}`}>
+        {isPlayerVote && (
+          <div className={`w-full max-w-5xl ${manyPlayers ? 'p-3' : 'p-5 md:p-6'} ${panelCardClass}`}>
             <p className="mb-4 text-center text-lg font-bold text-theme-accent">
               {q.type === 'player_vote'
                 ? '🗳️ Stem op jouw verdachte op je telefoon!'

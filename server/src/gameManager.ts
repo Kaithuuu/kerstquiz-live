@@ -613,6 +613,18 @@ export class GameManager {
       throw new Error('Vul een naam in om mee te doen.');
     }
 
+    const normalizedName = trimmedName.toLowerCase();
+    for (const existingPlayer of this.players.values()) {
+      if (
+        existingPlayer.id !== payload.playerId &&
+        existingPlayer.name.trim().toLowerCase() === normalizedName
+      ) {
+        throw new Error(
+          `De naam "${trimmedName}" is al in gebruik. Kies een andere naam (bijv. met je achternaam-letter).`
+        );
+      }
+    }
+
     if (payload.playerId && this.players.has(payload.playerId)) {
       const existing = this.players.get(payload.playerId)!;
       existing.connected = true;
@@ -831,9 +843,6 @@ export class GameManager {
       pu.activeOnQuestionId === questionId
     ) {
       throw new Error('Je gebruikt Spiekbriefje — annuleer die eerst als je zelf wilt antwoorden.');
-    }
-    if (this.answers.has(playerId)) {
-      return { accepted: false };
     }
 
     if (this.activeQuestion.type === 'player_vote') {

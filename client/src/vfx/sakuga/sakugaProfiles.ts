@@ -140,7 +140,7 @@ export const PUB_ARCADE_PROFILE: SakugaThemeProfile = {
 export const PUB_TAVERN_PROFILE: SakugaThemeProfile = {
   themeId: 'pub_tavern',
   intensity: 'full',
-  allowSfxWords: true,
+  allowSfxWords: false,
   allowSmoke: true,
   allowHeavyOutlines: true,
   defaultSfxStyle: 'hollow',

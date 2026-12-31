@@ -115,7 +115,9 @@ export function LiveControls({ hostState, activeQuiz, onNotify }: LiveControlsPr
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [remainingSec, setRemainingSec] = useState<number | null>(null);
   const [jumpTarget, setJumpTarget] = useState<string>('0:0');
-  const [resetDialogMode, setResetDialogMode] = useState<'keep_players' | 'clear_players' | null>(null);
+  const [confirmAction, setConfirmAction] = useState<
+    'keep_players' | 'clear_players' | 'skip_question' | 'trigger_finale' | null
+  >(null);
   const [sfxOpen, setSfxOpen] = useState(true);
   const lobbyJumpSelectId = useId();
   const quickJumpSelectId = useId();
@@ -262,6 +264,10 @@ export function LiveControls({ hostState, activeQuiz, onNotify }: LiveControlsPr
     });
   };
 
+  // The leaderboard deletes the answers of a running question, so a stray L must not open it
+  const leaderboardKeyAllowed =
+    hostState.phase === 'QUESTION_REVEAL' || hostState.phase === 'ROUND_INTRO';
+
   // Keyboard shortcuts for fast live hosting
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -324,8 +330,7 @@ export function LiveControls({ hostState, activeQuiz, onNotify }: LiveControlsPr
 
       if (
         (e.key === 'l' || e.key === 'L') &&
-        hostState.phase !== 'LOBBY' &&
-        hostState.phase !== 'LEADERBOARD'
+        leaderboardKeyAllowed
       ) {
         e.preventDefault();
         emitAction('show_leaderboard', (cb) => socket.emit('host:show_leaderboard', cb));
@@ -334,7 +339,7 @@ export function LiveControls({ hostState, activeQuiz, onNotify }: LiveControlsPr
 
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [busyAction, emitAction, hostState.phase]);
+  }, [busyAction, emitAction, hostState.phase, hostState.question?.type, leaderboardKeyAllowed]);
 
   const phaseInfo = isMediaSlide
     ? {
@@ -374,7 +379,7 @@ export function LiveControls({ hostState, activeQuiz, onNotify }: LiveControlsPr
           ? 'Onthul #2'
           : hostState.podiumStep === 2
             ? 'Onthul #1 Winnaar!'
-            : 'Toon Rode Lantaarn & Uitslag';
+            : 'Toon Grootste Verliezer & Uitslag';
 
   const onlinePlayersCount = hostState.players.filter((p) => p.connected).length;
   const totalPlayersCount = hostState.players.length;
@@ -692,9 +697,7 @@ export function LiveControls({ hostState, activeQuiz, onNotify }: LiveControlsPr
               <button
                 type="button"
                 disabled={busyAction !== null}
-                onClick={() =>
-                  emitAction('skip_question', (cb) => socket.emit('host:skip_question', cb))
-                }
+                onClick={() => setConfirmAction('skip_question')}
                 title="Sla deze vraag over"
                 className="flex items-center justify-center gap-1 rounded-xl border border-white/20 bg-white/10 hover:bg-white/20 px-2 py-3.5 text-sm font-bold text-festive-champagne transition min-h-[52px]"
               >
@@ -755,9 +758,7 @@ export function LiveControls({ hostState, activeQuiz, onNotify }: LiveControlsPr
             <button
               type="button"
               disabled={busyAction !== null}
-              onClick={() =>
-                emitAction('trigger_finale', (cb) => socket.emit('host:trigger_finale', cb))
-              }
+              onClick={() => setConfirmAction('trigger_finale')}
               className="inline-flex items-center justify-center gap-2 rounded-2xl border border-amber-400/40 bg-amber-500/15 hover:bg-amber-500/25 px-5 py-4 text-sm font-bold text-amber-200 transition"
             >
               <Trophy className="h-4 w-4" aria-hidden="true" />
@@ -804,7 +805,7 @@ export function LiveControls({ hostState, activeQuiz, onNotify }: LiveControlsPr
             <button
               type="button"
               disabled={busyAction !== null}
-              onClick={() => setResetDialogMode('clear_players')}
+              onClick={() => setConfirmAction('clear_players')}
               className="rounded-2xl border border-rose-400/40 bg-rose-500/15 hover:bg-rose-500/25 px-5 py-4 text-sm font-bold text-rose-200 transition"
             >
               Nieuwe sessie (wis spelers)
@@ -812,72 +813,6 @@ export function LiveControls({ hostState, activeQuiz, onNotify }: LiveControlsPr
           </div>
         )}
       </div>
-
-      {/* Quick-SFX Strip */}
-      <section className="rounded-2xl border border-[var(--border-subtle)] bg-theme-surface/90 px-4 py-3 shadow-glass">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <button
-            type="button"
-            aria-expanded={sfxOpen}
-            onClick={() => setSfxOpen((prev) => !prev)}
-            className="inline-flex min-h-[36px] items-center gap-2 text-xs sm:text-sm font-bold text-theme-accent hover:text-theme-primary transition"
-          >
-            <Music className="h-4 w-4" aria-hidden="true" />
-            <span>Snelle Soundboard</span>
-            <span className="hidden sm:inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-theme-card px-2 py-0.5 text-[11px] font-semibold text-theme-secondary">
-              {theme.badgeEmoji} {theme.shortName}
-            </span>
-            {sfxOpen ? (
-              <ChevronUp className="h-4 w-4 text-theme-muted" aria-hidden="true" />
-            ) : (
-              <ChevronDown className="h-4 w-4 text-theme-muted" aria-hidden="true" />
-            )}
-          </button>
-
-          <button
-            type="button"
-            aria-pressed={hostState.audioMuted}
-            onClick={() =>
-              sendAudioCommand({ type: 'music_toggle', muted: !hostState.audioMuted })
-            }
-            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
-              hostState.audioMuted
-                ? 'border-rose-400/50 bg-rose-600/85 text-white'
-                : 'border-emerald-400/40 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30'
-            }`}
-          >
-            {hostState.audioMuted ? (
-              <>
-                <VolumeX className="h-4 w-4" aria-hidden="true" />
-                <span>TV Audio Gedempt</span>
-              </>
-            ) : (
-              <>
-                <Volume2 className="h-4 w-4" aria-hidden="true" />
-                <span>TV Audio Aan</span>
-              </>
-            )}
-          </button>
-        </div>
-
-        {sfxOpen && (
-          <div className="mt-2.5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
-            {soundboardItems.map((item) => (
-              <SakugaButton
-                key={item.id}
-                sakugaPreset="soundboard"
-                themeId={hostState.activeTheme ?? themeId}
-                appleMode={appleColorMode}
-                onClick={() => sendAudioCommand({ type: 'sfx', sfxId: item.id })}
-                className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border bg-gradient-to-br ${item.style} px-2.5 py-2 text-xs font-bold text-white shadow-sm hover:brightness-110 transition`}
-              >
-                <span aria-hidden="true">{item.emoji}</span>
-                <span className="truncate">{item.label}</span>
-              </SakugaButton>
-            ))}
-          </div>
-        )}
-      </section>
 
       {/* Open Answer Grader when in QUESTION_GRADING */}
       {hostState.phase === 'QUESTION_GRADING' && (
@@ -1226,6 +1161,72 @@ export function LiveControls({ hostState, activeQuiz, onNotify }: LiveControlsPr
         </div>
       )}
 
+      {/* Quick-SFX Strip */}
+      <section className="rounded-2xl border border-[var(--border-subtle)] bg-theme-surface/90 px-4 py-3 shadow-glass">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            aria-expanded={sfxOpen}
+            onClick={() => setSfxOpen((prev) => !prev)}
+            className="inline-flex min-h-[36px] items-center gap-2 text-xs sm:text-sm font-bold text-theme-accent hover:text-theme-primary transition"
+          >
+            <Music className="h-4 w-4" aria-hidden="true" />
+            <span>Snelle Soundboard</span>
+            <span className="hidden sm:inline-flex items-center rounded-md border border-[var(--border-subtle)] bg-theme-card px-2 py-0.5 text-[11px] font-semibold text-theme-secondary">
+              {theme.badgeEmoji} {theme.shortName}
+            </span>
+            {sfxOpen ? (
+              <ChevronUp className="h-4 w-4 text-theme-muted" aria-hidden="true" />
+            ) : (
+              <ChevronDown className="h-4 w-4 text-theme-muted" aria-hidden="true" />
+            )}
+          </button>
+
+          <button
+            type="button"
+            aria-pressed={hostState.audioMuted}
+            onClick={() =>
+              sendAudioCommand({ type: 'music_toggle', muted: !hostState.audioMuted })
+            }
+            className={`inline-flex min-h-[44px] items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-bold transition ${
+              hostState.audioMuted
+                ? 'border-rose-400/50 bg-rose-600/85 text-white'
+                : 'border-emerald-400/40 bg-emerald-500/20 text-emerald-200 hover:bg-emerald-500/30'
+            }`}
+          >
+            {hostState.audioMuted ? (
+              <>
+                <VolumeX className="h-4 w-4" aria-hidden="true" />
+                <span>TV Audio Gedempt</span>
+              </>
+            ) : (
+              <>
+                <Volume2 className="h-4 w-4" aria-hidden="true" />
+                <span>TV Audio Aan</span>
+              </>
+            )}
+          </button>
+        </div>
+
+        {sfxOpen && (
+          <div className="mt-2.5 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
+            {soundboardItems.map((item) => (
+              <SakugaButton
+                key={item.id}
+                sakugaPreset="soundboard"
+                themeId={hostState.activeTheme ?? themeId}
+                appleMode={appleColorMode}
+                onClick={() => sendAudioCommand({ type: 'sfx', sfxId: item.id })}
+                className={`inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-xl border bg-gradient-to-br ${item.style} px-2.5 py-2 text-xs font-bold text-white shadow-sm hover:brightness-110 transition`}
+              >
+                <span aria-hidden="true">{item.emoji}</span>
+                <span className="truncate">{item.label}</span>
+              </SakugaButton>
+            ))}
+          </div>
+        )}
+      </section>
+
       {/* Quick Regie / Jump / Finale Escape Hatch (for non-lobby phases) */}
       {hostState.phase !== 'LOBBY' && (
         <details className="rounded-2xl border border-white/10 bg-black/25 p-3.5">
@@ -1281,16 +1282,14 @@ export function LiveControls({ hostState, activeQuiz, onNotify }: LiveControlsPr
                 >
                   <BarChart3 className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Tussenstand</span>
-                  <kbd className={KBD_CLASS}>L</kbd>
+                  {leaderboardKeyAllowed && <kbd className={KBD_CLASS}>L</kbd>}
                 </button>
               )}
 
               <button
                 type="button"
                 disabled={busyAction !== null}
-                onClick={() =>
-                  emitAction('trigger_finale', (cb) => socket.emit('host:trigger_finale', cb))
-                }
+                onClick={() => setConfirmAction('trigger_finale')}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-amber-400/35 bg-amber-500/15 hover:bg-amber-500/25 px-3 py-2 text-xs font-bold text-amber-200"
               >
                 <Flame className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1300,7 +1299,7 @@ export function LiveControls({ hostState, activeQuiz, onNotify }: LiveControlsPr
               <button
                 type="button"
                 disabled={busyAction !== null}
-                onClick={() => setResetDialogMode('keep_players')}
+                onClick={() => setConfirmAction('keep_players')}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-rose-400/35 bg-rose-500/15 hover:bg-rose-500/25 px-3 py-2 text-xs font-bold text-rose-200"
               >
                 <RotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1312,42 +1311,63 @@ export function LiveControls({ hostState, activeQuiz, onNotify }: LiveControlsPr
       )}
 
       <ConfirmDialog
-        open={resetDialogMode !== null}
-        onClose={() => setResetDialogMode(null)}
+        open={confirmAction !== null}
+        onClose={() => setConfirmAction(null)}
         onConfirm={() => {
-          const mode = resetDialogMode;
-          setResetDialogMode(null);
-          if (mode === 'clear_players') {
+          const action = confirmAction;
+          setConfirmAction(null);
+          if (action === 'clear_players') {
             emitAction(
               'reset_all',
               (cb) => socket.emit('host:reset_game', { keepPlayers: false }, cb),
               'Quiz volledig gereset.'
             );
-          } else {
+          } else if (action === 'keep_players') {
             emitAction(
               'reset_keep',
               (cb) => socket.emit('host:reset_game', { keepPlayers: true }, cb),
               'Terug naar Lobby.'
             );
+          } else if (action === 'skip_question') {
+            emitAction('skip_question', (cb) => socket.emit('host:skip_question', cb));
+          } else if (action === 'trigger_finale') {
+            emitAction('trigger_finale', (cb) => socket.emit('host:trigger_finale', cb));
           }
         }}
         title={
-          resetDialogMode === 'clear_players'
+          confirmAction === 'clear_players'
             ? 'Nieuwe sessie starten?'
+            : confirmAction === 'skip_question'
+            ? 'Deze vraag overslaan?'
+            : confirmAction === 'trigger_finale'
+            ? 'Direct naar de finale?'
             : 'Spel terugzetten naar de Lobby?'
         }
         description={
-          resetDialogMode === 'clear_players'
+          confirmAction === 'clear_players'
             ? 'Alle scores, antwoorden en verbonden spelers worden gewist. Spelers moeten opnieuw deelnemen via /play.'
+            : confirmAction === 'skip_question'
+            ? 'Alle antwoorden die spelers op deze vraag hebben gegeven vervallen en je gaat meteen door.'
+            : confirmAction === 'trigger_finale'
+            ? 'De overige vragen worden overgeslagen en de quiz gaat meteen door naar de Awards en het Podium.'
             : 'De huidige ronde en scores worden teruggezet naar de Lobby. Deelnemende spelers blijven gekoppeld.'
         }
         confirmLabel={
-          resetDialogMode === 'clear_players'
+          confirmAction === 'clear_players'
             ? 'Wis alles & nieuwe sessie'
+            : confirmAction === 'skip_question'
+            ? 'Ja, sla vraag over'
+            : confirmAction === 'trigger_finale'
+            ? 'Ja, start finale'
             : 'Ja, reset naar Lobby'
         }
         tone="danger"
-        busy={busyAction === 'reset_keep' || busyAction === 'reset_all'}
+        busy={
+          busyAction === 'reset_keep' ||
+          busyAction === 'reset_all' ||
+          busyAction === 'skip_question' ||
+          busyAction === 'trigger_finale'
+        }
       />
     </div>
   );
