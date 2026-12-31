@@ -3,7 +3,7 @@
   "title": "De Grote Nieuwjaarsquiz 2026",
   "description": "Vijf gemixte rondes vol counter-intuïtieve trivia, misleidende foto’s, Dumpert-clips, groepsroasts en 2026-hoogtepunten (ca. 1,5 uur, zonder drankspel-regels).",
   "createdAt": "2026-12-29T00:20:40.421Z",
-  "updatedAt": "2026-12-29T00:20:40.421Z",
+  "updatedAt": "2026-12-29T17:52:28.284Z",
   "settings": {
     "defaultRerolls": 3,
     "leaderboardInterval": 5,
@@ -258,7 +258,7 @@
           "pinConfig": {
             "targetX": 0.582,
             "targetY": 0.516,
-            "radius": 0.08
+            "radius": 0.05
           },
           "media": {
             "imageUrl": "/uploads/nyq26-map-nl.png"
@@ -394,12 +394,12 @@
         {
           "id": "nyq26-r2-q2",
           "type": "multi_select",
-          "prompt": "Welke DRIE combinaties van metaal en vuurwerkkleur kloppen scheikundig echt?",
+          "prompt": "Welke TWEE combinaties van metaal en vuurwerkkleur kloppen scheikundig echt?",
           "category": "🎆 Vuurwerk-chemie",
           "options": [
             {
               "id": "a",
-              "text": "Koper = Blauw"
+              "text": "Koper = Brons"
             },
             {
               "id": "b",
@@ -415,7 +415,6 @@
             }
           ],
           "correctOptionIds": [
-            "a",
             "b",
             "c"
           ],
