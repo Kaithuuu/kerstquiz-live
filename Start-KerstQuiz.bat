@@ -37,7 +37,7 @@ if not exist "client\node_modules" (
 )
 
 rem Bouw opnieuw zodra de code nieuwer is dan de gebouwde versie
-powershell -NoProfile -Command "$b = Get-Item 'server/dist/server/src/index.js' -EA 0; if (-not $b -or (Get-ChildItem server/src, server/tsconfig.json, shared -Recurse -File -EA 0 | Where-Object LastWriteTime -gt $b.LastWriteTime)) { exit 1 }"
+powershell -NoProfile -Command "$b = Get-Item 'server/dist/server/src/index.js' -EA 0; if (-not $b -or (@(Get-ChildItem server/src, shared -Recurse -File -EA 0) + @(Get-Item server/tsconfig.json -EA 0) | Where-Object LastWriteTime -gt $b.LastWriteTime)) { exit 1 }"
 if errorlevel 1 (
   echo [KerstQuiz] Server bouwen, even geduld...
   call npm --prefix server run build
@@ -52,7 +52,7 @@ if errorlevel 1 (
   )
 )
 
-powershell -NoProfile -Command "$b = Get-Item 'client/dist/index.html' -EA 0; if (-not $b -or (Get-ChildItem client/src, client/public, client/index.html, client/*.config.*, client/tsconfig*.json, shared -Recurse -File -EA 0 | Where-Object LastWriteTime -gt $b.LastWriteTime)) { exit 1 }"
+powershell -NoProfile -Command "$b = Get-Item 'client/dist/index.html' -EA 0; if (-not $b -or (@(Get-ChildItem client/src, client/public, shared -Recurse -File -EA 0) + @(Get-Item client/index.html, client/*.config.*, client/tsconfig*.json -EA 0) | Where-Object LastWriteTime -gt $b.LastWriteTime)) { exit 1 }"
 if errorlevel 1 (
   echo [KerstQuiz] Client bouwen, even geduld...
   call npm --prefix client run build
